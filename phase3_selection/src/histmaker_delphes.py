@@ -150,11 +150,25 @@ def build_graph(df, dataset):
                .Define("theta_ll", "pkin.theta_ll")
                .Define("m_recoil", "pkin.m_recoil"))
 
+    # --- N-1 histogram for the m_mumu cut (Phase-3 fixer iter1, A1) ---
+    # `m_mumu_n1`: filled on df_pair (post OS-pair, pre m_mumu and pre p_Z).
+    # Range [60, 120] GeV exposes the Z peak and non-Z contamination
+    # outside the [86, 96] GeV window.
+    results.append(df_pair.Histo1D(
+        ("m_mumu_n1", "", 120, 60.0, 120.0), "m_mumu"))
+
     # CUT 3: m_ll window [86, 96].
     df_mll = df_pair.Filter(
         f"m_mumu > {M_LL_LO}f && m_mumu < {M_LL_HI}f", "86 < m_mumu < 96")
     df_mll = df_mll.Define("cut3_idx", "3")
     results.append(df_mll.Histo1D(("cutflow", "", 8, 0.0, 8.0), "cut3_idx"))
+
+    # --- N-1 histogram for the p_Z cut (Phase-3 fixer iter1, A1) ---
+    # `p_Z_n1`: filled on df_mll (post m_mumu, pre p_Z). [0, 100] GeV
+    # exposes the signal kinematic edge ~51 GeV and the high-p_Z
+    # Z/gamma* tail that the [20, 70] GeV cut rejects.
+    results.append(df_mll.Histo1D(
+        ("p_Z_n1", "", 100, 0.0, 100.0), "p_Z"))
 
     # CUT 4: p_Z window [20, 70].
     df_pz = df_mll.Filter(
@@ -172,8 +186,11 @@ def build_graph(df, dataset):
              .Define("dr_mu",       "zh_recoil::dr_mumu(pair)")
              .Define("cthetam",     "zh_recoil::cos_theta_miss(ReconstructedParticles)"))
 
-    # Histograms at full preselection.
+    # Histograms at full preselection. `m_recoil_n1` mirrors `m_recoil`
+    # (genuinely N-1 for the m_recoil cut) under a distinct name so P09c
+    # can read it explicitly — see fixer iter1 finding A1.
     results.append(df_pz.Histo1D(("m_recoil",       "", 50, 100.0, 150.0), "m_recoil"))
+    results.append(df_pz.Histo1D(("m_recoil_n1",    "", 50, 100.0, 150.0), "m_recoil"))
     results.append(df_pz.Histo1D(("m_mumu",         "", 100, 80.0, 100.0), "m_mumu"))
     results.append(df_pz.Histo1D(("p_Z",            "", 80, 0.0, 80.0),    "p_Z"))
     results.append(df_pz.Histo1D(("muon1_p",        "", 100, 0.0, 100.0),  "muon1_p"))

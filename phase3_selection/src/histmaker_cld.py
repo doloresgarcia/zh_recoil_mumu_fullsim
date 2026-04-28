@@ -154,6 +154,18 @@ def build_graph(df, dataset):
                .Define("theta_ll", "pkin.theta_ll")
                .Define("m_recoil", "pkin.m_recoil"))
 
+    # --- N-1 histograms (Phase-3 fixer iter1, finding A1) ---
+    # `m_mumu_n1`: filled on df_pair (post OS-pair, pre m_mumu and pre p_Z).
+    # This is the "all cuts except m_mumu" distribution: the cuts already
+    # applied are n_muons>=2 and the chi^2 OS pair selection; the m_mumu
+    # cut and the p_Z cut have NOT been applied. Because m_mumu and p_Z
+    # are correlated, this is "N - 2" rather than strict "N - 1", but it
+    # is the cleanest way to motivate the m_mumu window without the
+    # cosmetically-tighter "p_Z applied first" choice. The window [60, 120]
+    # GeV reveals the Z peak and any non-Z background contamination.
+    results.append(df_pair.Histo1D(
+        ("m_mumu_n1", "", 120, 60.0, 120.0), "m_mumu"))
+
     # CUT 3: m_ll window [86, 96].
     df_mll = df_pair.Filter(
         f"m_mumu > {M_LL_LO}f && m_mumu < {M_LL_HI}f",
@@ -161,6 +173,13 @@ def build_graph(df, dataset):
     )
     df_mll = df_mll.Define("cut3_idx", "3")
     results.append(df_mll.Histo1D(("cutflow", "", 8, 0.0, 8.0), "cut3_idx"))
+
+    # `p_Z_n1`: filled on df_mll (post m_mumu, pre p_Z). All cuts except
+    # the p_Z window have been applied; the [0, 100] GeV range exposes
+    # the kinematic edge at ~51 GeV (signal) and the high-p_Z Z/gamma*
+    # tail that the [20, 70] GeV cut rejects.
+    results.append(df_mll.Histo1D(
+        ("p_Z_n1", "", 100, 0.0, 100.0), "p_Z"))
 
     # CUT 4: p_Z window [20, 70].
     df_pz = df_mll.Filter(
@@ -182,7 +201,13 @@ def build_graph(df, dataset):
              .Define("cthetam",     "zh_recoil::cos_theta_miss(PFOs_boosted)"))
 
     # --- Histograms at full preselection (post p_Z, pre m_recoil) ---
+    # `m_recoil` is the standard preselection histogram used for P01.
+    # `m_recoil_n1` is the corresponding N-1 histogram for the m_recoil cut
+    # (binning identical to `m_recoil`, but emitted under a distinct name
+    # so P09c's caption can reference it as the explicit N-1 plot — see
+    # fixer iter1 finding A1).
     results.append(df_pz.Histo1D(("m_recoil",       "", 50, 100.0, 150.0), "m_recoil"))
+    results.append(df_pz.Histo1D(("m_recoil_n1",    "", 50, 100.0, 150.0), "m_recoil"))
     results.append(df_pz.Histo1D(("m_mumu",         "", 100, 80.0, 100.0), "m_mumu"))
     results.append(df_pz.Histo1D(("p_Z",            "", 80, 0.0, 80.0),    "p_Z"))
     results.append(df_pz.Histo1D(("muon1_p",        "", 100, 0.0, 100.0),  "muon1_p"))
