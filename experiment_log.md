@@ -332,3 +332,48 @@ PASSED.
 ### Self-review checklist (phase2_exploration/CLAUDE.md)
 All 8 items ticked. EXPLORATION.md written with 12 sections referencing
 all 14 figures.
+
+## 2026-04-28 — Phase 2 fixer (plot validation iterate)
+
+Plot validator (`phase2_exploration/review/validation/EXPLORATION_PLOT_VALIDATION.md`)
+issued 6 Cat A + 1 Cat B + 3 Cat C findings. Resolved per fixer protocol
+(`phase2_exploration/logs/fixer_2026-04-28T08-30.md`). Summary:
+
+- **RED FLAG-1 (F09 missing exp_label / non-approved 2x1 layout / overflow
+  arrows):** RESOLVED. `f09_gen_truth` rewritten in `plot_all.py` to
+  produce two separate `(10, 10)` figures `F09a_m_mumu_signal_zoom` and
+  `F09b_m_recoil_signal_zoom`, each with its own `mh.label.exp_label`.
+  m_recoil bin range extended to [118, 142] with `xlim(120, 140)` to push
+  overflow arrows out of view. EXPLORATION.md §5.2 updated to reference
+  the two new figures composed side-by-side.
+- **RED FLAG-2 (F10/F11/F12/F13 sqrt(N) error-bar trap on normalised
+  hists):** RESOLVED. `_overlay()` in `plot_all.py` now passes
+  `histtype="step", yerr=False` to `mh.histplot`, suppressing the
+  spurious sqrt(bin_content) error bars. Added `ax.set_ylim(bottom=0.0)`
+  and `mpl_magic(ax)` for clean shape comparison. Verified visually:
+  F10/F11/F12/F13 now show clean step lines with no negative excursions.
+- **RED FLAG-3 (F14 spurious "Axis 0" text):** RESOLVED. Root cause was
+  not the documented mplhep `exp_label(loc=0)` artifact — it was the
+  default x-axis label that `mh.histplot` applies when the underlying
+  histogram axis has no name. Fix: explicit `ax.set_xlabel("")` after
+  the histplot calls. Added `_suppress_axis0(ax)` helper to
+  `label_cld_main` / `label_dual` as a defence-in-depth no-op for any
+  future occurrence of the documented mplhep artifact.
+- **VIOLATION-5 (F14 mh.histplot synthetic-edges workaround):** RESOLVED
+  by association — the rendering is now clean (no Axis 0, all variable
+  labels readable), so the workaround is acceptable per the validator's
+  conditional acceptance.
+- **WARNING-1 (F01 caption clarification):** RESOLVED. F01 caption in
+  EXPLORATION.md §5.1 now cites σ_gauss values explicitly with the 2.4×
+  ratio between α=+0.015 and α=−0.015, motivating the "broken" labelling
+  beyond the visible RMS.
+- **WARNING-2 (F05 prose typo "p_Z peaks near 60 GeV"):** RESOLVED.
+  EXPLORATION.md §5.2 prose now says "peaks at the kinematic edge p_Z =
+  (s − m_H²) / (2√s) ≈ 51 GeV" — consistent with F05.
+- **WARNING-3 (F02 cosmetic compression):** RESOLVED. Added
+  `mpl_magic(ax)` to F02 to scale y-axis around the four-entry legend.
+
+`pixi run lint-plots` → 0 violations, 8 files. All 15 regenerated PNGs
+visually inspected and pass plot validator's red-flag checklist
+(no missing exp_label, no derived-quantity sqrt(N) trap, no Axis 0 text,
+no overflow arrows, no negative-extending error bars).

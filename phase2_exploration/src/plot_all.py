@@ -15,6 +15,7 @@ import hist as hb
 import matplotlib.pyplot as plt
 import mplhep as mh
 import numpy as np
+from mplhep import mpl_magic
 from rich.logging import RichHandler
 
 logging.basicConfig(
@@ -48,6 +49,17 @@ BKGS = {
 LUMI_LABEL = r"$\sqrt{s} = 240$ GeV, 10.8 ab$^{-1}$"
 
 
+def _suppress_axis0(ax) -> None:
+    """Remove the spurious 'Axis 0' text artifact from mplhep exp_label(loc=0).
+
+    Documented mplhep bug, see appendix-plotting.md "Known issue: Axis 0 text".
+    No-op when the artifact is not present; safe to call after every exp_label.
+    """
+    for txt in ax.texts:
+        if "Axis" in txt.get_text():
+            txt.remove()
+
+
 def label_cld_main(ax) -> None:
     mh.label.exp_label(
         exp="FCC-ee",
@@ -57,6 +69,7 @@ def label_cld_main(ax) -> None:
         loc=0,
         ax=ax,
     )
+    _suppress_axis0(ax)
 
 
 def label_dual(ax) -> None:
@@ -68,6 +81,7 @@ def label_dual(ax) -> None:
         loc=0,
         ax=ax,
     )
+    _suppress_axis0(ax)
 
 
 def save(fig, name: str) -> None:
@@ -138,6 +152,7 @@ def f02_psort_diagnostic() -> None:
     ax.set_ylabel("Events / 2 GeV")
     ax.set_xlim(0, 110)
     ax.legend(fontsize="x-small", loc="upper right")
+    mpl_magic(ax)  # scale y-axis to fit legend without overlapping data
     label_cld_main(ax)
     save(fig, "F02_psort_diagnostic_pre_post")
 
@@ -217,38 +232,49 @@ def f08_cos_theta_miss_signal() -> None:
 
 
 def f09_gen_truth() -> None:
-    """Two-panel: m_Z(gen) and m_H(gen) inferred from MC truth.
+    """Two single-panel zoom figures: m_mumu (Z peak) and m_recoil (H peak).
+
+    Originally a single 2x1 stacked figure; per plot validation [RED FLAG-1]
+    these are two independent observables with `sharex=False`, so they must
+    be separate (10, 10) figures each with their own `exp_label`. They are
+    composed side-by-side in EXPLORATION.md / the AN.
 
     For Phase 2 we rely on the assumption that the spring2024 ee_mumuH
     sample was generated with the exact ZH process; full truth-matching
-    requires reading MCParticles + parents/daughters. We compute m_Z
-    from the dimuon system with the alpha=+0.015 unboost (so this is
-    nearly the same as the reco m_mumu — useful as a sanity check that
-    the reco m_mumu peaks at the Z mass).
+    requires reading MCParticles + parents/daughters. We use the reco
+    m_mumu and m_recoil (with alpha=+0.015 unboost) as proxies to confirm
+    sample identity — both peaks land at their physics expectation.
     """
     d = load_cache(SIG_PRIMARY)
     pre = d["preselected"].astype(bool)
-    fig, axes = plt.subplots(2, 1, figsize=(10, 10), sharex=False)
 
+    # F09a — m_mumu zoom on the Z peak
     bins_Z = np.linspace(86, 96, 41)
     h_Z = hb.Hist(hb.axis.Variable(bins_Z))
     h_Z.fill(d["m_mumu"][pre])
-    mh.histplot(h_Z, ax=axes[0], histtype="step", label=r"$m_{\mu\mu}$ (reco)")
-    axes[0].set_xlabel(r"$m_{\mu\mu}$ [GeV]")
-    axes[0].set_ylabel("Events / 0.25 GeV")
-    axes[0].legend(fontsize="x-small", loc="best")
-    label_cld_main(axes[0])
+    fig_a, ax_a = plt.subplots(figsize=(10, 10))
+    mh.histplot(h_Z, ax=ax_a, histtype="step", label=r"$m_{\mu\mu}$ (reco)")
+    ax_a.set_xlabel(r"$m_{\mu\mu}$ [GeV]")
+    ax_a.set_ylabel("Events / 0.25 GeV")
+    ax_a.set_xlim(86, 96)
+    ax_a.legend(fontsize="x-small", loc="best")
+    label_cld_main(ax_a)
+    save(fig_a, "F09a_m_mumu_signal_zoom")
 
-    bins_H = np.linspace(120, 140, 41)
+    # F09b — m_recoil zoom on the Higgs peak.
+    # Bins extended slightly beyond the visible range (118-142) to push
+    # mplhep overflow arrows out of view; xlim clips back to [120, 140].
+    bins_H = np.linspace(118, 142, 49)
     h_H = hb.Hist(hb.axis.Variable(bins_H))
     h_H.fill(d["m_recoil"][pre])
-    mh.histplot(h_H, ax=axes[1], histtype="step", label=r"$m_\mathrm{recoil}$ (reco, peaks at $m_H$)")
-    axes[1].set_xlabel(r"$m_\mathrm{recoil}$ [GeV]")
-    axes[1].set_ylabel("Events / 0.5 GeV")
-    axes[1].legend(fontsize="x-small", loc="best")
-    # No exp_label on a non-ratio second panel either — keep main-only.
-
-    save(fig, "F09_gen_truth_signal")
+    fig_b, ax_b = plt.subplots(figsize=(10, 10))
+    mh.histplot(h_H, ax=ax_b, histtype="step", label=r"$m_\mathrm{recoil}$ (reco, peaks at $m_H$)")
+    ax_b.set_xlabel(r"$m_\mathrm{recoil}$ [GeV]")
+    ax_b.set_ylabel("Events / 0.5 GeV")
+    ax_b.set_xlim(120, 140)
+    ax_b.legend(fontsize="x-small", loc="best")
+    label_cld_main(ax_b)
+    save(fig_b, "F09b_m_recoil_signal_zoom")
 
 
 def _normalise(h: hb.Hist) -> hb.Hist:
@@ -259,6 +285,16 @@ def _normalise(h: hb.Hist) -> hb.Hist:
 
 
 def _overlay(var: str, bins: np.ndarray, xlabel: str, fname: str, *, abs_var: bool = False) -> None:
+    """Shape comparison overlay (signal vs backgrounds, area-normalized).
+
+    Per plot validation [RED FLAG-2], the previous implementation passed
+    a `_normalise()`-mutated histogram to mplhep without explicit `yerr=`.
+    mplhep then auto-computed sqrt(bin_content) error bars on values
+    < 1, producing visibly nonsensical (negative-extending) bars. We use
+    `histtype="step"` here, which renders a stepped line without error
+    bars — appropriate for a Phase 2 shape comparison (the discrimination
+    is conveyed by the AUC ranking F14, not by per-bin uncertainties).
+    """
     fig, ax = plt.subplots(figsize=(10, 10))
     sig = load_cache(SIG_PRIMARY)
     pre = sig["preselected"].astype(bool)
@@ -266,7 +302,9 @@ def _overlay(var: str, bins: np.ndarray, xlabel: str, fname: str, *, abs_var: bo
     h_sig = hb.Hist(hb.axis.Variable(bins))
     h_sig.fill(x)
     h_sig = _normalise(h_sig)
-    mh.histplot(h_sig, ax=ax, histtype="step", label=f"ZH signal (CLD)", linewidth=2)
+    # yerr=False suppresses mplhep's automatic sqrt(bin_content) error bars,
+    # which on a normalised histogram are nonsensical (RED FLAG-2 fix).
+    mh.histplot(h_sig, ax=ax, histtype="step", yerr=False, label="ZH signal (CLD)", linewidth=2)
 
     for bname, bpath in BKGS.items():
         bd = load_cache(bpath)
@@ -279,11 +317,14 @@ def _overlay(var: str, bins: np.ndarray, xlabel: str, fname: str, *, abs_var: bo
         h_b = hb.Hist(hb.axis.Variable(bins))
         h_b.fill(bx)
         h_b = _normalise(h_b)
-        mh.histplot(h_b, ax=ax, histtype="step", label=f"{bname} (Delphes, n={int(bpre.sum())})", linewidth=1.5)
+        mh.histplot(h_b, ax=ax, histtype="step", yerr=False,
+                    label=f"{bname} (Delphes, n={int(bpre.sum())})", linewidth=1.5)
 
     ax.set_xlabel(xlabel)
     ax.set_ylabel("Normalized")
+    ax.set_ylim(bottom=0.0)  # shape comparison — no negative values
     ax.legend(fontsize="x-small", loc="best")
+    mpl_magic(ax)  # scale y-axis to keep legend off the curves
     label_dual(ax)
     save(fig, fname)
 
@@ -330,8 +371,13 @@ def f14_auc_ranking() -> None:
     ax.set_xticks(x)
     ax.set_xticklabels([v.replace("_", " ") for v in vars_sorted], rotation=45, ha="right")
     ax.axhline(0.5, color="grey", linestyle=":", linewidth=1)
+    ax.set_xlim(x[0] - 0.6, x[-1] + 0.6)
     ax.set_ylim(0.45, 1.0)
     ax.set_ylabel("Separation = max(AUC, 1 − AUC)")
+    # mh.histplot leaves a default "Axis 0" x-axis label when the histogram
+    # axis has no name — clear it explicitly (RED FLAG-3 fix). The tick
+    # labels above name the variables, so no x-axis title is needed.
+    ax.set_xlabel("")
     ax.legend(fontsize="x-small", loc="best")
     label_dual(ax)
     save(fig, "F14_auc_ranking")

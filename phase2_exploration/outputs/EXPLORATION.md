@@ -171,12 +171,17 @@ Three histograms of the recoil mass after preselection on the 1000-event
 CLD signal slice, one per `unBoostCrossingAngle` configuration. The red
 curve (`alpha = +0.015`, the [D2] / jeyserma sign) shows a tight peak at
 mode = 125.25 GeV with σ_rms (±1.5 GeV) = 0.69 GeV — matching the
-jeyserma published value of 0.70 GeV. The orange curve
-(`alpha = -0.015`, the FCCAnalyses-default sign) is broad and bimodal
-with σ_gauss (Gaussian fit on a 0.1 GeV histogram) = 2.04 GeV — the
-broken peak that pitfall #1 of `prompt.md` warns about. The blue curve
-(no unboost) has its mode shifted to 126.25 GeV and a narrower width
-than alpha=−0.015 but a clear off-centre — partial fix only.
+jeyserma published value of 0.70 GeV; the corresponding Gaussian-fit
+width is σ_gauss = 0.85 GeV. The orange curve (`alpha = -0.015`, the
+FCCAnalyses-default sign) is broad and bimodal with σ_gauss = 2.04 GeV
+(2.4× the +0.015 value) — the broken peak that pitfall #1 of `prompt.md`
+warns about. The blue curve (no unboost) has its mode shifted to
+126.25 GeV and σ_gauss = 1.16 GeV — partial fix only. The σ_gauss
+metric (Gaussian fit on a 0.1 GeV histogram, table below) is the
+quantitative discriminator; visible width differences in the histogram
+are largest between the +0.015 and −0.015 curves (σ_gauss ratio 2.4×),
+while the difference between no-unboost and −0.015 is more subtle in
+RMS (0.76 vs 0.81) but clear in σ_gauss (1.16 vs 2.04).
 
 | Variant     | mode [GeV] | σ_rms (±1.5 GeV) [GeV] | σ_gauss [GeV] | n in window |
 |-------------|-----------:|-----------------------:|--------------:|------------:|
@@ -215,9 +220,10 @@ it, any per-muon BDT input is silently scrambled.**
 F03 m_recoil shows the expected sharp Higgs peak at 125 GeV with the
 ISR + FSR tail extending to ~145 GeV. F04 m_μμ peaks at the Z mass
 inside the [86, 96] preselection window. F05 p_Z = |p⃗_μμ| peaks
-near 60 GeV with the kinematic edge at p_Z = (s − m_H²) / (2√s) ≈
-51 GeV characteristic of two-body recoil. F06/F07 are the [D3]
-p-sorted leading and sub-leading muons, used as BDT inputs in Phase 3.
+at the kinematic edge p_Z = (s − m_H²) / (2√s) ≈ 51 GeV characteristic
+of two-body recoil; the distribution falls off below this edge into
+the ISR-degraded tail. F06/F07 are the [D3] p-sorted leading and
+sub-leading muons, used as BDT inputs in Phase 3.
 
 #### F08 — cos(θ_miss) on signal (diagnostic only, [D6])
 
@@ -228,13 +234,21 @@ variable is not used in cuts or BDT** (model-independence preservation
 — it biases against H → invisible). The figure is shown only to
 quantify the cost in §5.5 below.
 
-#### F09 — Generator-level cross-check (sample identity)
+#### F09a / F09b — Generator-level cross-check (sample identity)
 
-![F09 generator-level sanity — m_mumu and m_recoil peaks](figures/F09_gen_truth_signal.pdf)
+![F09a m_mumu zoom on the Z peak](figures/F09a_m_mumu_signal_zoom.pdf)
+![F09b m_recoil zoom on the Higgs peak](figures/F09b_m_recoil_signal_zoom.pdf)
 
-Two-panel: `m_μμ` peaks at the Z mass (top) and `m_recoil` peaks at
-the Higgs mass (bottom). 100% of the 1000 events in the slice have a
-generator-level Higgs (PDG = 25), confirming sample identity.
+Two single-panel zooms of the same physics: F09a (left) shows the
+reconstructed dimuon mass `m_μμ` peaking at the Z mass inside [86,96]
+GeV; F09b (right) shows the recoil mass `m_recoil` peaking at the
+Higgs mass inside [120,140] GeV. Both are filled from the 753-event
+preselected CLD signal slice with the +0.015 unboost. 100% of the
+1000 events in the slice have a generator-level Higgs (PDG = 25),
+confirming sample identity. F09 was originally a stacked two-panel
+figure; per plot validation [RED FLAG-1] the two observables are
+independent and were split into separate `(10,10)` figures, each with
+its own experiment label, composed here side-by-side.
 
 ### 5.3 Signal-vs-background overlays (CLD signal vs Delphes BG)
 
@@ -426,7 +440,7 @@ These are not blockers for Phase 3, but should be raised at Phase 4b:
 - `outputs/auc_ranking.json` — variable ranking
 - `outputs/cache_cld_signal_alpha_{none,minus_0p015,plus_0p015}.npz` — variable caches
 - `outputs/cache_delphes_<process>.npz` — three Delphes slices
-- `outputs/figures/F01–F14_*.pdf` and `.png` — 14 figures
+- `outputs/figures/F01–F14_*.pdf` and `.png` — 15 figures (F09 split into F09a + F09b after plot validation [RED FLAG-1])
 - `src/{read_procdict,schema_survey,make_variables_cld,
    make_variables_delphes,cutflow,rank_variables,plot_all,
    pdf_build_test}.py` — eight Python scripts
