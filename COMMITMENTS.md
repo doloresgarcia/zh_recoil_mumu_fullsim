@@ -58,6 +58,10 @@ during phase reviews to confirm earlier decisions are being honored.
 - **[D9]** Bias-test programme: vary B(H → X) by 5% per ZH cross-section
   shift for X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ, inv}; verify
   all biases < 0.68% (statistical uncertainty at √s=240 GeV).
+- **[D10]** Phase 4b toy plan: 1000 Poisson toys nominal at full
+  luminosity; extend to 5000 if pull width > 1.5σ_MC from unity.
+  (Per Constructive B5 / C14; at 1000 toys MC error on pull width is
+  ~2.2% relative, vs 3.2% at 500 toys.)
 
 ### Limitations
 - **[L1]** Single-channel (μμ only) — combined-leptonic 0.52% and
@@ -97,4 +101,6 @@ during phase reviews to confirm earlier decisions are being honored.
 - F4 BDT score distribution
 - F5 Selection efficiency vs Higgs decay mode (model independence)
 - F6 Systematic uncertainty breakdown bar chart
-- (F7 Bias test result table — auxiliary)
+- F7 Comparison vs published 0.68% as function of L (this analysis
+  vs [Li2025] Table 1; methodology §3 Phase 1 published-overlay rule)
+- (F8 Bias test result table — auxiliary)

@@ -128,7 +128,7 @@ training-data quotes:
 
 | Constant         | Value          | Source                                    |
 |------------------|----------------|-------------------------------------------|
-| m_Z              | 91.2 GeV       | Paper Section 4.1 (used in χ²); PDG 2024 91.1876 GeV — paper rounds for selection |
+| m_Z              | 91.2 GeV       | [Li2025] §4.1 p. 6 (**used only in the χ² pair selection** — *not* in the recoil-mass Eq. 1.1, which uses only √s and E_μμ; PDG 2024 91.1876 GeV — paper rounds for selection. Per Critical C.1 / C11, this clarifies that m_Z does not propagate to the fit observable.) |
 | m_H              | 125 GeV        | Paper Section 4.1 (target value used in χ² pair selection) |
 | √s               | 240 GeV        | Paper Section 3.1                         |
 | L                | 10.8 ab⁻¹      | Paper Section 3.1 (= 1.08×10⁷ pb⁻¹)       |
@@ -161,6 +161,26 @@ not against analysis errors.
 | 2 | [FCCReport2025] (same authors)      | Z(μ⁺μ⁻)H              | 240      | 10.8 ab⁻¹   | ±0.68% stat (Table 11 p. 44), pre-fit syst ≈ 0.0948% (Fig 42 p. 51) | Detailed systematic decomposition |
 | 3 | Yan et al. PRD 94 (2016) 113002 [arXiv:1604.07524]   | Z(μ⁺μ⁻)H + Z(e⁺e⁻)H combined (μμ-only line not reported)   | 250      | 250 fb⁻¹    | combined leptonic 0.42% (Table III; rescaled to 240/10.8 ab⁻¹ in [Li2025] = ~0.62% leptonic-combined equivalent); μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different √s, different L, ILC ±80% e⁻ polarization). The Yan analysis uses ZH→Zµµ + Zee in a counting fit on (m_recoil, m_ℓℓ) at L = 250 fb⁻¹; technique parity is confirmed but the μμ-only number is not reachable without re-running the Yan code. |
 | 4 | An et al. CPC 43 (2019) 043002 (CEPC) [arXiv:1810.09037] | μμ+ee+had (combined)            | 240      | 5 ab⁻¹      | ±0.5% combined ZH (Table 4 / Fig 8); leptonic-combined ~0.9% scaled to L = 5 ab⁻¹; μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different L, CEPC beam parameters). The An analysis uses Z→μμ + Z→ee + Z→qq with template fits on (m_recoil, m_jj for hadronic). At L = 5 ab⁻¹ the leptonic line is statistics-limited differently; not directly comparable to the present 10.8 ab⁻¹ μμ-only target without rescaling. |
+
+**Expected pull of this analysis vs each reference (per Constructive C1 / C6):**
+
+- **Ref 1 row 1 (μμ-only, 0.68%):** This is the binding target.
+  Expected pull on σ(ZH)/ZH: 0σ at the 10% relative tolerance gate;
+  ≲1σ if the chain-mismatch (§1.1) drives a 5–10% deviation.
+- **Ref 1 row 2 (ee-only, 0.81%):** Out of scope (μμ-only this
+  session); not a comparison metric.
+- **Ref 1 row 3 (leptonic combined, 0.52%):** This is statistically
+  inaccessible from a μμ-only fit; the analysis is *not expected*
+  to be consistent with 0.52% — the μμ-only result will be larger
+  than the combined leptonic by ~√(0.68²/0.52² − 1) ≈ √(0.71) ≈ 0.84
+  or equivalently Δ ≈ +0.16% in absolute precision. This is
+  documented in [L1] as a session limitation.
+- **Ref 1 rows 4–5 (hadronic, combined ZH):** Out of scope.
+- **Ref 2 ([FCCReport2025] μμ row):** Same as Ref 1 row 1 (same
+  authors, same fit); the FCC-report row provides the pre-fit
+  systematic decomposition (Fig 42) used in §3.3 only.
+- **Refs 3 (Yan), 4 (An):** Methodology-only; no μμ-only number
+  separately tabulated, so no quantitative pull is computed.
 
 ### 3.2 Binding numerical target
 
@@ -312,7 +332,7 @@ procDict to confirm sample paths and Nevt.
 | WW                   | Irreducible     | High pre-cut, suppressed by p_ℓℓ ∈ [20,70] cut and BDT | Same OS μμ final state via W → μν; W mass kinematics differ |
 | ZZ                   | Irreducible     | Highest in m_recoil peak region after preselection | Z → μμ + Z → anything; dominant background |
 | Z/γ* → μμ            | Irreducible     | High pre-cut, dominantly far from m_recoil = 125 GeV | Sideband-rich, used by the BDT to constrain background normalization |
-| Z/γ* → ττ            | Reducible       | Sub-percent at signal region                | Lepton p > 20 GeV cut suppresses τ → μνν |
+| Z/γ* → ττ            | Reducible       | Sub-percent at signal region                | Lepton p > 20 GeV cut suppresses τ → μνν ([Li2025] §4.1 p. 6: "in order to suppress low-energy leptons from soft radiation or leptonic τ decays"). ττ is included in the "rare" template at Phase 3 (§4.3 row "Z/γ* → ττ"). Per Critical C.2 / C12. |
 | eγ → eZ(μμ)          | Rare            | < 1% in signal region                       | t-channel, low rate after isolation cut |
 | γγ → μμ              | Rare            | < 1% in signal region                       | Mostly low p_ℓℓ |
 
@@ -462,6 +482,22 @@ they differ by Δthreshold > 0.05 in BDT score, the cause (different
 MC kinematics, different background mixture, different BDT training
 sample) will be investigated before Phase 4 starts** (per Physics
 F2; quantitative gate now binding).
+
+### 6.3.1 Optional 2D fit (m_recoil × m_μμ) — Phase 4 stretch goal
+
+Per Constructive B2 / C16: the [Li2025] hadronic analysis uses a
+2D fit on (m_jj × m_recoil); the leptonic analyses are 1D on
+m_recoil only. m_μμ inside the [86, 96] GeV preselection window
+also carries (mild) discriminating information (Z peak vs Z/γ*
+continuum). A constructive opportunity for this analysis: at
+Phase 4a, additionally explore a 2D fit on (m_recoil × m_μμ) inside
+the Z window. **Pass criterion for adopting 2D as primary:**
+σ(ZH)/ZH improves by ≥ 5% relative over the 1D fit AND the bias-
+test pass criterion (§9) is preserved. If both hold, the 2D fit
+becomes the primary; otherwise the 1D fit (matching the reference)
+remains primary. Phase 2/3 must produce m_μμ histograms at ~100 MeV
+binning inside the Z peak to support this. This is a stretch goal,
+not a process requirement.
 
 ### 6.4 Comparison plan (Phase 3)
 
@@ -902,7 +938,21 @@ within the 0.68% statistical tolerance. We commit to reproducing
 the same pass/fail pattern at Phase 4a (within ±0.1% absolute on
 each entry for most modes; H → Zγ and H → ZZ* may show slightly
 larger biases on CLD due to leptonic Z decay overlap, per
-[FCCReport2025] §5.4 p. 47).
+[FCCReport2025] §5.4 p. 47). The reference paper's biases for
+H → ZZ* and H → Zγ are both *positive* and similar in magnitude
+(+0.34% and +0.36%, [Li2025] Table 2 p. 18), explained physically
+by the leptonic-Z-from-Higgs overlap. **If our CLD analysis
+observes biases of *opposite sign* for these two decay modes, that
+is a regression trigger** (per Physics F8 / C4): the orchestrator
+will be informed and a Phase 1 regression evaluation initiated
+(per §13 open-issues item 4).
+
+**Optional Phase 4 stretch test (per Constructive B1 / C15).**
+If Phase 4a runs to schedule, the executor may additionally run
+an H → Zγ at +50% perturbation and check |bias| < 1.5% (≈ 2× the
+analysis statistical uncertainty). The 5% test is the binding
+match with the reference; the +50% stretch is an out-of-distribution
+robustness probe, not a process requirement.
 
 ## 10. Flagship figures (~6) and methodology diagrams
 
@@ -928,10 +978,73 @@ Phase 1 flagship-figures requirement):
    impact on σ(ZH)/σ(ZH) for each NP. Analogue: [FCCReport2025]
    Figure 42 (left) p. 51.
 
+- **F7 — Comparison vs published 0.68% as a function of L.**
+  This analysis's σ(ZH)/ZH (statistical-only and statistical+systematic)
+  vs integrated luminosity, with the [Li2025] Table 1 published
+  0.68% point overlaid. Demonstrates either (a) the analysis
+  recovers the reference at L = 10.8 ab⁻¹, or (b) reveals the
+  Delphes↔CLD chain mismatch as a deviation. Caption draft (per
+  Constructive C2 / C7): "Projected statistical (and stat+syst)
+  precision on σ(ZH)/ZH for the present analysis as a function of
+  integrated luminosity at √s = 240 GeV. The published reference
+  precision (±0.68% at L = 10.8 ab⁻¹, from [Li2025] Table 1) is
+  overlaid as a single point. Agreement within ±10% relative is
+  the binding gate of §3.2; larger deviations are interpreted
+  against the chain-mismatch caveat (§1.1) before being escalated
+  as analysis errors." (Per Critical C.3 / C5.)
+
 Auxiliary figure (also in the AN, not flagship):
 
-- **F7 — Bias test result.** Bias on σ_ZH vs decay mode for the
+- **F8 — Bias test result.** Bias on σ_ZH vs decay mode for the
   5% perturbation. Analogue: [FCCReport2025] Tables 12-13 p. 47.
+
+**Draft AN-grade captions (2-5 sentences each, per Constructive C2 /
+C7; locked at Phase 5).**
+
+- **F1 caption draft:** "Stacked recoil-mass distribution in the
+  high-MVA region after the full Phase 3 selection at √s = 240 GeV,
+  10.8 ab⁻¹. The Higgs-boson-mediated Z(μμ)H signal peaks near m_H
+  on top of the WW, ZZ, Z/γ*→μμ and rare-process backgrounds. The
+  templates, normalised to the procDict cross sections of
+  [FCCReport2025] Table 2 p. 11, are the inputs to the binned
+  likelihood fit (§7.1)."
+- **F2 caption draft:** "Stacked dilepton-mass distribution at
+  preselection (after the kinematic cuts of §6.1, before the BDT
+  split). The clean Z peak at 91 GeV — width σ ≈ 1 GeV dominated by
+  detector resolution — is the sanity check that the muon
+  reconstruction and pair selection are working. Z/γ*→μμ dominates
+  the on-peak rate; ZH contributes a small bump."
+- **F3 caption draft:** "Stacked dilepton-pair-momentum (p_ℓℓ)
+  distribution at preselection, the most-discriminating lepton-pair
+  variable in the analysis. The signal sits in the 20 < p_ℓℓ < 70
+  GeV window where the recoil mass peaks; this window is part of
+  the §6.1 preselection (cf. [Li2025] Fig 6 top-left)."
+- **F4 caption draft:** "BDT score distribution for signal
+  (Z(μμ)H) and the four background processes after preselection,
+  with the optimised threshold (re-trained on CLD signal, see
+  §6.3) marked as a vertical line. The high-MVA region (right of
+  the threshold) is signal-enriched; the low-MVA region is the
+  background-dominated control region constrained in the joint fit."
+- **F5 caption draft:** "Selection efficiency for the Z(μμ)H
+  signal as a function of the Higgs decay mode (11 modes, ordered
+  by branching fraction). The model-independence pass criterion is
+  spread < 0.68% absolute (paper [Li2025] §7 p. 17, matching the
+  μμ-channel statistical uncertainty); failure triggers a Phase 3
+  regression."
+- **F6 caption draft:** "Pre-fit and post-fit systematic uncertainty
+  breakdown on σ(ZH)/ZH for the present analysis. Each NP is shown
+  as a horizontal bar with up/down impact; the dominant pre-fit
+  contribution is BES, post-fit constrained by the in-fit treatment
+  of the per-process backgrounds. Overlaid: the [FCCReport2025]
+  Fig 42 reference decomposition (pre-fit only)."
+- **F7 caption draft (verbatim above).**
+- **F8 caption draft:** "Bias on σ(ZH)/ZH versus Higgs decay mode
+  for the 5%-injection bias test ([D9]). Each point is the
+  difference σ_observed − σ_truth for a sample with a single H
+  decay mode B(H → X) perturbed by 5% (with the actual ΔB per
+  mode ranging up to ~61% for H → gg). The [Li2025] Table 2 p. 18
+  reference biases are overlaid; the model-independence pass
+  criterion is |bias| < 0.68%."
 
 Methodology diagrams (drawn at Phase 5 for the AN):
 
@@ -943,6 +1056,12 @@ Methodology diagrams (drawn at Phase 5 for the AN):
 - **D2 — Fit-region diagram.** m_recoil 100–150 GeV split into 2
   BDT bins, showing low-BDT (control) and high-BDT (signal)
   regions schematically.
+- **D3 — Fit decomposition bar chart** (per Critical C.5 / C10).
+  At each m_recoil bin in the high-BDT region, a stacked bar
+  shows the relative contribution of signal, WW, ZZ, Z/γ*, and
+  rare backgrounds. This is the "what is the fit doing" visual
+  that referees consistently ask for; it makes the signal-region
+  composition concrete.
 
 ## 11. Decisions, constraints, limitations
 
@@ -1031,6 +1150,14 @@ proposing new labels or relabeling existing ones.
 - **[D9]** Bias tests: vary B(H → X) by 5% (per ZH-cross-section
   shift) for each X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ,
   inv}; verify all biases < 0.68%.
+- **[D10]** Phase 4b toy plan: 1000 Poisson toys nominal at full
+  luminosity (above the methodology ≥500 floor); extend to 5000
+  toys if Phase 4b reveals pull-width tension (i.e., pull width is
+  more than 1.5σ_MC from unity at 1000 toys). Per Constructive B5 /
+  C14: at 1000 toys the MC error on the pull-distribution width is
+  1/√(2 × 1000) ≈ 2.2% relative, comfortable enough to declare
+  unit-Gaussian agreement at the 5% level; at 500 toys the MC error
+  is 3.2% which is borderline for a ≲1% target.
 
 ### 11.3 Limitations
 
@@ -1132,3 +1259,22 @@ level.
 No code is produced at Phase 1. Phase 1 is paper-and-keyboard:
 literature reads, sample inventory from procDict (deferred to
 Phase 2 to actually open the procDict file), and decision labelling.
+
+## 16. Future work (out of scope this session)
+
+Per the prompt's deliverable list, the present session is restricted
+to the Z → μ⁺μ⁻ channel only. Two extensions are flagged for
+follow-up sessions:
+
+1. **Electron channel (Z → e⁺e⁻).** Inherits the same BDT
+   architecture and 1% per-process bkg priors; the dominant
+   differences are (a) ~25% worse momentum resolution from the
+   crystal calorimeter ([FCCReport2025] §7 p. 55), (b) larger
+   t-channel Z/γ* contamination, and (c) the ee-channel paper
+   precision target ±0.81% ([Li2025] Table 1 p. 16). The ee
+   channel + a μμ+ee simultaneous fit is the natural next step
+   to close the gap to the published 0.52% leptonic-combined.
+2. **Hadronic channel (Z → qq).** Requires a 2D fit on
+   (m_jj, m_recoil) per [Li2025] §5.2 and a jet-clustering pass
+   beyond the present lepton-only analysis. Methodology is
+   different enough that it is its own analysis session.

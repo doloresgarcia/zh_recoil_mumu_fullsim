@@ -91,3 +91,91 @@
 - `phase1_strategy/outputs/plan.md` (execution plan)
 - `phase1_strategy/outputs/STRATEGY.md` (primary artifact)
 - `phase1_strategy/logs/executor_phase1_2026-04-28.md` (session log)
+
+## 2026-04-28 Phase 1 fixer iteration 1 (session fixer_iter1)
+
+Addressing arbiter verdict ITERATE (8 Cat A, 12 Cat B, 16 Cat C).
+Verdict file: `phase1_strategy/review/arbiter/strategy_v1_ARBITER.md`.
+
+**Cat A items (commit per item):**
+- A1: Named the chain mismatch with [Li2025] §3.2 p. 5 in §1.1 + §3
+  preamble. Caveat repeated in §3.2 binding-target framing.
+- A2: Re-labelled [D7] as [A2] (constraint, named relaxation trigger)
+  + [D7-up] (CLD-signal upgrade beyond reference). Updated STRATEGY
+  §11.1 / §11.2 / §13 / §14 and COMMITMENTS.md in lockstep.
+- A3: Per-process bkg-norm citations added in §8.3.1 (new subsection):
+  WW (RACOONWW NLO EW), ZZ (NLO EW), Z/γ*→μμ (KKMC at FCC-ee
+  benchmarking; over-covered by 1%), rare (1% inherited). Phase 4a
+  sensitivity scan {0.5%, 1%, 2%} per process committed.
+- A4: 0.0948% demoted from "binding sanity target" to "pre-fit
+  benchmark" in §3.2/§3.3/§8.2. Verbatim FCC §6.1 quote (page 49)
+  added. Verbatim Li2025 §6 negligibility statement quoted. Single-
+  source-domination audit committed at Phase 4a.
+- A5: §8.4 fully rewritten with verbatim FCC §6.4 quote (pages
+  53-54). 10⁻³ vs 10⁻⁵ vs 10⁻⁶ chain explicit. Phase 4a scan
+  {10⁻⁶, 10⁻⁵, 10⁻⁴} committed. [D4] updated in §11.2 and
+  COMMITMENTS.md.
+- A6: Verified Li2025 §5.2 / FCCReport2025 §5.2 do NOT specify the
+  bin width. Phase 3 scan {0.25, 0.5, 1.0 GeV} committed in §7.1
+  + [D8].
+- A7: Luminosity 10⁻³ corrected: source is `conventions/fcc_ee.md`
+  envelope, not paper. Neither paper nor FCC report quotes 10⁻³;
+  both are negligibility statements. Tighter Bhabha+γγ projection
+  (~10⁻⁴) noted as alternative.
+- A8: §13 item 4 'may' → 'MUST' per methodology §6.7 operating-
+  point regression trigger.
+
+**Cat B items (single batched commit):**
+- B1 (folded into A6/[D8]): Combine cross-check moved to Phase 4a.
+- B2: §6.3 BDT threshold quantitative gate Δ > 0.05 added.
+- B3: §4.1 inclusive ZZ→4μ + γγ_60 generator-cut notes added.
+- B4: §8.5 ISR/FSR/μ-resolution magnitudes anchored.
+- B5: §8.6 Gaussianity check + BDT-shape effect + R direction
+  derivation.
+- B6: §5 parity table re-framed; '(in jeyserma code)' cells flagged
+  TBD Phase 3.
+- B7: §8.1 hadronization row → 'Will implement at Phase 3,
+  contingent downgrade'.
+- B8: §8.1 sample-composition row → σ_VVH theory uncertainty.
+- B9: New §7.4 closure test + §7.3 BDT-threshold stability scan.
+- B10: §3.1 Yan / An row numbers extracted; flagged
+  methodology-only.
+- B11: §6.5 per-mode efficiency spread < 0.68% absolute pass
+  criterion.
+- B12: [L1] note on μμ-only ee-NP loss.
+- Arb-1: §8.2 reformatted column-by-column to mirror conventions.
+- Arb-2: All FCC-report citations now have page numbers.
+- Arb-3: §11 lockstep commitment added.
+
+**Cat C items (single batched commit):**
+- C1: New §16 future-work for ee + hadronic channels.
+- C2: Citation keys [Li2025] / [FCCReport2025] used consistently
+  throughout.
+- C3: §6.5 model-independence text refined (residual recoil
+  correlation; folded into B11 fix).
+- C4: §9 sign-disagreement regression trigger note added.
+- C5: New flagship F7 "comparison vs published 0.68% as fn of L";
+  updated COMMITMENTS.md.
+- C6: §3.1 ref table commentary block "expected pull of this
+  analysis vs each reference".
+- C7: 2-5 sentence draft captions for F1-F8 added under §10.
+- C8 (folded into A4): §3.3 detector-envelope row added.
+- C9 (folded into B5): §8.6 σ_extra derivation + R direction.
+- C10: New methodology diagram D3 fit decomposition.
+- C11: §2.3 m_Z note clarifies use only in χ² selection.
+- C12: §4.3 ττ row cites Li2025 §4.1 wording.
+- C13 (folded into B11): §6.5 cosθ_miss BDT-substitute argument
+  noted.
+- C14: New [D10] Phase 4b toy plan (1000 nominal, 5000 if
+  tension); added to STRATEGY §11.2 and COMMITMENTS.md.
+- C15: §9 H→Zγ +50% optional stretch test note.
+- C16: New §6.3.1 optional 2D fit (m_recoil × m_μμ) Phase 4a
+  stretch goal.
+- Arb-4: m_Z typography is already consistent (no `mZ`/`m_{Z}`
+  forms found).
+
+### Artifacts produced (fixer iter 1)
+- `phase1_strategy/logs/fixer_iter1_phase1_20260428_064126.md`
+  (incremental session log with FCC-report verbatim quotes)
+- Updated `phase1_strategy/outputs/STRATEGY.md` (in place)
+- Updated `COMMITMENTS.md` (in place)
