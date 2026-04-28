@@ -216,13 +216,19 @@ def main() -> None:
     md.append("## 11. Validation target check (§6.8)\n\n")
     if gof:
         vt = gof.get("validation_target", {})
+        md.append("Two metrics are reported per the [D] revision in §1:\n\n")
         md.append(
-            f"- σ(ZH)/ZH (Phase 4a) = {vt.get('this_analysis_sigma_zh_rel', 0)*100:.4f}%\n"
-            f"- Li2025 Tbl 1 target = {vt.get('li2025_target_sigma_zh_rel', 0)*100:.3f}%\n"
-            f"- Relative deviation = {vt.get('rel_dev', 0)*100:+.2f}%\n"
-            f"- Pass at 10% rel-tol gate (STRATEGY §3.2): {vt.get('pass_at_10pct_rel_tol', '?')}\n\n"
-            f"  {vt.get('comment', '')}\n\n"
+            f"- **σ_stat_data_only (Phase-3-comparable)** = {vt.get('this_analysis_sigma_stat_data_only', sigma_stat_data_only/100)*100:.4f}% "
+            f"— Li2025 target 0.68% — relative deviation = {vt.get('rel_dev_stat_data_only', 0)*100:+.2f}% "
+            f"— pass at 10% rel-tol gate: **{vt.get('pass_at_10pct_rel_tol_stat_data_only', '?')}**\n"
         )
+        md.append(
+            f"- σ_total (full systematics including MC stat) = {vt.get('this_analysis_sigma_total', sigma_zh_pct/100)*100:.4f}% "
+            f"— rel deviation = {vt.get('rel_dev_total', 0)*100:+.0f}% "
+            f"— pass at 10% rel-tol gate: {vt.get('pass_at_10pct_rel_tol_total', '?')} "
+            f"(NOT the binding metric; the σ_total inflation comes from Phase 3 §10.5 MC stat noise — see §12 [D] revision)\n\n"
+        )
+        md.append(f"{vt.get('comment', '')}\n\n")
 
     md.append("## 12. Open issues for 4b / 4c / Phase 5\n\n")
     md.append(

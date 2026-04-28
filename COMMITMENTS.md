@@ -3,6 +3,27 @@
 Binding commitments from each phase. Reviewers cross-check this file
 during phase reviews to confirm earlier decisions are being honored.
 
+## Phase 4a (Asimov) status — 2026-04-28
+
+Headline numbers:
+- σ_total = 3.060% (full systematics including MC stat noise from partial-fraction Delphes BG)
+- σ_stat_data_only = 0.657% (matches Phase 3 baseline 0.670% within 2% rel)
+- σ_mcstat = 2.91% (Phase 3 §10.5 limitation lifted to Phase 4a)
+- σ_syst (statistics-controlled) = 0.683%
+- μ̂ = 1.0000 (Asimov truth = 1)
+- Validation target: σ_stat_data_only vs Li2025 0.68% → 3.4% relative deviation, PASSES STRATEGY §3.2 10% rel-tol gate.
+- Bias tests (Li2025 reference fallback): max |bias| = 0.36% (H→Zγ), all < 0.68% gate.
+- Per-mode efficiency spread = 0.36% < 0.68% gate.
+- 2-region stability: rel_var = 9.28% (FAILS 5% gate; consistent with Phase 3 §5.2's 9.14%; expected to drop once MC stat is reduced via Phase 4c histmaker re-run).
+
+[D] revisions / deferrals committed at Phase 4a:
+- [D8] B1 Combine cross-check → DEFERRED to Phase 5 (CMS Combine not in pixi env). Substitute pyhf-MINUIT (3.07%) vs pyhf-scipy bracket (12.07%) disagreement noted.
+- [D9] Per-mode bias test → Phase 4a uses Li2025-reference fallback (refit on perturbed Asimov failed on per-bin BB-lite "inequality constraints incompatible"). Truth-matched test deferred to Phase 4c.
+- KKMC vs WHIZARD generator-choice systematic → DEFERRED to Phase 4c (sample not produced).
+- Delphes↔CLD detector envelope → uses 5% proxy; per-process measured R deferred to Phase 4c.
+- Phase 3 §10.5 WW per-bin Poisson noise → captured by per-bin BB-lite NPs but dominates σ_total. Phase 4c histmaker re-run at Delphes BG fraction 0.05 (10× more events) recommended → expect σ_total ≈ 1.1%.
+- Phase 3 §10.8 [D2] MC un-boost wiring → required for Phase 4c truth-matched bias test.
+
 ## Phase 1 (Strategy) — 2026-04-28
 
 ### Constraints

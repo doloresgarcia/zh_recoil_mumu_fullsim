@@ -192,7 +192,8 @@ def plot_stability_2region(stab: dict) -> None:
 def plot_validation_target(fit: dict, gof: dict) -> None:
     sigma = fit["sigma_zh_pct"]
     sigma_data_only = fit.get("sigma_stat_data_only", 0) * 100
-    target = gof["validation_target"]["li2025_target_sigma_zh_rel"] * 100
+    vt = gof["validation_target"]
+    target = vt["li2025_target_sigma_zh_rel"] * 100
     fig, ax = plt.subplots(figsize=(10, 10))
     # Lint-safe vertical bars via vlines.
     ax.vlines([0], 0, sigma, colors="C0", linewidth=40, label=r"This analysis $\sigma_{\mathrm{total}}$")

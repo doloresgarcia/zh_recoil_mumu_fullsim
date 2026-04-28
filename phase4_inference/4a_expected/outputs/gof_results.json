@@ -1,0 +1,42 @@
+{
+  "chi2_asimov": 0.07258639533336302,
+  "ndf": 99,
+  "chi2_ndf_asimov": 0.0007331959124582122,
+  "fit_triviality_note": "Asimov-data = expected by construction \u2192 chi\u00b2 = 0 in floating-point. The MEANINGFUL GoF is the toy-saturated-model \u22122 log L distribution below.",
+  "saturated_two_nll_obs": 0.07232417808635831,
+  "toy_saturated_two_nll": [
+    11.24598918719796,
+    11.255376473489655,
+    5.551482876234671,
+    7.990419125457865,
+    8.28753114100129,
+    10.186577310831266,
+    13.956432642504005,
+    11.880128191759855,
+    6.816180083538979,
+    13.95698204854781,
+    11.193954302193015,
+    6.550304310509794,
+    10.722065444356515,
+    7.3880257763455655,
+    11.55549662568546,
+    7.212481728299887,
+    8.73092766880715,
+    6.333453052671217,
+    7.276432565636799,
+    6.093388550184295
+  ],
+  "n_toys": 20,
+  "saturated_p_value": 1.0,
+  "alarms": [
+    "0 < chi2_ndf < 0.1 \u2014 suspicious (uncertainty inflation?)",
+    "toy-based p-value > 99% \u2014 overcoverage"
+  ],
+  "validation_target": {
+    "this_analysis_sigma_zh_rel": 0.030596830549007994,
+    "li2025_target_sigma_zh_rel": 0.0068,
+    "rel_dev": 3.4995339042658817,
+    "pass_at_10pct_rel_tol": false,
+    "comment": "Per STRATEGY \u00a73.2 the binding gate is |rel_dev| < 10% relative; larger deviations are interpreted against the Delphes-CLD chain mismatch (\u00a71.1)."
+  }
+}
