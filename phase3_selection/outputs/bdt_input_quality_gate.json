@@ -1,0 +1,89 @@
+{
+  "n_features": 9,
+  "all_pass_discrimination": false,
+  "modelling_check": "deferred-Phase4a (CLD-signal chain only; Delphes-vs-CLD generator comparison was performed in Phase 2 EXPLORATION \u00a75)",
+  "decision": "use all 9 features per STRATEGY \u00a76.3 / FCC report Tbl 8",
+  "rows": [
+    {
+      "feature": "m_mumu",
+      "auc": 0.5064956521757428,
+      "ks_stat_sig_vs_bg": 0.007832878121083575,
+      "ks_pvalue_sig_vs_bg": 0.0006283110660571665,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "p_Z",
+      "auc": 0.5149521834164701,
+      "ks_stat_sig_vs_bg": 0.46198842880343705,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "theta_ll",
+      "auc": 0.5012326124368807,
+      "ks_stat_sig_vs_bg": 0.29498764906121305,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "muon1_p",
+      "auc": 0.5409226145076701,
+      "ks_stat_sig_vs_bg": 0.14583953628543644,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "muon1_theta",
+      "auc": 0.5005798356391788,
+      "ks_stat_sig_vs_bg": 0.13987724210491706,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "muon2_p",
+      "auc": 0.5603941185224722,
+      "ks_stat_sig_vs_bg": 0.050361530762626505,
+      "ks_pvalue_sig_vs_bg": 3.1446866265351192e-145,
+      "discrimination_pass": true,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "muon2_theta",
+      "auc": 0.501144407528396,
+      "ks_stat_sig_vs_bg": 0.09450250077222927,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": false,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "acoplan",
+      "auc": 0.8387906976923726,
+      "ks_stat_sig_vs_bg": 0.48142837957592965,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": true,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    },
+    {
+      "feature": "acolin",
+      "auc": 0.5765831734095102,
+      "ks_stat_sig_vs_bg": 0.1999081205223161,
+      "ks_pvalue_sig_vs_bg": 0.0,
+      "discrimination_pass": true,
+      "modelling_check_status": "deferred-Phase4a",
+      "modelling_note": "CLD-signal-only chain ([D7-up]); Delphes-signal kinematics comparison done in Phase 2 EXPLORATION \u00a75 and cited there. Phase-4a [D9] bias test will compare full chain (CLD signal vs Delphes signal for selected inputs)."
+    }
+  ]
+}
