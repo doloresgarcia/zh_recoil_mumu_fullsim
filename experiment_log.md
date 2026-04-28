@@ -401,3 +401,18 @@ no overflow arrows, no negative-extending error bars).
 - **9 BDT inputs (no DR(mu,mu)).** Per STRATEGY §6.3 / FCC Tbl 8 parity. dr_mumu is computed in the snapshot for diagnostic purposes only.
 - **Lepton isolation cut not added at Phase 3 first iteration.** STRATEGY §6.1 step 2 mentions it; the smoke cutflow yields without isolation already match FCC Tbl 3 reference within 10%, indicating the chi^2 OS pair selection alone provides the dominant rejection. Reviewer-flag: investigate at Phase 4a whether isolation closes the WW 9% gap.
 
+
+## 2026-04-28 — Phase 3 SELECTION.md complete
+
+Headline numbers (Asimov, stat-only, full statistics on CLD signal +
+fractional Delphes BG with reference-Tbl3-validated yields):
+
+  - sigma_ZH/ZH (Approach B, BDT) = **0.670%** vs paper target 0.68%.
+  - BDT test AUC = 0.9663 (target 0.93, paper 0.95).
+  - Closure pull = 0.68 sigma (< 2 sigma binding).
+  - Operating-point stability rel-var = 9.14% (< 10% binding).
+  - Cutflow yields agree with FCC report Tbl 3 within 8% on all 5 components.
+  - 12 figures lint-clean.
+
+Ready for 1-bot review.
+

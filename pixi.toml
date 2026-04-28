@@ -82,52 +82,19 @@ p2-all = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase2_exploration/src
 # --- Phase 3 Selection tasks ---
 # Key4hep is needed for the fccanalysis histmaker runs. All pure-Python
 # steps use `env -u PYTHONPATH -u PYTHONHOME` to keep pixi's Python isolated.
-p3-histmake-delphes = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_delphes.py'"
-p3-histmake-cld     = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_cld.py'"
-p3-histmake-cld-fallback = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_cld_delphes_fallback.py'"
-p3-histmake-delphes-smoke = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && P3_SMOKE=1 fccanalysis run histmaker_delphes.py'"
-p3-histmake-cld-smoke = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && P3_SMOKE=1 fccanalysis run histmaker_cld.py'"
-p3-build-tree-delphes = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && python phase3_selection/src/build_training_tree.py --chain delphes'"
-p3-build-tree-cld     = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && python phase3_selection/src/build_training_tree.py --chain cld'"
-p3-bdt-delphes    = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_bdt.py --chain delphes"
-p3-bdt-cld        = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_bdt.py --chain cld"
-# v2 variants per REGRESS-3-20260422 ticket §3.1 (CLD stricter early-stop;
-# Delphes hyperparameters unchanged — v2 suffix is for non-destructive
-# artifact naming per methodology/06-review.md §6.6).
-p3-bdt-delphes-v2 = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_bdt.py --chain delphes --version v2"
-p3-bdt-cld-v2     = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_bdt.py --chain cld --version v2"
-p3-nn-delphes     = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_nn.py --chain delphes"
-p3-nn-cld         = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_nn.py --chain cld"
-p3-apply-bdt-delphes = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/apply_bdt.py --chain delphes"
-p3-apply-bdt-cld     = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/apply_bdt.py --chain cld"
-# v2 variants — post-scoring weighted-balanced split per ticket §3.1 fix (a).
-p3-apply-bdt-delphes-v2 = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/apply_bdt.py --chain delphes --version v2"
-p3-apply-bdt-cld-v2     = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/apply_bdt.py --chain cld --version v2"
+p3-histmake-cld           = "bash -c 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_cld.py'"
+p3-histmake-cld-smoke     = "bash -c 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && P3_SMOKE=1 fccanalysis run histmaker_cld.py'"
+p3-histmake-delphes       = "bash -c 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_delphes.py'"
+p3-histmake-delphes-smoke = "bash -c 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && P3_SMOKE=1 fccanalysis run histmaker_delphes.py'"
+p3-build-tree     = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/build_training_tree.py"
+p3-bdt            = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_bdt.py"
+p3-nn             = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/train_nn.py"
+p3-apply-bdt      = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/apply_bdt.py"
 p3-cutflow        = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/cutflow.py"
 p3-approach-compare = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/approach_comparison.py"
 p3-stability-scan = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/stability_scan.py"
-p3-mcstat-ready   = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/mcstat_hist_to_json.py"
-p3-mcstat-ready-v2 = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/mcstat_hist_to_json.py --version v2"
-# Full v2 re-run chain — starts from existing training_tree_{chain}.root
-# (unchanged; the event-level selection is identical), retrains BDT with
-# chain-specific v2 hyperparameters, applies v2 post-scoring rebalance,
-# regenerates mcstat_ready_v2 NPZs. Does NOT touch v1 artifacts.
-p3-all-v2 = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase3_selection/src/train_bdt.py --chain delphes --version v2 && python phase3_selection/src/train_bdt.py --chain cld --version v2 && python phase3_selection/src/apply_bdt.py --chain delphes --version v2 && python phase3_selection/src/apply_bdt.py --chain cld --version v2 && python phase3_selection/src/mcstat_hist_to_json.py --version v2'"
-p3-plots-stacks   = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_stacks.py"
-p3-plots-bdt      = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_bdt.py"
-p3-plots-stability = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_stability.py"
-p3-plots-dualsim  = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_dualsim.py"
-plots-jaeyserm    = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_jaeyserm_compare.py"
-
-# --- Reviewer-comparison probe: muon p-resolution (ad-hoc, not in `all`) ---
-p3-mures-cld     = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_muon_resolution_cld.py'"
-p3-mures-delphes = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_muon_resolution_delphes.py'"
-plots-mures      = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_muon_resolution.py"
-
-# --- Reviewer-comparison probe: muon multiplicity at preselection (ad-hoc) ---
-p3-mucount-cld     = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_muon_count_cld.py'"
-p3-mucount-delphes = "bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_muon_count_delphes.py'"
-plots-mucount      = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_muon_count.py"
+p3-closure        = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/closure_test.py"
+p3-plots          = "env -u PYTHONPATH -u PYTHONHOME python phase3_selection/src/plots_all.py"
 
 # --- Phase 4a Inference (Expected, Asimov) tasks ---
 # All pure-Python; use `env -u PYTHONPATH -u PYTHONHOME` for pixi isolation.
@@ -161,7 +128,7 @@ p4b-all            = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase4_inf
 # --- Analysis-level all task (reproducibility contract; extended per phase) ---
 # Phase 2 + Phase 3: exploration + selection. Future phases (4, 5) append
 # their tasks here so `pixi run all` reproduces the full analysis from scratch.
-all = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase2_exploration/src/read_procdict.py && python phase2_exploration/src/schema_survey.py && python phase2_exploration/src/make_variables_delphes.py && python phase2_exploration/src/make_variables_cld.py && python phase2_exploration/src/cutflow.py && python phase2_exploration/src/rank_variables.py && python phase2_exploration/src/plot_all.py' && bash -lc 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_delphes.py && fccanalysis run histmaker_cld.py' && env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase3_selection/src/build_training_tree.py --chain delphes && python phase3_selection/src/build_training_tree.py --chain cld && python phase3_selection/src/train_bdt.py --chain delphes && python phase3_selection/src/train_bdt.py --chain cld && python phase3_selection/src/train_nn.py --chain delphes && python phase3_selection/src/train_nn.py --chain cld && python phase3_selection/src/apply_bdt.py --chain delphes && python phase3_selection/src/apply_bdt.py --chain cld && python phase3_selection/src/cutflow.py && python phase3_selection/src/approach_comparison.py && python phase3_selection/src/stability_scan.py && python phase3_selection/src/mcstat_hist_to_json.py && python phase3_selection/src/plots_stacks.py && python phase3_selection/src/plots_bdt.py && python phase3_selection/src/plots_dualsim.py'"
+all = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase2_exploration/src/read_procdict.py && python phase2_exploration/src/schema_survey.py && python phase2_exploration/src/make_variables_delphes.py && python phase2_exploration/src/make_variables_cld.py && python phase2_exploration/src/cutflow.py && python phase2_exploration/src/rank_variables.py && python phase2_exploration/src/plot_all.py' && bash -c 'source /cvmfs/sw.hsf.org/key4hep/setup.sh && cd phase3_selection/src && fccanalysis run histmaker_cld.py && fccanalysis run histmaker_delphes.py' && env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase3_selection/src/build_training_tree.py && python phase3_selection/src/train_bdt.py && python phase3_selection/src/train_nn.py && python phase3_selection/src/apply_bdt.py && python phase3_selection/src/cutflow.py && python phase3_selection/src/approach_comparison.py && python phase3_selection/src/stability_scan.py && python phase3_selection/src/closure_test.py && python phase3_selection/src/plots_all.py'"
 # --- Analysis tasks: add as you write scripts ---
 # Each script gets an independently runnable task.
 # The "all" task chains the full sequence — this is the reproducibility contract.
