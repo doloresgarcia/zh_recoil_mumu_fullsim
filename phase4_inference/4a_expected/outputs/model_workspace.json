@@ -80,7 +80,7 @@
               "data": null
             },
             {
-              "name": "staterr_ZH_low_mva",
+              "name": "mcstat_low_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -877,7 +877,7 @@
               }
             },
             {
-              "name": "staterr_WW_low_mva",
+              "name": "mcstat_low_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -1784,7 +1784,7 @@
               }
             },
             {
-              "name": "staterr_ZZ_low_mva",
+              "name": "mcstat_low_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -2691,7 +2691,7 @@
               }
             },
             {
-              "name": "staterr_Zmumu_low_mva",
+              "name": "mcstat_low_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -3598,7 +3598,7 @@
               }
             },
             {
-              "name": "staterr_Rare_low_mva",
+              "name": "mcstat_low_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -4507,7 +4507,7 @@
               "data": null
             },
             {
-              "name": "staterr_ZH_high_mva",
+              "name": "mcstat_high_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -5304,7 +5304,7 @@
               }
             },
             {
-              "name": "staterr_WW_high_mva",
+              "name": "mcstat_high_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -6211,7 +6211,7 @@
               }
             },
             {
-              "name": "staterr_ZZ_high_mva",
+              "name": "mcstat_high_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -7118,7 +7118,7 @@
               }
             },
             {
-              "name": "staterr_Zmumu_high_mva",
+              "name": "mcstat_high_mva",
               "type": "staterror",
               "data": [
                 0.0,
@@ -8025,7 +8025,7 @@
               }
             },
             {
-              "name": "staterr_Rare_high_mva",
+              "name": "mcstat_high_mva",
               "type": "staterror",
               "data": [
                 0.0,

@@ -90,14 +90,18 @@ def build_nominal_workspace() -> dict:
             # Signal strength POI ('mu') only on the ZH sample.
             if sample == "ZH":
                 mods.append({"name": "mu", "type": "normfactor", "data": None})
-            # Per-bin Barlow-Beeston-lite (`staterror`) per (sample, region).
+            # MC stat noise per-bin Barlow-Beeston-lite (`staterror`).
+            # pyhf joins identical-name `staterror` modifiers across samples
+            # in the same channel into a SHARED per-bin NP — so the total
+            # parameter count is 50 bins × 2 channels = 100 BB-lite NPs (not
+            # 500 as a naive count would suggest). The shared NP is the
+            # standard Barlow-Beeston-lite construction.
             sw2 = sumw2[(sample, region)]
             yld = yields[(sample, region)]
-            # `staterror` data is the Gaussian sigma per bin in absolute yield.
             stat_sigma = np.sqrt(np.maximum(sw2, 0.0))
             mods.append(
                 {
-                    "name": f"staterr_{sample}_{region}",
+                    "name": f"mcstat_{region}",  # shared across samples in the channel
                     "type": "staterror",
                     "data": stat_sigma.tolist(),
                 }

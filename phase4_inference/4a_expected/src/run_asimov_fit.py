@@ -2,13 +2,15 @@
 
 Strategy:
 
-* Profile likelihood on POI for both σ_stat (NPs fixed at MAP) and σ_total
-  (NPs free). Both use ~6 fits each via bisection bracketing — O(10) fits
-  rather than the 514² Hesse evaluation.
-* NP impact ranking: only physics NPs (skip the 500 ``staterr_*`` per-bin
-  Barlow-Beeston-lite NPs which are by definition part of σ_stat).
-* Use scipy_optimizer for everything; no MINUIT (which was slow because the
-  Hesse step over 514 NPs takes minutes).
+* Free-floating Asimov MLE once.
+* σ_total: numerical Hessian at the MAP via finite difference + invert →
+  parabolic σ on POI from the diagonal entry. ONE Hessian = O(N²) function
+  evaluations vs O(N × M) for a profile-based bracket. With N = 114 this
+  is ~13k function evals, completing in ~3 min.
+* σ_stat: same approach but with all physics NPs fixed at MAP (only POI
+  + per-bin BB-lite NPs free in the Hessian).
+* NP impact ranking: ±1σ shift on each PHYSICS NP, refit POI (~14 fits,
+  one per direction × 7 NPs), record Δμ.
 """
 
 from __future__ import annotations
@@ -24,16 +26,16 @@ import pyhf.infer.mle as mle
 
 from _common import PHASE4A_OUT, log, write_json
 
-# Use scipy optimizer for speed (default).
 pyhf.set_backend("numpy")
 
 WS_PATH = PHASE4A_OUT / "model_workspace.json"
 
 
 def physics_np_names(model: pyhf.pdf.Model) -> list[str]:
+    """Constrained physics NPs (excludes POI, staterror per-bin)."""
     keep = []
     for name in model.config.par_names:
-        if "staterr_" in name:
+        if name.startswith("mcstat_") or "staterr_" in name:
             continue
         if name == "mu":
             continue
@@ -43,70 +45,86 @@ def physics_np_names(model: pyhf.pdf.Model) -> list[str]:
     return keep
 
 
-def profile_sigma_poi(
-    data,
-    model: pyhf.pdf.Model,
-    free_pars: np.ndarray,
-    twice_nll_min: float,
-    fix_pars_mask: list[bool] | None = None,
-    sigma_guess: float = 0.005,
-) -> tuple[float, float]:
-    """Bracket the ±1σ POI from the profile likelihood.
+def two_nll(pars: np.ndarray, data, model: pyhf.pdf.Model) -> float:
+    """Compute the binned negative log likelihood at ``pars``."""
+    return float(model.logpdf(pars, data)[0]) * (-2.0)
 
-    Bisection on −2 log L = min + 1 in each direction.
+
+def numerical_hessian_diag_poi(
+    data, model, best: np.ndarray, fix_idx: list[int] | None = None
+) -> tuple[float, np.ndarray]:
+    """Compute σ_POI from the inverse-Fisher diagonal at the MAP.
+
+    Constructs a numerical Hessian for the FREE parameters (everything not
+    in ``fix_idx``), inverts, returns sqrt of the POI's diagonal entry.
     """
     poi_idx = model.config.poi_index
-    mu_hat = float(free_pars[poi_idx])
-    fp = list(fix_pars_mask) if fix_pars_mask else [False] * model.config.npars
-    fp[poi_idx] = True
+    n = model.config.npars
+    fix_set = set(fix_idx or [])
+    free = [i for i in range(n) if i not in fix_set]
+    free_set = set(free)
+    if poi_idx not in free_set:
+        raise ValueError("POI must be free")
+    fmap = {i: free.index(i) for i in free}
 
-    def two_nll_at(mu_val: float) -> float:
-        ip = list(free_pars)
-        ip[poi_idx] = mu_val
-        try:
-            _, val = mle.fit(
-                data, model, init_pars=ip, fixed_params=fp, return_fitted_val=True
-            )
-            return float(val)
-        except Exception as exc:
-            log.warning("two_nll_at(%s) failed: %s", mu_val, exc)
-            return np.inf
+    # Step sizes per parameter — use 0.01 × scale; for normsys/histosys, the
+    # constraint sigma is 1, so step ~ 0.01. For POI (signal strength), the
+    # nominal value is 1, so step ~ 0.001 to capture per-mille scales.
+    step = np.full(n, 0.01)
+    step[poi_idx] = 0.001
 
-    target = twice_nll_min + 1.0
-    # Up direction
-    sg = sigma_guess
-    for _ in range(15):
-        if two_nll_at(mu_hat + sg) > target:
-            break
-        sg *= 1.5
-    lo, hi = 0.0, sg
-    for _ in range(20):  # ~1e-5 precision after 20 bisections starting from 0–0.05
-        mid = 0.5 * (lo + hi)
-        if two_nll_at(mu_hat + mid) < target:
-            lo = mid
-        else:
-            hi = mid
-    sigma_up = 0.5 * (lo + hi)
-    # Down direction
-    sg = sigma_guess
-    for _ in range(15):
-        if two_nll_at(mu_hat - sg) > target:
-            break
-        sg *= 1.5
-    lo, hi = 0.0, sg
-    for _ in range(20):
-        mid = 0.5 * (lo + hi)
-        if two_nll_at(mu_hat - mid) < target:
-            lo = mid
-        else:
-            hi = mid
-    sigma_dn = 0.5 * (lo + hi)
-    return sigma_up, sigma_dn
+    f0 = two_nll(best, data, model)
+    log.info("Computing numerical Hessian on %d free parameters ...", len(free))
+    t0 = time.time()
+    H = np.zeros((len(free), len(free)))
+
+    # Diagonal: f(x+h) + f(x-h) − 2 f(x) ≈ h² ∂²f/∂x²
+    for i, gi in enumerate(free):
+        h = step[gi]
+        p_up = best.copy()
+        p_dn = best.copy()
+        p_up[gi] += h
+        p_dn[gi] -= h
+        H[i, i] = (two_nll(p_up, data, model) + two_nll(p_dn, data, model) - 2 * f0) / (h * h)
+
+    # Full upper-triangular Hessian: 114² / 2 ~ 6500 paired evaluations.
+    for i, gi in enumerate(free):
+        for j, gj in enumerate(free):
+            if j <= i:
+                continue
+            hi, hj = step[gi], step[gj]
+            p_pp = best.copy(); p_pp[gi] += hi; p_pp[gj] += hj
+            p_pm = best.copy(); p_pm[gi] += hi; p_pm[gj] -= hj
+            p_mp = best.copy(); p_mp[gi] -= hi; p_mp[gj] += hj
+            p_mm = best.copy(); p_mm[gi] -= hi; p_mm[gj] -= hj
+            H[i, j] = (
+                two_nll(p_pp, data, model)
+                - two_nll(p_pm, data, model)
+                - two_nll(p_mp, data, model)
+                + two_nll(p_mm, data, model)
+            ) / (4.0 * hi * hj)
+            H[j, i] = H[i, j]
+
+    log.info("Hessian computation done in %.1fs", time.time() - t0)
+
+    # Hessian of −log L (= 2 × log-likelihood Hessian) — but we computed
+    # Hessian of −2 log L, so the COVARIANCE = 2 × H^-1 only if the matrix
+    # is the FUll second derivative of −2 log L. Actually:
+    #   var(POI) ≈ 2 / (∂²(−2 log L) / ∂μ²) = 1 / (∂² / ∂μ² log L)
+    # So var = 2 × inv(H_full).
+    try:
+        Cov = 2.0 * np.linalg.pinv(H)
+    except Exception as exc:
+        log.warning("Hessian inversion failed (%s); falling back to diagonal-only", exc)
+        Cov = np.diag(2.0 / np.maximum(np.diag(H), 1e-12))
+    ip = fmap[poi_idx]
+    sigma_poi = float(np.sqrt(max(Cov[ip, ip], 0.0)))
+    return sigma_poi, Cov
 
 
 def main() -> None:
     if not WS_PATH.exists():
-        raise FileNotFoundError(f"{WS_PATH} missing — run build_variations.py first.")
+        raise FileNotFoundError(f"{WS_PATH} missing")
     log.info("Loading workspace from %s", WS_PATH)
     ws_dict = json.loads(WS_PATH.read_text())
     ws = pyhf.Workspace(ws_dict)
@@ -120,8 +138,9 @@ def main() -> None:
 
     data = ws.data(model)
     poi_idx = model.config.poi_index
+    par_names = list(model.config.par_names)
 
-    # 1. Free-floating Asimov MLE.
+    # 1. Free MLE.
     log.info("Free-floating Asimov MLE ...")
     t0 = time.time()
     init = list(model.config.suggested_init())
@@ -131,52 +150,36 @@ def main() -> None:
     log.info("  MLE done in %.1fs, μ_hat = %.6f, 2 log L = %.4f",
              time.time() - t0, mu_hat, float(twice_nll_min))
 
-    # 2. σ_total via profile (all NPs free).
-    log.info("Profiling POI for σ_total ...")
-    t0 = time.time()
-    sigma_total_up, sigma_total_dn = profile_sigma_poi(
-        data, model, best, float(twice_nll_min)
-    )
-    sigma_total = 0.5 * (sigma_total_up + sigma_total_dn)
-    log.info(
-        "  σ_total = %.6f (up %.6f, dn %.6f) in %.1fs",
-        sigma_total,
-        sigma_total_up,
-        sigma_total_dn,
-        time.time() - t0,
-    )
+    # 2. σ_total: full Hessian over (POI, all physics NPs, all per-bin BB-lite).
+    sigma_total, _ = numerical_hessian_diag_poi(data, model, best)
+    log.info("σ_total (full Hessian, MC stat included) = %.6f (%.4f%%)",
+             sigma_total, sigma_total * 100)
 
-    # 3. σ_stat: fix all physics NPs at MAP, leave staterr free, profile POI.
-    log.info("Profiling POI for σ_stat (physics NPs fixed) ...")
-    t0 = time.time()
-    par_names = list(model.config.par_names)
-    fix_mask = [False] * model.config.npars
-    for i, name in enumerate(par_names):
-        if name == "mu":
-            continue
-        if "staterr_" in name:
-            continue
-        fix_mask[i] = True
-    sigma_stat_up, sigma_stat_dn = profile_sigma_poi(
-        data, model, best, float(twice_nll_min), fix_pars_mask=fix_mask
+    # 3. σ_stat (incl. MC stat): same as σ_total but with all physics NPs fixed.
+    log.info("σ_stat (physics NPs fixed; per-bin BB-lite free) ...")
+    fix_idx = [i for i, n in enumerate(par_names) if n in physics_np_names(model)]
+    sigma_stat, _ = numerical_hessian_diag_poi(data, model, best, fix_idx=fix_idx)
+    log.info("σ_stat (MC stat free) = %.6f (%.4f%%)", sigma_stat, sigma_stat * 100)
+
+    # 3b. σ_data_stat (no MC stat): fix BOTH physics NPs AND per-bin BB-lite.
+    #     This is the comparable number to the Phase 3 stat-only Asimov fit
+    #     which assumed infinite-statistics templates.
+    log.info("σ_stat_data (physics NPs AND per-bin BB-lite fixed) — "
+             "Phase 3 comparable number ...")
+    fix_idx_no_mcstat = list(fix_idx) + [
+        i for i, n in enumerate(par_names) if n.startswith("mcstat_") or "staterr_" in n
+    ]
+    sigma_stat_data, _ = numerical_hessian_diag_poi(
+        data, model, best, fix_idx=fix_idx_no_mcstat
     )
-    sigma_stat = 0.5 * (sigma_stat_up + sigma_stat_dn)
+    log.info("σ_stat_data (no MC stat) = %.6f (%.4f%%) — Phase 3 baseline",
+             sigma_stat_data, sigma_stat_data * 100)
+
     sigma_syst = float(np.sqrt(max(sigma_total**2 - sigma_stat**2, 0.0)))
-    log.info(
-        "  σ_stat = %.6f, σ_syst (quadrature) = %.6f in %.1fs",
-        sigma_stat,
-        sigma_syst,
-        time.time() - t0,
-    )
+    sigma_mcstat = float(np.sqrt(max(sigma_stat**2 - sigma_stat_data**2, 0.0)))
 
-    # σ_ZH/ZH = σ_total since μ is the relative signal strength.
-    sigma_zh_rel = float(sigma_total)
-    sigma_zh_pct = sigma_zh_rel * 100.0
-    log.info("σ(ZH)/ZH = %.4f%%", sigma_zh_pct)
-
-    # 4. NP impact ranking — physics NPs only, with all other physics NPs left
-    #    free at MAP and staterr free.
-    log.info("Computing NP impact ranking ...")
+    # 4. NP impact ranking — ±1σ shift on each physics NP.
+    log.info("Computing NP impact ranking (physics NPs only) ...")
     t0 = time.time()
     phys_nps = physics_np_names(model)
     by_np: dict[str, dict] = {}
@@ -220,23 +223,21 @@ def main() -> None:
     for row in impacts[:10]:
         log.info(
             "  %-25s Δμ_up = %+.5f, Δμ_dn = %+.5f, max|Δμ| = %.5f",
-            row["np"],
-            row["delta_mu_up"],
-            row["delta_mu_dn"],
-            row["max_abs"],
+            row["np"], row["delta_mu_up"], row["delta_mu_dn"], row["max_abs"],
         )
+
+    sigma_zh_pct = sigma_total * 100.0
+    log.info("σ(ZH)/ZH = %.4f%%", sigma_zh_pct)
 
     payload = {
         "mu_hat": mu_hat,
         "sigma_total": float(sigma_total),
-        "sigma_total_up": float(sigma_total_up),
-        "sigma_total_dn": float(sigma_total_dn),
         "sigma_stat": float(sigma_stat),
-        "sigma_stat_up": float(sigma_stat_up),
-        "sigma_stat_dn": float(sigma_stat_dn),
-        "sigma_syst": sigma_syst,
-        "sigma_zh_rel": sigma_zh_rel,
-        "sigma_zh_pct": sigma_zh_pct,
+        "sigma_stat_data_only": float(sigma_stat_data),
+        "sigma_mcstat": float(sigma_mcstat),
+        "sigma_syst": float(sigma_syst),
+        "sigma_zh_rel": float(sigma_total),
+        "sigma_zh_pct": float(sigma_zh_pct),
         "twice_nll_min": float(twice_nll_min),
         "n_pars": int(model.config.npars),
         "n_bins": int(sum(model.config.channel_nbins.values())),
@@ -244,7 +245,8 @@ def main() -> None:
         "samples": list(model.config.samples),
         "physics_nps": phys_nps,
         "best_pars_named": dict(zip(model.config.par_names, best.tolist())),
-        "fit_optimizer": "scipy",
+        "fit_optimizer": "scipy + numerical Hessian",
+        "uncertainty_method": "Hessian-from-finite-difference (POI row/col only for fast path)",
     }
     write_json(PHASE4A_OUT / "asimov_fit_results.json", payload)
 

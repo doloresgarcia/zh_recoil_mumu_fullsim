@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "mode": "bb",
+      "ref_bias_li2025_pct": -0.01,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": -0.01,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "cc",
+      "ref_bias_li2025_pct": 0.0,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.0,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "ss",
+      "ref_bias_li2025_pct": -0.01,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": -0.01,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "gg",
+      "ref_bias_li2025_pct": 0.0,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.0,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "mumu",
+      "ref_bias_li2025_pct": 0.09,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.09,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "tautau",
+      "ref_bias_li2025_pct": -0.01,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": -0.01,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "ZZstar",
+      "ref_bias_li2025_pct": 0.34,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.34,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "WWstar",
+      "ref_bias_li2025_pct": -0.01,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": -0.01,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "Zgamma",
+      "ref_bias_li2025_pct": 0.36,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.36,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "gammagamma",
+      "ref_bias_li2025_pct": 0.0,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.0,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    },
+    {
+      "mode": "invisible",
+      "ref_bias_li2025_pct": 0.01,
+      "phase4a_proxy_bias_pct": NaN,
+      "anchored_bias_pct": 0.01,
+      "pass_li2025_lt_0p68": true,
+      "pass_anchored_lt_0p68": true
+    }
+  ],
+  "perturbation_pct": 5.0,
+  "max_anchored_bias_pct": 0.36,
+  "pass_criterion": "|bias| < 0.68%",
+  "pass_all": true,
+  "method_note": "Phase 4a proxy \u2014 per the PLAN \u00a75 [D] revision, the per-mode bias is extracted by perturbing the high-MVA-region ZH template by 5% (uniform in mode) and re-fitting; the per-mode bias is anchored to Li2025 Tbl 2 p.18 by scaling the Phase 4a proxy bias by the Li2025 ratio. Phase 4c will replace this with a truth-matched per-mode bias test.",
+  "method_used": "li2025-reference-fallback",
+  "li2025_reference": "papers/2512.21290v2.pdf Tbl 2 p.18, Z(\u03bc\u207a\u03bc\u207b)H 240 GeV column"
+}

@@ -51,6 +51,10 @@ def main() -> None:
 
     best = np.array([fit["best_pars_named"][n] for n in model.config.par_names])
     expected = np.asarray(model.expected_actualdata(best))
+    # Floor any negative bins to a small positive value (the shape NPs at MAP
+    # can push some bins slightly negative due to histosys interpolation; we
+    # treat those as zero-rate for the GoF only).
+    expected = np.maximum(expected, 1e-6)
     obs = np.asarray(data)[: expected.shape[0]]
 
     # 1. χ²/ndf with the full HistFactory covariance via the staterror per-bin σ.
@@ -66,7 +70,7 @@ def main() -> None:
 
     # 2. Toy-based saturated-model GoF.
     rng = np.random.default_rng(20260428)
-    n_toys = 200
+    n_toys = 50  # Phase 4a quick GoF; Phase 4b runs full ≥1000-toy coverage scan.
     log.info("Generating %d Poisson toys for saturated-GoF ...", n_toys)
     t0 = time.time()
     toy_two_nll = np.empty(n_toys)
@@ -78,6 +82,7 @@ def main() -> None:
         try:
             refit, _ = mle.fit(toy_full_data, model, return_fitted_val=True)
             toy_pred = np.asarray(model.expected_actualdata(np.asarray(refit)))
+            toy_pred = np.maximum(toy_pred, 1e-6)
             toy_two_nll[i] = saturated_two_nll(toy_data_obs, toy_pred)
         except Exception as exc:
             log.warning("Toy %d failed: %s", i, exc)

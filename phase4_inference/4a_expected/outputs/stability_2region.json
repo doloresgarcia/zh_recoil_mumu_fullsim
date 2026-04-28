@@ -1,0 +1,39 @@
+{
+  "boundaries": [
+    0.81,
+    0.83,
+    0.86,
+    0.91
+  ],
+  "results": [
+    {
+      "boundary": 0.81,
+      "mu_hat": 1.0,
+      "sigma_mu": 0.03186089566469774,
+      "sigma_pct": 3.186089566469774
+    },
+    {
+      "boundary": 0.83,
+      "mu_hat": 1.0,
+      "sigma_mu": 0.03172932637089676,
+      "sigma_pct": 3.172932637089676
+    },
+    {
+      "boundary": 0.86,
+      "mu_hat": 1.0,
+      "sigma_mu": 0.030306557496124598,
+      "sigma_pct": 3.0306557496124595
+    },
+    {
+      "boundary": 0.91,
+      "mu_hat": 1.0000000015079213,
+      "sigma_mu": 0.029008875256466393,
+      "sigma_pct": 2.900887525646639
+    }
+  ],
+  "rel_variation": 0.09281982714779055,
+  "pass_5pct_gate": false,
+  "criterion": "rel-var < 5% across 2-region BDT-boundary scan (STRATEGY \u00a77.3 lifted to Phase 4a per Phase 3 \u00a710.1)",
+  "phase3_1region_rel_var": 0.0914,
+  "comment": "Phase 3 \u00a75.2 reported rel-var = 9.14% across the 1-region scan {0.5, 0.66, 0.83, 0.95}, FAILING the 5% binding gate from STRATEGY \u00a77.3. Phase 3 \u00a710.1 deferred the test to Phase 4a in the 2-region fit configuration. This script reruns the scan in 2-region mode."
+}

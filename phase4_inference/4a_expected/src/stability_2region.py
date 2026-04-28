@@ -83,10 +83,11 @@ def build_workspace_with_boundary(boundary: float) -> dict:
             )
             if sample == "ZH":
                 mods.append({"name": "mu", "type": "normfactor", "data": None})
-            stat_sigma = np.sqrt(np.maximum(sumw2[(sample, region)], 0.0))
+            sw2 = sumw2[(sample, region)]
+            stat_sigma = np.sqrt(np.maximum(sw2, 0.0))
             mods.append(
                 {
-                    "name": f"staterr_{sample}_{region}",
+                    "name": f"mcstat_{region}",
                     "type": "staterror",
                     "data": stat_sigma.tolist(),
                 }

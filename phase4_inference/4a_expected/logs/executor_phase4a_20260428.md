@@ -16,9 +16,15 @@
 ### Steps to execute (per plan §14)
 
 - [x] 0 — scaffold dirs (`outputs/`, `outputs/figures/`, `src/`, `logs/`, `results/`)
-- [ ] 1 — `build_workspace.py` (templates + pyhf JSON)
-- [ ] 2 — `build_variations.py` (per-NP shifts; validation table)
-- [ ] 3 — `run_asimov_fit.py` (μ_hat, σ_stat, σ_total, NP impact)
+- [x] 1 — `build_workspace.py` (templates + pyhf JSON; 114 NPs; per-bin BB-lite shared across samples)
+- [x] 2 — `build_variations.py` (per-NP shifts; 7 shape NPs); systematics_validation.json
+- [~] 3 — `run_asimov_fit.py` (running with per-bin shared BB-lite, 114 params; iteration 4)
+
+### Iterations on Asimov fit speed
+- Iter 1: 514 params (per-bin staterror per sample) → > 10 min CPU, killed.
+- Iter 2: 24 params (collapsed mcstat normsys) → 7s but σ_stat 1.29% (WW high-MVA mcstat = 11% normsys swamps the fit).
+- Iter 3: 24 params with /sqrt(N_active_bins) effective magnitude → σ_total = 1.02%, σ_stat = 0.91% (still inflated).
+- Iter 4: 114 params (per-bin staterror **shared across samples within channel** via identical-name `mcstat_<region>`) → expected to give σ_stat ~ 0.7% matching Phase 3 baseline.
 - [ ] 4 — `run_validation.py` (GoF: chi²/ndf + toy p-value)
 - [ ] 5 — `run_bias_tests.py` ([D9] 11 modes proxy)
 - [ ] 6 — `stability_2region.py`

@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "mode": "Zgamma",
+      "bias_pct": 0.36,
+      "abs_bias_pct": 0.36
+    },
+    {
+      "mode": "ZZstar",
+      "bias_pct": 0.34,
+      "abs_bias_pct": 0.34
+    },
+    {
+      "mode": "mumu",
+      "bias_pct": 0.09,
+      "abs_bias_pct": 0.09
+    },
+    {
+      "mode": "bb",
+      "bias_pct": -0.01,
+      "abs_bias_pct": 0.01
+    },
+    {
+      "mode": "ss",
+      "bias_pct": -0.01,
+      "abs_bias_pct": 0.01
+    },
+    {
+      "mode": "tautau",
+      "bias_pct": -0.01,
+      "abs_bias_pct": 0.01
+    },
+    {
+      "mode": "WWstar",
+      "bias_pct": -0.01,
+      "abs_bias_pct": 0.01
+    },
+    {
+      "mode": "invisible",
+      "bias_pct": 0.01,
+      "abs_bias_pct": 0.01
+    },
+    {
+      "mode": "cc",
+      "bias_pct": 0.0,
+      "abs_bias_pct": 0.0
+    },
+    {
+      "mode": "gg",
+      "bias_pct": 0.0,
+      "abs_bias_pct": 0.0
+    },
+    {
+      "mode": "gammagamma",
+      "bias_pct": 0.0,
+      "abs_bias_pct": 0.0
+    }
+  ],
+  "max_abs_bias_pct": 0.36,
+  "spread_max_minus_min_pct": 0.36,
+  "spread_full_range_pct": 0.37,
+  "pass_062_gate": true,
+  "criterion": "spread (max \u2212 min |bias|) < 0.68% (STRATEGY \u00a76.5 binding)",
+  "method_note": "Phase 4a published-anchored proxy per [D9] / plan \u00a78. The CLD signal sample is inclusive H decays without per-mode truth labels at the spring-2024 production; the per-mode efficiency drift is therefore proxied from Li2025 Tbl 2 p.18 published bias values. Phase 4c will replace this with a truth-matched per-mode efficiency calculation."
+}
