@@ -31,7 +31,11 @@ during phase reviews to confirm earlier decisions are being honored.
 - **[D3]** Sort chosen muon pair by |p| descending **after**
   `resonanceBuilder_mass_recoil`. Pitfall #2 of `prompt.md`.
 - **[D4]** `MUON_SCALE_REL = 1×10⁻⁵` (calibration-based, jeyserma
-  `analysis.py:391`); not the IDEA design 1×10⁻³. Pitfall #3.
+  `analysis.py:391`; matching `[FCCReport2025]` §6.4 p. 53–54
+  "conservative estimate"); not the IDEA design 1×10⁻³ (uncalibrated
+  upper bound) and not the 10⁻⁶ statistical potential. Pitfall #3.
+  Phase 4a sensitivity scan {10⁻⁶, 10⁻⁵, 10⁻⁴} (binding) per
+  `methodology/06-review.md` §6.4 single-source-domination audit.
 - **[D5]** `LUMI = 1.08 × 10⁷ pb⁻¹` (= 10.8 ab⁻¹). Pitfall #4.
 - **[D6]** Do **not** use `cos(theta_miss)` in selection cut nor BDT
   inputs (model-independence preservation; prompt note).

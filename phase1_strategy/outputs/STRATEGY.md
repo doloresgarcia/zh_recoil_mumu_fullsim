@@ -566,28 +566,72 @@ sensitivity scan is the binding audit.
 
 ### 8.4 Justification for [D4] muon momentum scale = 10⁻⁵
 
-The IDEA design report (Benedikt et al. 2019, Eur. Phys. J. Spec. Top.
-228, 400; cited in the paper as ref [1]) gives a worst-case
-*uncalibrated* upper bound of 0.1% (10⁻³) on muon momentum scale.
-The reference paper authors' analysis code (jeyserma/FCCAnalyzer
-analysis.py:391–392) tightens this to 10⁻⁵ — 100× smaller —
-because at FCC-ee the Z-pole runs deliver ≥10⁵× more Z bosons
-than LEP, so the muon momentum scale will be calibrated *in situ*
-from the Z lineshape with relative uncertainty in the 10⁻⁵–10⁻⁶
-range (FCC report §6.4: "100M Z bosons from the radiative return,
-hence the statistical potential to determine in-situ the scale
-with a relative uncertainty of 0.11 MeV / 90 GeV = 10⁻⁶,
-comparable to the Z mass relative uncertainty"; "10⁻⁵ as a
-conservative estimate"). This analysis adopts the **calibration-
-based** value, **not** the design-spec upper bound, because the
-purpose of σ_ZH is to project FCC-ee performance after
-calibration, not to bound it under uncalibrated assumptions
-(pitfall #3 of `prompt.md`). The reviewer should validate this
-choice. If 10⁻³ were used instead, the muon-scale NP would
-inflate ~100× and dominate the systematic budget at the rank-1
-level (~17% of the total, per pitfall #3 — to be re-checked at
-Phase 4a). With 10⁻⁵ this contribution is ~0.0001% on σ
-(FCC report Fig 42), well below the 0.094% BES contribution.
+There are three numbers in tension on the muon momentum scale prior:
+
+- **10⁻³** — uncalibrated design upper bound from the IDEA design
+  report (Benedikt et al. 2019, Eur. Phys. J. Spec. Top. 228, 400;
+  cited in [Li2025] as ref [1]).
+- **10⁻⁵** — value adopted by the reference paper authors' public
+  analysis code (`jeyserma/FCCAnalyzer/.../analysis.py:391-392`,
+  `lepton_momentum_scale(±1e-5)`); also adopted as the "conservative
+  estimate" in [FCCReport2025] §6.4.
+- **10⁻⁶** — statistical potential of the in-situ Z-pole calibration
+  per [FCCReport2025] §6.4 derivation.
+
+Verbatim from [FCCReport2025] §6.4 (pages 53-54):
+
+> "The lepton momentum scale can safely be assumed to be in the order
+> of 10⁻⁵ due to the large statistical power of radiative return
+> events, which could constrain the lepton scale up to this precision."
+> [page 53]
+>
+> "with 5 ab⁻¹ of data at √s = 240 GeV, we will have about 100 M of Z
+> bosons from the radiative return, hence 3 M (per lepton flavor) of
+> Z → ℓℓ that can be used to calibrate the scale. … MeV, hence an
+> uncertainty on the peak position of 200 MeV / √(3 × 10⁶) = 0.11 MeV.
+> Hence, there is the statistical potential to determine in-situ the
+> scale with a relative uncertainty of 0.11 MeV / 90 GeV = 10⁻⁶,
+> comparable to the (by then) relative uncertainty on the Z mass.
+> However, since it is not proven yet that the stability of the
+> magnetic field can be controlled to the level of 10⁻⁶ or better, we
+> can take 10⁻⁵ as a conservative estimate (NMR probes should allow
+> monitoring of the field to that level)." [pages 53-54]
+
+**Reading.** 10⁻⁶ is the *statistical potential* of the Z-pole
+calibration; the 10⁻⁵ that [FCCReport2025] §6.4 and `jeyserma:391` use
+is a *conservative estimate* that adds margin for *systematic* effects
+(in particular B-field stability, which the FCC report flags as not
+yet demonstrated at the 10⁻⁶ level); 10⁻³ is the *uncalibrated*
+design upper bound, applicable only if the in-situ calibration is not
+performed.
+
+**[D4] choice (1×10⁻⁵).** This analysis adopts 10⁻⁵ matching the
+reference implementation `jeyserma/FCCAnalyzer/.../analysis.py:391`
+and the [FCCReport2025] §6.4 conservative estimate. The choice is
+*not* the 10⁻³ design upper bound, because σ_ZH projects FCC-ee
+performance *after* calibration, not under uncalibrated assumptions
+(pitfall #3 of `prompt.md`). With 10⁻⁵ the muon-scale NP impact is
+~0.000068% on σ ([FCCReport2025] Fig 42 page 51), well below the
+0.094778% BES contribution. With 10⁻³ the contribution would inflate
+~100²× (since the impact scales like the prior squared on a Gaussian
+NP for which the NP is already in its profiled minimum) and dominate
+the systematic budget at rank 1 (~17% of total, per pitfall #3).
+
+**Phase 4a Single-source-domination audit (binding, per
+methodology/06-review.md §6.4).** Even though [D4] is rank-1
+precision-critical, it is *not* the dominant systematic at the
+adopted prior; BES is. The audit is required regardless. We commit to
+a Phase 4a sensitivity scan over the prior chain {10⁻⁶, 10⁻⁵, 10⁻⁴},
+reporting at each value:
+
+1. The σ(ZH)/ZH precision (statistical and total).
+2. The muon-scale NP rank in the impact ranking.
+3. The pre-fit and post-fit constraint on the NP (does the fit pull
+   the prior tighter than 10⁻⁵?).
+
+The full chain {10⁻⁶, 10⁻⁵, 10⁻⁴, 10⁻³} is *not* needed because 10⁻³
+is uncalibrated and out of operational scope; the ladder {10⁻⁶, 10⁻⁵,
+10⁻⁴} brackets the calibrated regime.
 
 ### 8.5 ISR / FSR / muon resolution: medium-confidence assignments
 
@@ -762,8 +806,14 @@ Methodology diagrams (drawn at Phase 5 for the AN):
   opposite the FCCAnalyses helper's default sign. Pitfall #1.
 - **[D3]** Sort the chosen muon pair by |p| descending **after**
   `resonanceBuilder_mass_recoil`. Pitfall #2.
-- **[D4]** `MUON_SCALE_REL = 1×10⁻⁵` (calibration-based, jeyserma
-  analysis.py:391; not the IDEA design 1×10⁻³). Pitfall #3.
+- **[D4]** `MUON_SCALE_REL = 1×10⁻⁵` (calibration-based,
+  `jeyserma/FCCAnalyzer/.../analysis.py:391`, matching
+  [FCCReport2025] §6.4 p. 53–54 "conservative estimate"; not the IDEA
+  design 1×10⁻³ uncalibrated upper bound, and not the 10⁻⁶
+  statistical potential of the Z-pole calibration). Pitfall #3.
+  **Phase 4a sensitivity scan {10⁻⁶, 10⁻⁵, 10⁻⁴}** (binding) —
+  see §8.4 for the full discussion and per `methodology/06-review.md`
+  §6.4 single-source-domination audit.
 - **[D5]** `LUMI = 1.08 × 10⁷ pb⁻¹` (= 10.8 ab⁻¹). Pitfall #4.
 - **[D6]** Do **not** use `cos(theta_miss)` in the cut nor BDT
   inputs — kills model independence (prompt note).
