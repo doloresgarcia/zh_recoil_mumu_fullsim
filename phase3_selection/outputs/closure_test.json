@@ -4,10 +4,11 @@
   "S_B_total": 41896.722377836704,
   "B_total": 44308.05133475276,
   "mu_truth": 1.0,
-  "mu_hat": 1.0045441800683161,
-  "sigma_mu": 0.006714735943571243,
-  "pull": 0.6767473965475566,
+  "mu_hat": 1.0046042955884926,
+  "sigma_mu": 0.008376935170823165,
+  "pull": 0.5496396348546864,
   "pass": true,
   "criterion": "|pull| < 2",
-  "note": "Half-A templates fitted to half-B + full BG Asimov pseudo-data. mu_truth=1.0. Stat-only."
+  "note": "Half-A templates fitted to half-B + full BG Asimov pseudo-data. mu_truth=1.0. Stat-only.",
+  "variance_formula": "var_b = 2*S_A_b + B_b -- the factor 2 on S_A accounts for the half-statistics weighting (each raw event has weight 2*w to reach full luminosity, so per-bin Poisson variance is 4*N_raw*w^2 = 2*S_A_yield); fixer iter1 finding B6."
 }

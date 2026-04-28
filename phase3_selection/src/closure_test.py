@@ -68,13 +68,23 @@ def main() -> None:
     bg_mask = (y == 0) & (bdt >= thr)
 
     # Each half is HALF the signal, so we double the per-event weight to
-    # represent the FULL-stat template.
+    # represent the FULL-stat template. This means raw event counts are
+    # N_A = sum(sig_mask_A) and the per-bin Poisson variance of the
+    # *yield* template S_A (full-luminosity-scaled) is
+    #   Var(S_A_b) = (2 * w)^2 * N_raw_A_b = 2 * w * S_A_b
+    # for unit-weight (w=1) events; general weights multiply by w.
+    # The variance proxy used in the linear-LS fit below should
+    # therefore be 2*S_A + B, not S_A + B (fixer iter1 finding B6).
     S_A, _ = np.histogram(mrec[sig_mask_A], bins=bin_edges,
                           weights=w[sig_mask_A] * 2.0)
     S_B, _ = np.histogram(mrec[sig_mask_B], bins=bin_edges,
                           weights=w[sig_mask_B] * 2.0)
     B, _ = np.histogram(mrec[bg_mask], bins=bin_edges,
                         weights=w[bg_mask])
+    # Per-event weight scale: at full luminosity, signal events carry
+    # weight w_sig per raw event. The half-A doubling means each bin's
+    # Poisson variance is 2 * S_A_b (in yield units) plus the BG Poisson
+    # variance (which is just B_b in yield units since BG is not split).
     log.info("Templates: S_A=%.0f, S_B=%.0f, B=%.0f",
              np.sum(S_A), np.sum(S_B), np.sum(B))
 
@@ -82,7 +92,10 @@ def main() -> None:
     D = S_B + B
 
     # Linear-least-squares fit (stat-only Gaussian approximation).
-    SB_A = S_A + B
+    # Per-bin variance with the half-A doubling correction:
+    #   var_b = 2 * S_A_b + B_b   (signal Poisson variance is doubled
+    #                              by the half-stat weighting)
+    SB_A = 2.0 * S_A + B
     mask = SB_A > 0
     num = np.sum(S_A[mask] * (D[mask] - B[mask]) / SB_A[mask])
     den = np.sum((S_A[mask] ** 2) / SB_A[mask])
@@ -111,6 +124,12 @@ def main() -> None:
             "criterion":        "|pull| < 2",
             "note":             ("Half-A templates fitted to half-B + full BG "
                                  "Asimov pseudo-data. mu_truth=1.0. Stat-only."),
+            "variance_formula": ("var_b = 2*S_A_b + B_b -- the factor 2 on "
+                                 "S_A accounts for the half-statistics "
+                                 "weighting (each raw event has weight 2*w "
+                                 "to reach full luminosity, so per-bin "
+                                 "Poisson variance is 4*N_raw*w^2 = "
+                                 "2*S_A_yield); fixer iter1 finding B6."),
         }, fh, indent=2)
     log.info("Wrote outputs/closure_test.json")
 
