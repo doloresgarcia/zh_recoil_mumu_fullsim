@@ -301,3 +301,34 @@ as
 This matches `unBoostCrossingAngle(PFOs, +0.015)` per [D2].
 Phase 3 will use the C++ helper directly via FCCAnalyses; this Python
 implementation is a Phase-2 diagnostic only.
+
+### Cutflow on the slice
+After the standard preselection (m_μμ ∈ [86,96] ∧ p_Z ∈ [20,70] ∧
+m_recoil ∈ [120,140]), CLD signal: 734/1000 events pass — 73.4%
+acceptance. Slice-extrapolated yield at L = 10.8 ab^-1 = 5.36e4
+events, vs reference [FCCReport2025] Tbl 3 row "120 < m_recoil < 140
+GeV" yield 5.31e4 (no-cosθ_miss row). Agreement ~1%.
+
+Backgrounds (5000 events / process):
+- Z/γ* → μμ:  72 preselected → 4.11e5 at L (ref 4.00e5, ratio 1.03)
+- ZZ:         28 preselected → 3.82e4 at L (ref 4.15e4, ratio 0.92)
+- WW:          3 preselected → 1.07e5 at L (ref 4.66e4, ratio 2.30)
+
+WW-slice ratio of 2.3 is dominated by Poisson statistics (sigma~60%
+on n=3); flagged as Phase-3 follow-up but not a strategy revision.
+
+### AUC ranking
+Most discriminating variable: |cos_theta_miss|, separation 0.995 vs
+Z/γ*→μμ. By [D6] this is forfeit; the next-best non-[D6] variable
+is acoplanarity (separation 0.887). The cost of [D6] is real and
+documented in EXPLORATION.md §5.5.
+
+### PDF build test
+`pixi run build-pdf` on a 5-line markdown stub with a math expression
+produces a 22.8 kB PDF in <30 s. Toolchain (pandoc + tectonic +
+pandoc-crossref + citeproc) is functional. Stub deleted after test.
+PASSED.
+
+### Self-review checklist (phase2_exploration/CLAUDE.md)
+All 8 items ticked. EXPLORATION.md written with 12 sections referencing
+all 14 figures.
