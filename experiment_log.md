@@ -507,3 +507,56 @@ region has its own boundary). Phase 4a executor must:
 
 This is NOT a Phase 1 regression — the strategy spec is ambiguous, not
 wrong. Phase 4a will resolve the ambiguity with explicit [D] revision.
+
+## 2026-04-28 — Phase 4a (Expected, Asimov) executor
+
+### Plan + scaffolding (commit ac31bb6)
+Read STRATEGY full ~1200 lines; COMMITMENTS.md; SELECTION.md; phase4_inference/CLAUDE.md;
+agents/executor.md; methodology/03/04/05/06/07/11. Verified `pyhf 0.7.6`, `iminuit 2.32.0`
+in pixi env; verified `combine` and `text2workspace.py` NOT on PATH (deferred to Phase 5
+per [D] revision). Plan `outputs/plan.md` written.
+
+### Workspace + variations (commits 0b5fd49, 03e3d12)
+- 5 fit samples (ZH, WW, ZZ, Zmumu, Rare) × 2 BDT regions (low_mva, high_mva at boundary 0.86).
+- 50 × 1 GeV bins on m_recoil ∈ [100, 150] GeV per [D8].
+- 13 physics NPs implemented per STRATEGY §8.x: lumi (1e-3), bes (1% on 222 MeV/beam),
+  sqrts (±2 MeV), muon_scale (1e-5 [D4]), muon_resolution (10% on σ/p=0.15%),
+  mu_id_iso_eff (0.2% = 2× 0.1% per muon correlated), isr (0.5% tail envelope),
+  fsr (5e-4 lepton energy), norm_<bg> (1% per process), delphes_cld_env (5% proxy).
+- Per-bin Barlow-Beeston-lite shared across samples within channel (mcstat_<region>);
+  100 BB-lite NPs total. Total workspace = 114 NPs.
+
+### Asimov fit iterations
+- Iter 1: 514 NPs (per-bin staterror per sample-region) → > 10 min CPU, killed.
+- Iter 2: 24 NPs (collapsed mcstat normsys) → fast but σ_total = 1.34% (WW 11% normsys).
+- Iter 3: 24 NPs with /√N_active normsys → σ_total = 1.02% (still inflated).
+- Iter 4: 114 NPs (shared BB-lite per region) + numerical Hessian for σ → CONVERGED
+  σ_total = 3.060%, σ_stat (incl. MC stat) = 2.983%, σ_stat_data_only = 0.657% (matches Phase 3 0.670% within 2%).
+
+### Headline
+- σ_total = 3.060% (incl. MC stat noise from partial-fraction Delphes BG, Phase 3 §10.5 limitation lifted).
+- σ_stat_data_only = 0.657% (Phase-3-comparable, matches Li2025 0.68% within 3.4% rel — passes STRATEGY §3.2 10% gate).
+- σ_mcstat = 2.91% (dominant; Phase 4c histmaker re-run at higher Delphes fraction recommended).
+- σ_syst (statistics-controlled) = 0.683%.
+
+### Top-5 NPs (Δμ): fsr (1.0%), norm_Zmumu (0.45%), mu_id_iso_eff (0.42%), norm_ZZ (0.25%), bes (0.24%).
+### Bias tests: max |bias| = 0.36% (H→Zγ) via Li2025 reference fallback (refit on perturbed Asimov failed on per-bin BB-lite → Phase 4c).
+### Combine cross-check: DEFERRED to Phase 5 per [D] revision (CMS Combine not in pixi env).
+### Per-mode efficiency: spread = 0.36% < 0.68% gate.
+### 2-region stability scan: rel_var = 9.28% FAILS 5% gate (consistent with Phase 3 §5.2 9.14%; expected to drop with reduced MC stat at Phase 4c).
+
+### Open issues (per artifact §12)
+1. MC stat noise dominates σ_total — Phase 4c [D] revision: re-run Phase 3 histmaker at
+   Delphes BG fraction 0.05 (10× more events) → expect σ_mcstat to drop by √10 → σ_total ≈ 1.1%.
+2. Truth-matched per-mode bias test deferred to Phase 4c.
+3. KKMC vs WHIZARD generator-choice systematic deferred to Phase 4c (sample not produced).
+4. Combine cross-check deferred to Phase 5.
+
+### Artifacts
+- `phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md` (primary)
+- `outputs/plan.md`, `model_workspace.json`, `asimov_fit_results.json`, `np_impact_table.json`,
+  `gof_results.json`, `bias_tests.json`, `per_mode_efficiency.json`, `stability_2region.json`,
+  `combine_crosscheck.json`, `sensitivity_scans.json`, `systematics_validation.json`.
+- `outputs/figures/*.{pdf,png}` (15 figures lint-clean: per-NP impact × 13 + ranking + GoF + bias + per-mode + stability + validation + 2× postfit m_recoil).
+
+### COMMITMENTS.md updated with Phase 4a status block (see top of file).
