@@ -158,7 +158,7 @@ not against analysis errors.
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Leptonic combined     | 240      | 10.8 ab⁻¹   | ±0.52% (Table 1)          | Out-of-scope here |
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Hadronic              | 240      | 10.8 ab⁻¹   | ±0.38% (Table 1)          | Out-of-scope here |
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Combined ZH           | 240      | 10.8 ab⁻¹   | ±0.31% (Table 1)          | Out-of-scope here |
-| 2 | [FCCReport2025] (same authors)      | Z(μ⁺μ⁻)H              | 240      | 10.8 ab⁻¹   | ±0.68% stat (Table 11 p. 44), pre-fit syst ≈ 0.0948% (Fig 42 p. 51) | Detailed systematic decomposition |
+| 2 | [FCCReport2025] (same authors)      | Z(μ⁺μ⁻)H              | 240      | 10.8 ab⁻¹   | ±0.68% stat (Table 11 p. 44), pre-fit syst ≈ 0.0948% (Fig 42 p. 47) | Detailed systematic decomposition |
 | 3 | Yan et al. PRD 94 (2016) 113002 [arXiv:1604.07524]   | Z(μ⁺μ⁻)H + Z(e⁺e⁻)H combined (μμ-only line not reported)   | 250      | 250 fb⁻¹    | combined leptonic 0.42% (Table III; rescaled to 240/10.8 ab⁻¹ in [Li2025] = ~0.62% leptonic-combined equivalent); μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different √s, different L, ILC ±80% e⁻ polarization). The Yan analysis uses ZH→Zµµ + Zee in a counting fit on (m_recoil, m_ℓℓ) at L = 250 fb⁻¹; technique parity is confirmed but the μμ-only number is not reachable without re-running the Yan code. |
 | 4 | An et al. CPC 43 (2019) 043002 (CEPC) [arXiv:1810.09037] | μμ+ee+had (combined)            | 240      | 5 ab⁻¹      | ±0.5% combined ZH (Table 4 / Fig 8); leptonic-combined ~0.9% scaled to L = 5 ab⁻¹; μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different L, CEPC beam parameters). The An analysis uses Z→μμ + Z→ee + Z→qq with template fits on (m_recoil, m_jj for hadronic). At L = 5 ab⁻¹ the leptonic line is statistics-limited differently; not directly comparable to the present 10.8 ab⁻¹ μμ-only target without rescaling. |
 
@@ -202,7 +202,7 @@ The Phase 4 expected result must satisfy:
   compared to the statistical precision (see Section 5.2); therefore
   the measurement is expected to be statistically limited").
 - **Pre-fit benchmark (FCC-report-anchored, not binding)**: the FCC
-  report Fig 42 (page 51) shows a pre-fit decomposition with combined
+  report Fig 42 (page 47) shows a pre-fit decomposition with combined
   systematic ≈ 0.0948% (BES 1% = 0.094778%; √s ±2 MeV = 0.001332%;
   muon scale ~10⁻⁵ = 0.000068%; electron scale ~10⁻⁵ = 0.000095%;
   combined 0.094788%). This is the **pre-fit** impact *before* the
@@ -228,7 +228,7 @@ inverse-variance combination of the table values 0.68% (μμ) and 0.81%
 ### 3.3 Reference systematic programme (μμ channel)
 
 This is the FCC report [FCCReport2025] **pre-fit** systematic
-decomposition at 240 GeV from Figure 42 (page 51, left panel; values
+decomposition at 240 GeV from Figure 42 (page 47, left panel; values
 read directly from the figure, μμ at √s = 240 GeV, 10.8 ab⁻¹). It is a
 pre-fit benchmark — not the binding sanity target (see §3.2 above).
 
@@ -252,8 +252,8 @@ Verbatim from [FCCReport2025] §6.1 (page 49) for the BES "1%" prior:
 > imbalance of di-muon spectrum and/or Bhabha during the fill. This
 > could constrain the BES uncertainty to 1%."
 
-Verbatim from [FCCReport2025] §5.3 / Fig 42 caption (page 45, with
-context for Fig 42 on page 51):
+Verbatim from [FCCReport2025] §5.3 (page 45 paragraph 4, referring to
+Fig 42 on page 47):
 
 > "The impact of systematic uncertainties is illustrated in Fig. 42,
 > and is found to be below 1% (relative), with the dominant
@@ -680,7 +680,7 @@ here). Six conventions rows; six strategy rows.
 | Source                             | Decision        | Method                                                                                         |
 |------------------------------------|-----------------|------------------------------------------------------------------------------------------------|
 | Background normalization (per-process) | Will implement | 1% Gaussian on each of WW, ZZ, Z/γ*, Rare independently ([Li2025] §5.2 p. 14; [FCCReport2025] §5.2 p. 43; uncorrelated across processes). Per-process anchoring documented in §8.3.1. [D8] |
-| Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z ([FCCReport2025] §6.3 p. 53; impact ~0.001332% on σ from Fig 42 p. 51). Shape nuisance.         |
+| Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z ([FCCReport2025] §6.3 p. 53; impact ~0.001332% on σ from Fig 42 p. 47). Shape nuisance.         |
 | Muon momentum scale                | Will implement  | ±1×10⁻⁵ on lepton p ([FCCReport2025] §6.4 pp. 53–54, `jeyserma/.../analysis.py:391`). [D4] Shape nuisance.          |
 | Muon momentum resolution           | Will implement  | ±10% relative on the central σ(p)/p = 0.15% smearing (= ±0.015% absolute on σ(p)/p), covering the IDEA Z-pole calibration uncertainty (~0.005% statistical at FCC-ee Z-pole, [FCCReport2025] §6.4 p. 53) plus residual generator-vs-detector mismatch envelope. Shape nuisance. (FCC report §6 preamble page 49 flags this as "still to be implemented"; we assign a conservative envelope and FLAG as MEDIUM-confidence — see §8.5.) |
 | Muon ID/isolation efficiency       | Will implement  | Tag-and-probe envelope ±0.1% on each muon, fully correlated, applied as norm on signal and irreducible bkg. |
@@ -760,7 +760,7 @@ and the [FCCReport2025] §6.4 conservative estimate. The choice is
 *not* the 10⁻³ design upper bound, because σ_ZH projects FCC-ee
 performance *after* calibration, not under uncalibrated assumptions
 (pitfall #3 of `prompt.md`). With 10⁻⁵ the muon-scale NP impact is
-~0.000068% on σ ([FCCReport2025] Fig 42 page 51), well below the
+~0.000068% on σ ([FCCReport2025] Fig 42 page 47), well below the
 0.094778% BES contribution. With 10⁻³ the contribution would inflate
 ~100²× (since the impact scales like the prior squared on a Gaussian
 NP for which the NP is already in its profiled minimum) and dominate
@@ -976,7 +976,7 @@ Phase 1 flagship-figures requirement):
    report Figure 28 (top).
 6. **F6 — Systematic uncertainty breakdown bar chart.** Relative
    impact on σ(ZH)/σ(ZH) for each NP. Analogue: [FCCReport2025]
-   Figure 42 (left) p. 51.
+   Figure 42 (left) p. 47.
 
 - **F7 — Comparison vs published 0.68% as a function of L.**
   This analysis's σ(ZH)/ZH (statistical-only and statistical+systematic)
