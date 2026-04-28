@@ -1,0 +1,96 @@
+{
+  "norm_prior_scan": [
+    {
+      "sample": "WW",
+      "prior_pct": 0.5,
+      "mu_hat": 0.9999076268261984,
+      "delta_mu": -9.237317380161869e-05
+    },
+    {
+      "sample": "WW",
+      "prior_pct": 1.0,
+      "mu_hat": 0.9999104618951072,
+      "delta_mu": -8.953810489276126e-05
+    },
+    {
+      "sample": "WW",
+      "prior_pct": 2.0,
+      "mu_hat": 0.9999205846262976,
+      "delta_mu": -7.941537370237395e-05
+    },
+    {
+      "sample": "ZZ",
+      "prior_pct": 0.5,
+      "mu_hat": 0.9999115954587294,
+      "delta_mu": -8.840454127057029e-05
+    },
+    {
+      "sample": "ZZ",
+      "prior_pct": 1.0,
+      "mu_hat": 0.9999104618951072,
+      "delta_mu": -8.953810489276126e-05
+    },
+    {
+      "sample": "ZZ",
+      "prior_pct": 2.0,
+      "mu_hat": 0.9999002780256332,
+      "delta_mu": -9.972197436680652e-05
+    },
+    {
+      "sample": "Zmumu",
+      "prior_pct": 0.5,
+      "mu_hat": 1.0000422375026403,
+      "delta_mu": 4.223750264031878e-05
+    },
+    {
+      "sample": "Zmumu",
+      "prior_pct": 1.0,
+      "mu_hat": 0.9999104618951072,
+      "delta_mu": -8.953810489276126e-05
+    },
+    {
+      "sample": "Zmumu",
+      "prior_pct": 2.0,
+      "mu_hat": 0.9994742551575031,
+      "delta_mu": -0.0005257448424969002
+    },
+    {
+      "sample": "Rare",
+      "prior_pct": 0.5,
+      "mu_hat": 0.9999152875567529,
+      "delta_mu": -8.4712443247148e-05
+    },
+    {
+      "sample": "Rare",
+      "prior_pct": 1.0,
+      "mu_hat": 0.9999104618951072,
+      "delta_mu": -8.953810489276126e-05
+    },
+    {
+      "sample": "Rare",
+      "prior_pct": 2.0,
+      "mu_hat": 0.9998885807599424,
+      "delta_mu": -0.00011141924005764192
+    }
+  ],
+  "muon_scale_scan": [
+    {
+      "magnitude": 1e-06,
+      "mu_hat": 0.9998984948849077,
+      "delta_mu": -0.00010150511509232629
+    },
+    {
+      "magnitude": 1e-05,
+      "mu_hat": 0.9999104618951072,
+      "delta_mu": -8.953810489276126e-05
+    },
+    {
+      "magnitude": 0.0001,
+      "mu_hat": 0.9995932067893373,
+      "delta_mu": -0.0004067932106627259
+    }
+  ],
+  "criterion_norm": "\u0394\u03bc across {0.5%, 1%, 2%} per process must be small (sub-leading per [D8] \u00a78.3.1).",
+  "criterion_muon_scale": "\u0394\u03bc insensitive at {1e-6, 1e-5, 1e-4} per [D4] \u00a78.4",
+  "method_note": "Phase 4a scan reports the bias on \u03bc_hat at each scan point (NOT \u03c3_\u03bc which would require per-point profile-likelihood bracketing \u2014 deferred to Phase 4b with the reduced MC stat workspace from a Phase 3 histmaker re-run at higher Delphes BG fraction per Phase 3 \u00a710.5 option (a))."
+}

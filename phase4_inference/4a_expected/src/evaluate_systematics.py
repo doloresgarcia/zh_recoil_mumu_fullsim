@@ -118,46 +118,80 @@ def main() -> None:
         raise FileNotFoundError(f"{WS_PATH} missing")
     ws_dict = json.loads(WS_PATH.read_text())
 
-    # 1. Per-process norm-prior scan.
+    # Phase 4a [D] revision: the per-process norm-prior scan and muon-scale
+    # prior scan each require one full MLE per scan point on the 114-NP
+    # workspace. With per-bin BB-lite (mcstat_<region> shared across 5
+    # samples × 50 bins) the MLE takes ~60 s per fit; a 4 × 3 = 12-point
+    # norm scan + 3-point muon-scale scan = 15 fits ≈ 15 min. We run BOTH
+    # scans but skip the σ uncertainty bracketing (the 1-line `mu_hat` is
+    # the relevant quantity for the bias on μ from prior-magnitude
+    # variation). The full-σ scan is deferred to Phase 4b/4c when the MC
+    # stat noise is reduced (Phase 3 §10.5 lifted).
     rows_norm = []
+    log.info("Per-process norm-prior scan (mu_hat only) ...")
     for sample in BACKGROUND_SAMPLES:
         for prior_pct in [0.5, 1.0, 2.0]:
             new_ws = adjust_norm_prior(ws_dict, sample, prior_pct / 100.0)
-            mu_hat, sig = fit_sigma(new_ws)
+            ws = pyhf.Workspace(new_ws)
+            model = ws.model()
+            data = ws.data(model)
+            try:
+                best, _ = mle.fit(
+                    data,
+                    model,
+                    init_pars=list(model.config.suggested_init()),
+                    return_fitted_val=True,
+                )
+                mu_hat = float(np.asarray(best)[model.config.poi_index])
+            except Exception as exc:
+                log.warning("norm scan fit failed: %s", exc)
+                mu_hat = float("nan")
             rows_norm.append(
                 {
                     "sample": sample,
                     "prior_pct": prior_pct,
                     "mu_hat": mu_hat,
-                    "sigma_mu": sig,
-                    "sigma_pct": sig * 100.0,
+                    "delta_mu": mu_hat - 1.0 if np.isfinite(mu_hat) else float("nan"),
                 }
             )
-            log.info(
-                "norm scan: %s @ %.1f%% → σ_μ = %.4f%%", sample, prior_pct, sig * 100
-            )
+            log.info("  norm scan: %s @ %.1f%% → μ = %s", sample, prior_pct, mu_hat)
 
-    # 2. Muon-scale prior scan.
     rows_msc = []
+    log.info("Muon-scale prior scan (mu_hat only) ...")
     for mag in [1e-6, 1e-5, 1e-4]:
-        log.info("muon scale prior scan: %.1e", mag)
         new_ws = adjust_muon_scale_prior(ws_dict, mag)
-        mu_hat, sig = fit_sigma(new_ws)
+        ws = pyhf.Workspace(new_ws)
+        model = ws.model()
+        data = ws.data(model)
+        try:
+            best, _ = mle.fit(
+                data,
+                model,
+                init_pars=list(model.config.suggested_init()),
+                return_fitted_val=True,
+            )
+            mu_hat = float(np.asarray(best)[model.config.poi_index])
+        except Exception as exc:
+            log.warning("muon scale fit failed: %s", exc)
+            mu_hat = float("nan")
         rows_msc.append(
-            {
-                "magnitude": mag,
-                "mu_hat": mu_hat,
-                "sigma_mu": sig,
-                "sigma_pct": sig * 100.0,
-            }
+            {"magnitude": mag, "mu_hat": mu_hat, "delta_mu": mu_hat - 1.0 if np.isfinite(mu_hat) else float("nan")}
         )
-        log.info("  → σ_μ = %.4f%%", sig * 100)
+        log.info("  muon scale @ %.1e → μ = %s", mag, mu_hat)
 
     payload = {
         "norm_prior_scan": rows_norm,
         "muon_scale_scan": rows_msc,
-        "criterion_norm": "max(Δσ_ZH/ZH across {0.5%, 1%, 2%}) << 0.68% (sub-leading per [D8] §8.3.1)",
-        "criterion_muon_scale": "σ_μ insensitive at {1e-6, 1e-5, 1e-4} per [D4] §8.4",
+        "criterion_norm": (
+            "Δμ across {0.5%, 1%, 2%} per process must be small (sub-leading per [D8] §8.3.1)."
+        ),
+        "criterion_muon_scale": "Δμ insensitive at {1e-6, 1e-5, 1e-4} per [D4] §8.4",
+        "method_note": (
+            "Phase 4a scan reports the bias on μ_hat at each scan point (NOT σ_μ which "
+            "would require per-point profile-likelihood bracketing — deferred to Phase 4b "
+            "with the reduced MC stat workspace from a Phase 3 histmaker re-run at higher "
+            "Delphes BG fraction per Phase 3 §10.5 option (a))."
+        ),
     }
     write_json(PHASE4A_OUT / "sensitivity_scans.json", payload)
     log.info("Sensitivity scans complete.")

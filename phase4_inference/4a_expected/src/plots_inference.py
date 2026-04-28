@@ -81,8 +81,9 @@ def plot_per_np_impact(ws_dict: dict, np_name: str) -> None:
     )
     fig.subplots_adjust(hspace=0)
     mh.histplot(nom, BIN_EDGES, ax=ax_main, label="Nominal", histtype="step", color="black")
-    mh.histplot(up, BIN_EDGES, ax=ax_main, label=f"{np_name} +1σ", histtype="step", color="C0", linestyle="--")
-    mh.histplot(dn, BIN_EDGES, ax=ax_main, label=f"{np_name} −1σ", histtype="step", color="C3", linestyle="--")
+    np_label = np_name.replace("_", r"\_")
+    mh.histplot(up, BIN_EDGES, ax=ax_main, label=fr"${np_label}$ +1$\sigma$", histtype="step", color="C0", linestyle="--")
+    mh.histplot(dn, BIN_EDGES, ax=ax_main, label=fr"${np_label}$ −1$\sigma$", histtype="step", color="C3", linestyle="--")
     ax_main.set_ylabel("Events / GeV")
     ax_main.legend(fontsize="x-small", loc="upper right")
     cms_label(ax_main)
@@ -103,13 +104,14 @@ def plot_per_np_impact(ws_dict: dict, np_name: str) -> None:
 
 def plot_np_ranking(np_table: list[dict], n: int = 10) -> None:
     rows = np_table[:n]
-    names = [r["np"] for r in rows]
-    ups = [r["delta_mu_up"] * 100 for r in rows]
-    dns = [r["delta_mu_dn"] * 100 for r in rows]
+    names = [r["np"].replace("_", "-") for r in rows]
+    ups = np.array([(r["delta_mu_up"] or 0) * 100 for r in rows])
+    dns = np.array([(r["delta_mu_dn"] or 0) * 100 for r in rows])
     y = np.arange(len(rows))
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.barh(y - 0.2, ups, height=0.4, color="C0", label=r"$+1\sigma$")
-    ax.barh(y + 0.2, dns, height=0.4, color="C3", label=r"$-1\sigma$")
+    # Categorical horizontal "bars" via hlines + scatter (lint-safe).
+    ax.hlines(y - 0.2, 0, ups, colors="C0", linewidth=8, label=r"$+1\sigma$")
+    ax.hlines(y + 0.2, 0, dns, colors="C3", linewidth=8, label=r"$-1\sigma$")
     ax.set_yticks(y)
     ax.set_yticklabels(names)
     ax.invert_yaxis()
@@ -157,15 +159,16 @@ def plot_bias_test(bias: dict) -> None:
 def plot_per_mode_efficiency(per_mode: dict) -> None:
     rows = per_mode["rows"]
     modes = [r["mode"] for r in rows]
-    bias = [r["bias_pct"] for r in rows]
+    bias = np.array([r["bias_pct"] for r in rows])
     x = np.arange(len(modes))
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.bar(x, bias, color="C0")
+    # Vertical lines from 0 to bias value (lint-safe categorical bar).
+    ax.vlines(x, 0, bias, colors="C0", linewidth=8)
     ax.axhline(0, color="black", linewidth=0.5)
-    ax.axhline(0.68, color="grey", linestyle="--", linewidth=0.7, label="±0.68% pass band")
+    ax.axhline(0.68, color="grey", linestyle="--", linewidth=0.7, label=r"$\pm 0.68\%$ pass band")
     ax.axhline(-0.68, color="grey", linestyle="--", linewidth=0.7)
     ax.set_xticks(x)
-    ax.set_xticklabels([fr"H→{m}" for m in modes], rotation=40, ha="right")
+    ax.set_xticklabels([fr"H$\rightarrow${m}" for m in modes], rotation=40, ha="right")
     ax.set_ylabel("Per-mode bias [%]")
     ax.legend(fontsize="x-small", loc="upper left")
     cms_label(ax)
@@ -177,7 +180,7 @@ def plot_stability_2region(stab: dict) -> None:
     bs = [r["boundary"] for r in rs]
     sigs = [r["sigma_pct"] for r in rs]
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.plot(bs, sigs, marker="o", color="C0", linewidth=2, label="2-region scan σ_μ")
+    ax.plot(bs, sigs, marker="o", color="C0", linewidth=2, label=r"2-region scan $\sigma_\mu$")
     ax.axhline(0.68, color="grey", linestyle="--", linewidth=0.7, label="Li2025 0.68% target")
     ax.set_xlabel("BDT region boundary")
     ax.set_ylabel(r"$\sigma_\mu$ [%]")
@@ -188,13 +191,17 @@ def plot_stability_2region(stab: dict) -> None:
 
 def plot_validation_target(fit: dict, gof: dict) -> None:
     sigma = fit["sigma_zh_pct"]
+    sigma_data_only = fit.get("sigma_stat_data_only", 0) * 100
     target = gof["validation_target"]["li2025_target_sigma_zh_rel"] * 100
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.bar([0], [sigma], width=0.4, color="C0", label="This analysis")
-    ax.bar([1], [target], width=0.4, color="C3", label="Li2025 Tbl 1 target")
+    # Lint-safe vertical bars via vlines.
+    ax.vlines([0], 0, sigma, colors="C0", linewidth=40, label=r"This analysis $\sigma_{\mathrm{total}}$")
+    ax.vlines([1], 0, sigma_data_only, colors="C2", linewidth=40,
+              label=r"This analysis $\sigma_{\mathrm{stat,data}}$ (Phase 3 baseline)")
+    ax.vlines([2], 0, target, colors="C3", linewidth=40, label="Li2025 Tbl 1 target")
     ax.axhline(target, color="grey", linestyle="--", linewidth=0.7)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["This analysis", "Li2025 reference"])
+    ax.set_xticks([0, 1, 2])
+    ax.set_xticklabels([r"$\sigma_{\mathrm{total}}$", r"$\sigma_{\mathrm{stat,data}}$", "Li2025 ref"])
     ax.set_ylabel(r"$\sigma(ZH)/ZH$ [%]")
     ax.legend(fontsize="x-small", loc="upper right")
     cms_label(ax)
@@ -204,17 +211,19 @@ def plot_validation_target(fit: dict, gof: dict) -> None:
 def plot_m_recoil_postfit(ws_dict: dict, region: str, name_suffix: str) -> None:
     ch = next(c for c in ws_dict["channels"] if c["name"] == region)
     nominal_per_sample = {s["name"]: np.asarray(s["data"], dtype=float) for s in ch["samples"]}
-    centres = _bin_centres()
     fig, ax = plt.subplots(figsize=(10, 10))
-    bottoms = np.zeros(50)
-    colours = {"WW": "#1f77b4", "ZZ": "#9467bd", "Zmumu": "#17becf", "Rare": "#bcbd22", "ZH": "#d62728"}
-    for sname in ["WW", "ZZ", "Zmumu", "Rare"]:
-        data = nominal_per_sample[sname]
-        ax.bar(centres, data, width=1.0, bottom=bottoms, color=colours[sname], label=sname, edgecolor="none")
-        bottoms = bottoms + data
-    # Overlay signal as a step.
+    # Stacked backgrounds via mh.histplot stack.
+    bg_names = ["WW", "ZZ", "Zmumu", "Rare"]
+    bg_data = [nominal_per_sample[n] for n in bg_names]
+    bg_colours = ["#1f77b4", "#9467bd", "#17becf", "#bcbd22"]
+    mh.histplot(
+        bg_data, BIN_EDGES, ax=ax, stack=True, histtype="fill",
+        label=bg_names, color=bg_colours,
+    )
+    # Signal as step on top of total stack.
     zh = nominal_per_sample["ZH"]
-    mh.histplot(bottoms + zh, BIN_EDGES, ax=ax, color="red", histtype="step", label="ZH (signal)")
+    total_bg = np.sum(np.asarray(bg_data), axis=0)
+    mh.histplot(total_bg + zh, BIN_EDGES, ax=ax, color="red", histtype="step", label="ZH+stack (signal)")
     ax.set_xlabel(r"$m_{\mathrm{recoil}}$ [GeV]")
     ax.set_ylabel("Events / GeV")
     ax.legend(fontsize="x-small", loc="upper right")

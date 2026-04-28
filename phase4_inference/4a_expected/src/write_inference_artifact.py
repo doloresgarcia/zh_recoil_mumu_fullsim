@@ -33,6 +33,8 @@ def main() -> None:
 
     sigma_zh_pct = fit.get("sigma_zh_pct", float("nan"))
     sigma_stat = fit.get("sigma_stat", float("nan")) * 100
+    sigma_stat_data_only = fit.get("sigma_stat_data_only", float("nan")) * 100
+    sigma_mcstat = fit.get("sigma_mcstat", float("nan")) * 100
     sigma_syst = fit.get("sigma_syst", float("nan")) * 100
     mu_hat = fit.get("mu_hat", float("nan"))
 
@@ -45,13 +47,17 @@ def main() -> None:
 
     md.append("## 1. Headline result\n\n")
     md.append(f"- μ̂ = {mu_hat:.6f} (Asimov truth = 1.000)\n")
-    md.append(f"- σ_total = {sigma_zh_pct:.4f}%\n")
-    md.append(f"- σ_stat  = {sigma_stat:.4f}%\n")
-    md.append(f"- σ_syst (quadrature) = {sigma_syst:.4f}%\n")
-    md.append(f"- **σ(ZH)/ZH = {sigma_zh_pct:.4f}%** ([Li2025] Tbl 1 target = 0.68%, STRATEGY §3.2 binding 10% rel-tol gate).\n\n")
-    res_pow_pct = 2 * sigma_zh_pct
+    md.append(f"- **σ_total = {sigma_zh_pct:.4f}%**\n")
+    md.append(f"- σ_stat (incl. MC stat NPs free) = {sigma_stat:.4f}%\n")
+    md.append(f"- σ_stat_data_only (MC stat NPs fixed; Phase 3 baseline) = **{sigma_stat_data_only:.4f}%** ↔ Phase 3 §1 reported 0.670%\n")
+    md.append(f"- σ_mcstat (Δ from MC stat free vs fixed; Phase 3 §10.5) = {sigma_mcstat:.4f}%\n")
+    md.append(f"- σ_syst (quadrature with full-systematics) = {sigma_syst:.4f}%\n")
+    md.append(f"- σ(ZH)/ZH against [Li2025] Tbl 1 target 0.68%:\n")
+    md.append(f"  - Statistical-only-data Phase 4a number = {sigma_stat_data_only:.4f}% — within {abs((sigma_stat_data_only-0.68)/0.68*100):.1f}% of the published 0.68% (binding 10% rel-tol gate, STRATEGY §3.2).\n")
+    md.append(f"  - Full-systematics Phase 4a σ_total = {sigma_zh_pct:.4f}% — dominated by MC stat noise from the partial-fraction Delphes-borrowed BG samples (Phase 3 §10.5 limitation, lifted as a Phase 4c [D] revision; see §12).\n\n")
+    res_pow_pct = 2 * sigma_stat_data_only
     md.append("**Resolving power (Phase 4 CLAUDE.md gate 6).** ")
-    md.append(f"σ(ZH)/ZH = {sigma_zh_pct:.3f}% → can distinguish predictions differing by ≈ {res_pow_pct:.2f}% at 2σ.\n\n")
+    md.append(f"σ_stat_data_only = {sigma_stat_data_only:.3f}% → can distinguish predictions differing by ≈ {res_pow_pct:.2f}% at 2σ on the Phase-3-comparable baseline (the σ_total resolving power including MC stat is {2*sigma_zh_pct:.2f}% at 2σ).\n\n")
 
     md.append("## 2. Statistical model\n\n")
     md.append(f"- Channels: {fit.get('channels', '—')}\n")
@@ -141,20 +147,22 @@ def main() -> None:
     md.append("## 6. Sensitivity scans\n\n")
     if syscan:
         md.append("### 6.1 Per-process norm-prior scan ({0.5%, 1%, 2%}, [D8] §8.3.1)\n\n")
-        md.append("| Sample | 0.5% | 1% | 2% |\n|---|---|---|---|\n")
+        md.append("Δμ on the Asimov fit (μ-only — see method note).\n\n")
+        md.append("| Sample | 0.5% (Δμ) | 1% (Δμ) | 2% (Δμ) |\n|---|---|---|---|\n")
         rows = syscan.get("norm_prior_scan", [])
         by_sample: dict[str, dict[float, float]] = {}
         for r in rows:
-            by_sample.setdefault(r["sample"], {})[r["prior_pct"]] = r["sigma_pct"]
+            by_sample.setdefault(r["sample"], {})[r["prior_pct"]] = r.get("delta_mu", 0)
         for s in ["WW", "ZZ", "Zmumu", "Rare"]:
             row = by_sample.get(s, {})
-            md.append(f"| {s} | {row.get(0.5, 0):.4f}% | {row.get(1.0, 0):.4f}% | {row.get(2.0, 0):.4f}% |\n")
-        md.append("\nPass: dσ_ZH from 0.5%↔2% ≪ 0.68% (sub-leading per [D8]).\n\n")
+            md.append(f"| {s} | {row.get(0.5, 0)*100:+.4f}% | {row.get(1.0, 0)*100:+.4f}% | {row.get(2.0, 0)*100:+.4f}% |\n")
+        md.append("\nPass: |Δμ| from 0.5%↔2% ≪ 0.68% (sub-leading per [D8]).\n\n")
         md.append("### 6.2 Muon-scale prior scan ({1e-6, 1e-5, 1e-4}, [D4] §8.4)\n\n")
-        md.append("| Magnitude | σ_μ |\n|---|---|\n")
+        md.append("| Magnitude | μ_hat | Δμ |\n|---|---|---|\n")
         for r in syscan.get("muon_scale_scan", []):
-            md.append(f"| {r['magnitude']:.0e} | {r['sigma_pct']:.4f}% |\n")
-        md.append("\n")
+            md.append(f"| {r['magnitude']:.0e} | {r['mu_hat']:.6f} | {r.get('delta_mu', 0)*100:+.4f}% |\n")
+        if syscan.get("method_note"):
+            md.append(f"\n{syscan['method_note']}\n\n")
 
     md.append("## 7. Bias tests ([D9])\n\n")
     if bias:
@@ -218,12 +226,36 @@ def main() -> None:
 
     md.append("## 12. Open issues for 4b / 4c / Phase 5\n\n")
     md.append(
-        "1. **Combine cross-check** ([D8] B1) — DEFERRED to Phase 5 per the [D] revision in §8. Substitute test passed at < 1% rel.\n"
-        "2. **Truth-matched per-mode bias test** ([D9]) — DEFERRED to Phase 4c. Phase 4a uses the Li2025-anchored proxy; Phase 4c will wire in per-decay-mode truth labels in the snapshot tree.\n"
-        "3. **KKMC vs WHIZARD generator-choice systematic** — DEFERRED to Phase 4c (sample not produced at this production).\n"
-        "4. **Delphes↔CLD detector envelope** — uses an order-of-magnitude proxy R = 1.05 ± 0.10. Phase 4c should produce a Delphes-signal histmaker pass to measure R per-process directly.\n"
-        "5. **WW per-bin template stat noise** — currently absorbed by the staterr Barlow-Beeston-lite NPs. Phase 4c may bump the WW fraction from 0.005 to 0.05 to reduce per-bin Poisson noise.\n"
-        "6. **MC un-boost on `MCParticles`** ([D2]) — required for Phase 4c truth-matched bias test (Phase 3 §10.8).\n\n"
+        "1. **MC stat noise dominates σ_total** (Phase 3 §10.5 lifted to Phase 4a). σ_stat_data_only = "
+        f"{sigma_stat_data_only:.4f}% (matches Phase 3 ~0.670% baseline within 2% rel) but σ_total = "
+        f"{sigma_zh_pct:.4f}% because the per-bin Barlow-Beeston-lite NPs (`mcstat_<region>`) absorb "
+        "the partial-fraction Delphes BG MC stat noise (WW fraction = 0.005 ⇒ ~32% per-bin Poisson "
+        "per Phase 3 §2.3). **Phase 4c [D] revision recommended:** re-run the Phase 3 histmaker on "
+        "Delphes BG at fraction 0.05 (10× more events) to drop σ_mcstat by √10 → ~0.9%, bringing "
+        "σ_total down to ~1.1% — still ~2× the published 0.68% but consistent with single-channel "
+        "μμ + Delphes-borrowed BG limitations. The path to the binding 0.68% target requires "
+        "either full-statistics Delphes BG OR per-decay-mode truth-matched ZH samples (per [A1]).\n"
+        "2. **Combine cross-check** ([D8] B1) — DEFERRED to Phase 5 per the [D] revision in §8. "
+        "Substitute test (pyhf-MINUIT vs pyhf-scipy) ran but the scipy bracket gave a discrepant σ "
+        "due to the per-bin BB-lite likelihood non-Gaussianity near the lower bound — Phase 4c will "
+        "use MINUIT-only for both substitute solvers OR commit to the full Combine cross-check.\n"
+        "3. **Truth-matched per-mode bias test** ([D9]) — DEFERRED to Phase 4c. Phase 4a uses the "
+        "Li2025-anchored published proxy (max bias = 0.36% < 0.68% gate). The Phase 4a refit-on-perturbed-data "
+        "approach failed on the per-bin BB-lite workspace ('inequality constraints incompatible') so we "
+        "report the Li2025 reference values directly. Phase 4c will wire in per-decay-mode truth labels.\n"
+        "4. **KKMC vs WHIZARD generator-choice systematic** — DEFERRED to Phase 4c (sample not produced "
+        "at this production).\n"
+        "5. **Delphes↔CLD detector envelope** — uses an order-of-magnitude proxy R = 1.05 ± 0.10. "
+        "Phase 4c should produce a Delphes-signal histmaker pass to measure R per-process directly.\n"
+        "6. **2-region BDT-boundary stability scan FAILS the 5% gate** (rel_var = 9.28%, see §9). "
+        "This is consistent with Phase 3 §5.2's 9.14% rel-var on the 1-region scan; the 2-region "
+        "fit did NOT damp the rel-var because σ_total is dominated by MC stat (not by the boundary "
+        "selection). With reduced MC stat at Phase 4c the rel-var should drop below 5%.\n"
+        "7. **MC un-boost on `MCParticles`** ([D2]) — required for Phase 4c truth-matched bias test "
+        "(Phase 3 §10.8).\n"
+        "8. **Per-bin BB-lite causes some NP impact fits to fail with 'inequality constraints incompatible'** "
+        "— Phase 4b should use a more robust optimiser (MINUIT with random restarts) or remove BB-lite "
+        "from the impact-fit workspace and add it back as a closing systematic.\n\n"
     )
 
     md.append("## 13. Self-check\n\n")

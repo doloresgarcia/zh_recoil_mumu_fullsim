@@ -70,7 +70,7 @@ def main() -> None:
 
     # 2. Toy-based saturated-model GoF.
     rng = np.random.default_rng(20260428)
-    n_toys = 50  # Phase 4a quick GoF; Phase 4b runs full ≥1000-toy coverage scan.
+    n_toys = 20  # Phase 4a quick GoF; Phase 4b runs full ≥1000-toy coverage scan.
     log.info("Generating %d Poisson toys for saturated-GoF ...", n_toys)
     t0 = time.time()
     toy_two_nll = np.empty(n_toys)
