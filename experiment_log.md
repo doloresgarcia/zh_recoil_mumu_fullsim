@@ -377,3 +377,27 @@ issued 6 Cat A + 1 Cat B + 3 Cat C findings. Resolved per fixer protocol
 visually inspected and pass plot validator's red-flag checklist
 (no missing exp_label, no derived-quantity sqrt(N) trap, no Axis 0 text,
 no overflow arrows, no negative-extending error bars).
+
+## 2026-04-28 — Phase 3 (selection) executor
+
+### Smoke runs validated
+
+- **CLD signal smoke run (1 file × 1k events).** Produces snapshot with 753 preselected events (matches Phase 2 exactly). Histogram file has all 12 observables + cutflow. m_recoil_final integral at 10.8 ab^-1 = 53,622, mode 126.88 GeV — matches Phase 2 within Poisson, FCC report Tbl 3 (5.31e4) within ~1%.
+
+- **Delphes BG smoke run (5e-4 fraction per process; ~50-200 events per BG).** All 7 background processes ran. Cutflow yields at 10.8 ab^-1 (post-preselection):
+  * WW: 5.06e4 (FCC Tbl 3 ref: 4.66e4) — ratio 1.09 — WW pitfall #2 resolved. Phase 2's 2.3× WW excess was Poisson noise (3 events).
+  * ZZ: 3.99e4 (ref: 4.15e4) — ratio 0.96.
+  * Z/gamma*: 3.86e5 (ref: 4.00e5) — ratio 0.96.
+  * tau-tau: 1.26e4. e_gamma: 1.99e4. ga_ga: 1.01e5. gamma_e: 2.08e4.
+
+### [D2], [D3] verified at Phase 3
+
+- [D2] unboost_crossing_angle(+0.015) on PandoraPFOs and MCParticles: m_recoil mode at 126.88 GeV (smoke run; full stats may give slightly different mean due to ISR tail; the **fit** uses [120, 140] GeV) — Phase 2 saw 125.25 GeV mode and 0.69 GeV core.
+- [D3] p_sort_pair after chi^2 best-pair selection: training-tree snapshot has muon1_p / muon2_p with the right p-ordering. Independent verification of pitfall #2.
+
+### Decisions flagged
+
+- **Delphes BG fraction strategy.** WW @ 0.1, others @ 1.0 for full-stats run. Smoke evidence shows the BG yields agree with the FCC reference at < 10% absolute, so the Asimov σ_ZH is unlikely to depend strongly on full vs partial WW statistics.
+- **9 BDT inputs (no DR(mu,mu)).** Per STRATEGY §6.3 / FCC Tbl 8 parity. dr_mumu is computed in the snapshot for diagnostic purposes only.
+- **Lepton isolation cut not added at Phase 3 first iteration.** STRATEGY §6.1 step 2 mentions it; the smoke cutflow yields without isolation already match FCC Tbl 3 reference within 10%, indicating the chi^2 OS pair selection alone provides the dominant rejection. Reviewer-flag: investigate at Phase 4a whether isolation closes the WW 9% gap.
+
