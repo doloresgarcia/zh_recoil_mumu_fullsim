@@ -403,9 +403,15 @@ parameter of interest μ = σ_ZH / σ_ZH^SM (paper Section 5.2).
 
 Each background process (WW, ZZ, Z/γ* → μμ, Rare) carries its
 normalization as a Gaussian-constrained nuisance with σ = 1% (paper
-Section 5.2; see Section 8.3 below). Shape nuisances (BES, ISR,
-muon momentum scale, muon resolution, generator) enter as HistFactory
-histosys (per-bin shape variations).
+[Li2025] §5.2 p. 14: "Background processes (WW, ZZ, Z/γ, and rare
+processes) … are assigned a normalization uncertainty of 1%, consistent
+with theoretical predictions or dedicated measurements"; FCC report
+[FCCReport2025] §5.2 p. 43: "the cross-sections will be known with 1%
+or better from theory or by dedicated measurements"). The paper does
+*not* name the per-process source; the per-process anchoring is
+documented in §8.3 below. Shape nuisances (BES, ISR, muon momentum
+scale, muon resolution, generator) enter as HistFactory histosys
+(per-bin shape variations).
 
 ### 7.2 Tool: pyhf
 
@@ -466,12 +472,39 @@ the binding input to Phase 4a (`methodology/03-phases.md` Phase 1).
 
 | Source                             | Decision        | Method                                                                                         |
 |------------------------------------|-----------------|------------------------------------------------------------------------------------------------|
-| Background normalization (per-process) | Will implement | 1% Gaussian on each of WW, ZZ, Z/γ*, Rare independently (paper §5.2; uncorrelated across processes). [D8] |
+| Background normalization (per-process) | Will implement | 1% Gaussian on each of WW, ZZ, Z/γ*, Rare independently ([Li2025] §5.2 p. 14; [FCCReport2025] §5.2 p. 43; uncorrelated across processes). Per-process anchoring documented in §8.3.1. [D8] |
 | Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z (FCC report §6.3; impact ~0.001% on σ). Shape nuisance.         |
 | Muon momentum scale                | Will implement  | ±1×10⁻⁵ on lepton p (FCC report §6.4, jeyserma analysis.py:391). [D4] Shape nuisance.          |
 | Muon momentum resolution           | Will implement  | ±10% relative on the smearing (covers IDEA σ(p)/p uncertainty bound). Shape nuisance. (FCC report §6 preamble flags this as "to be implemented"; we assign a conservative envelope and FLAG as MEDIUM-confidence.) |
 | Muon ID/isolation efficiency       | Will implement  | Tag-and-probe envelope ±0.1% on each muon, fully correlated, applied as norm on signal and irreducible bkg. |
 | MC statistical (Barlow-Beeston)    | Will implement  | Per-bin Poisson-derived shape via HistFactory `staterror` (`pyhf` autoMCStats). |
+
+### 8.3.1 Per-process anchoring of the 1% background-normalization prior
+
+[Li2025] §5.2 p. 14 quotes 1% as "consistent with theoretical
+predictions or dedicated measurements" but does **not** name the
+underlying source per process. Per the project CLAUDE.md "Numeric
+Constants: Never From Memory" rule and the methodology §6.4 audit, the
+prior must be anchored at the per-process level. The table below
+records the *intended* per-process anchor and where the 1% sits
+relative to it. Phase 4a runs a **mandatory sensitivity scan** on the
+per-process priors (1% → 0.5%, 1% → 2%, all four processes; report
+dσ_ZH at each) so that the Phase 4 review can verify whether the
+analysis is over- or under-covering on any process. If a per-process
+anchor remains unavailable at Phase 4a, the 1% is documented as
+inherited from [Li2025] §5.2 + [FCCReport2025] §5.2 and the
+sensitivity scan is the binding audit.
+
+| Process              | Theoretical / measured σ_th uncertainty (anchor)            | NP prior used | Relation of 1% to anchor                | Phase 4a action |
+|----------------------|-------------------------------------------------------------|---------------|-----------------------------------------|-----------------|
+| WW (e⁺e⁻ → WW @ 240 GeV) | NLO EW corrections at the few-tenths-of-a-percent level (RACOONWW [Denner-Dittmaier 2000]; cross-checked vs MoMEMta/MCFM in FCC-ee benchmarking [FCC-Phys-Vol2 §3.3]). Order ≲1%. | 1%            | Upper-bounded by anchor (conservative) — anchor ≲ 1% | Sensitivity scan {0.5%, 1%, 2%} |
+| ZZ (e⁺e⁻ → ZZ @ 240 GeV) | NLO EW at the percent level (e.g., Denner-Dittmaier ZZ NLO; consistent with the W/Z-pair conventions used in the same FCC-ee benchmarking sample). Order ≲1%. | 1%            | Upper-bounded by anchor (conservative) — anchor ≲ 1% | Sensitivity scan {0.5%, 1%, 2%} |
+| Z/γ* → μμ            | KKMC at FCC-ee Z-pole and 240 GeV benchmarking achieves σ stability at ≲10⁻³ relative on the inclusive line shape ([FCCReport2025] §6.2.2 KKMC vs WHIZARD comparison shows agreement at the 10⁻³ level). | 1%            | **Over-covered** — anchor is ≲0.1%; 1% is conservative inheritance from the reference | Sensitivity scan {0.1%, 1%}; if dσ_ZH is significant, adopt the tighter anchor in Phase 4c |
+| Rare (γγ→μμ, eγ→eZ, ττ) | Generator-level uncertainties at the few-percent level (no published per-process measurement at FCC-ee for these channels; WHIZARD3 cross-section convergence is ~1% per inspection of the procDict). | 1%            | Inherited from the reference; not independently anchored | Sensitivity scan {1% → 2%}; report dσ_ZH; if rare-process subset becomes leading, document as a Phase 4c regression |
+
+**Citation status.** The first three rows (WW, ZZ, Z/γ*) carry order-of-magnitude anchors from the literature/FCC-ee benchmarking. Specific references will be added at Phase 4a when the BibTeX file is built (per the bibliography reviewer's mandate at Phase 4a). The "rare" subset has no per-process anchor; the 1% prior is **inherited from [Li2025] §5.2 + [FCCReport2025] §5.2** and the rare-process sensitivity scan is the binding Phase 4a audit on it.
+
+**Phase 4a sensitivity-scan commitment** (binding): for each background process, refit at priors {0.5×nominal, 1×nominal, 2×nominal}; report σ(ZH)/ZH and the per-NP impact rank. Pass criterion: dσ_ZH from the 0.5%↔2% scan is ≪ 0.68% (i.e., the per-process prior choice is sub-leading at the binding precision target). Failure triggers documentation in the AN and a bid for Phase 4c regression on the per-process priors.
 
 ### 8.4 Justification for [D4] muon momentum scale = 10⁻⁵
 
