@@ -9,7 +9,18 @@ during phase reviews to confirm earlier decisions are being honored.
 - **[A1]** CLD samples not produced for WW/ZZ/Z(γ*)/rare backgrounds at
   √s = 240 GeV in the spring-2024 production. Backgrounds are taken
   from Delphes winter2023 IDEA. Trigger for relaxation: production of
-  CLD WW/ZZ/Z(γ*) at `_o2_v08`.
+  CLD WW/ZZ/Z(γ*)/rare at `_o2_v08`.
+- **[A2]** Dual-chain (Delphes ↔ CLD) signal validation abandoned for
+  this session: per [A1] no CLD backgrounds exist, so a Phase 4c
+  overlay is only available on the signal sample, and the prompt commits
+  the analysis to CLD signal as primary. Per `methodology/03-phases.md`
+  Phase 1 dual-chain rule, single-chain abandonment must be a formal
+  [A] constraint. Trigger for relaxation: production of CLD
+  WW/ZZ/Z(γ*)/rare at `_o2_v08`-equivalent generator level **OR**
+  production of a Delphes signal sample at the same generator-level
+  configuration as the CLD signal (so the comparison is detector-only).
+  A Delphes signal sample (`wzp6_ee_mumuH_ecm240`) does exist; Phase 2
+  inspects whether running it side-by-side with CLD is feasible.
 
 ### Decisions
 - **[D1]** Delphes winter2023 IDEA backgrounds with FCCAnalyses
@@ -24,9 +35,11 @@ during phase reviews to confirm earlier decisions are being honored.
 - **[D5]** `LUMI = 1.08 × 10⁷ pb⁻¹` (= 10.8 ab⁻¹). Pitfall #4.
 - **[D6]** Do **not** use `cos(theta_miss)` in selection cut nor BDT
   inputs (model-independence preservation; prompt note).
-- **[D7]** Single-chain CLD primary; **no** Phase 4c dual-sim overlay.
-  Justified by [A1] and the prompt's "Use 100%" Delphes-for-backgrounds
-  instruction.
+- **[D7-up]** Run the *signal* on CLD `_o2_v08` full-sim as a stretch
+  *beyond the reference* paper (which is Delphes IDEA throughout, see
+  STRATEGY §1.1). This is an upgrade decision; the dual-chain
+  abandonment that follows is [A2] above (constraint), not part of
+  this decision. (Replaces the original [D7] framing.)
 - **[D8]** Statistical extraction: binned-likelihood template fit on
   m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins, in 2 BDT regions;
   signal POI = ZH cross-section signal strength μ; per-process

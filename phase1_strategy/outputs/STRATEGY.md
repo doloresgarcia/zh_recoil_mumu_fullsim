@@ -636,7 +636,30 @@ Methodology diagrams (drawn at Phase 5 for the AN):
 - **[A1]** CLD samples not produced for WW/ZZ/Z(γ*)/rare backgrounds
   at √s = 240 GeV in the spring-2024 production. Backgrounds will
   be taken from Delphes winter2023 IDEA. (This is the signature
-  finding that motivates [D7] below.)
+  finding that, combined with [A2], makes a dual-chain analysis
+  impossible for the present session.)
+  **Trigger for relaxation:** production of CLD WW/ZZ/Z(γ*)/rare at
+  `_o2_v08`-equivalent generator level; on relaxation, [A1] is
+  retired and a Phase 4c dual-chain comparison becomes viable.
+- **[A2]** Dual-chain (Delphes ↔ CLD) abandoned for the *signal*
+  validation in this session because (a) per [A1] no CLD backgrounds
+  exist, so a side-by-side Delphes↔CLD overlay is only possible on
+  the signal sample; and (b) the prompt commits the analysis to
+  CLD signal as primary. Per `methodology/03-phases.md` Phase 1
+  dual-chain rule, single-chain abandonment must be a formal [A]
+  constraint (not a [D] decision).
+  **Trigger for relaxation:** production of CLD WW/ZZ/Z(γ*)/rare at
+  `_o2_v08`-equivalent generator level (same trigger as [A1]) **OR**
+  production of a Delphes signal sample at the *same generator-level
+  configuration* as the CLD signal (so the comparison is
+  detector-only, not generator+detector). On either trigger, a
+  Phase 4c CLD-vs-Delphes overlay is enabled and [A2] is retired.
+  **Note**: a Delphes signal sample (`wzp6_ee_mumuH_ecm240` Delphes
+  winter2023 IDEA) does exist in the central catalogue and could
+  partially restore signal-level dual-chain coverage at the cost of
+  one extra histmaker pass; Phase 2 will inspect this option and
+  the executor will report whether it is feasible to add as a
+  side-by-side cross-check (see also Critical reviewer A.5).
 
 ### 11.2 Decisions
 
@@ -653,12 +676,17 @@ Methodology diagrams (drawn at Phase 5 for the AN):
 - **[D5]** `LUMI = 1.08 × 10⁷ pb⁻¹` (= 10.8 ab⁻¹). Pitfall #4.
 - **[D6]** Do **not** use `cos(theta_miss)` in the cut nor BDT
   inputs — kills model independence (prompt note).
-- **[D7]** Single-chain CLD primary; **no** Phase 4c dual-sim
-  overlay. Justification: [A1] (no CLD WW/ZZ/Z(γ*) production), and
-  the prompt commits to "Use 100%" Delphes for the missing
-  backgrounds. The orchestrator should validate this against
-  `methodology/03-phases.md` Phase 1 dual-chain plan. If
-  challenged, escalate to the orchestrator.
+- **[D7-up]** Run the *signal* on CLD `_o2_v08` full-sim as a
+  *stretch beyond the reference* paper (which is Delphes IDEA
+  throughout, see §1.1). This is an *upgrade* decision, not a
+  constraint: nothing forces the signal to CLD, and the Delphes
+  signal sample exists. We adopt CLD signal because the analysis
+  goal includes validating FCC-ee precision projections on the
+  full-simulation chain. The associated *constraint* — no Phase 4c
+  Delphes↔CLD overlay because no CLD backgrounds exist — is
+  recorded as [A2] above, not as a part of this decision.
+  (Replaces the original [D7] "single-chain CLD primary" framing,
+  which conflated the upgrade with the constraint.)
 - **[D8]** Statistical extraction = binned-likelihood template fit
   on m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins, in 2 BDT
   regions; signal POI = ZH cross-section signal strength μ;
@@ -706,9 +734,13 @@ level.
 
 ## 13. Open issues and human-gate flags
 
-1. **[D7] single-chain decision** — non-default per
-   `methodology/03-phases.md` Phase 1 dual-chain rule. Justified
-   by [A1] but should be explicitly approved at Phase 1 review.
+1. **[A2] single-chain constraint + [D7-up] CLD-signal upgrade** —
+   non-default per `methodology/03-phases.md` Phase 1 dual-chain
+   rule. The constraint [A2] (no Phase 4c overlay) is justified by
+   [A1] (no CLD backgrounds); the upgrade [D7-up] (signal on CLD)
+   is a stretch beyond the Delphes-only reference. Both should be
+   explicitly approved at Phase 1 review. The named relaxation
+   triggers for [A2] are recorded in §11.1.
 2. **§8.5 ISR/FSR/μ-resolution** — MEDIUM-confidence: the
    reference paper defers these; we will add them as conservative
    envelopes at Phase 4a.
@@ -746,7 +778,7 @@ level.
 | Bias tests                            | 5% per H decay mode [D9], 11 modes                     |
 | Statistical precision target          | ±0.68% (paper Table 1)                                 |
 | Total systematic target (sanity)      | ~0.1% combined (FCC report Fig 42); may be larger here |
-| Dual-sim Phase 4c overlay             | NOT performed [D7] (justified by [A1])                 |
+| Dual-sim Phase 4c overlay             | NOT performed [A2] (constraint; signal-on-CLD upgrade is [D7-up]) |
 | Reference                             | arXiv:2512.21290v2 (paper); FCC report 2025            |
 
 ## 15. Code reference
