@@ -694,7 +694,7 @@ here). Six conventions rows; six strategy rows.
 | Background normalization (per-process) | Will implement | 1% Gaussian on each of WW, ZZ, Z/γ*, Rare independently ([Li2025] §5.2 p. 14; [FCCReport2025] §5.2 p. 43; uncorrelated across processes). Per-process anchoring documented in §8.3.1. [D8] |
 | Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z ([FCCReport2025] §6.3 p. 53; impact ~0.001332% on σ from Fig 42 p. 47). Shape nuisance.         |
 | Muon momentum scale                | Will implement  | ±1×10⁻⁵ on lepton p ([FCCReport2025] §6.4 pp. 53–54, `jeyserma/.../analysis.py:391`). [D4] Shape nuisance.          |
-| Muon momentum resolution           | Will implement  | ±10% relative on the central σ(p)/p = 0.15% smearing (= ±0.015% absolute on σ(p)/p), covering the IDEA Z-pole calibration uncertainty (~0.005% statistical at FCC-ee Z-pole, [FCCReport2025] §6.4 p. 53) plus residual generator-vs-detector mismatch envelope. Shape nuisance. (FCC report §6 preamble page 49 flags this as "still to be implemented"; we assign a conservative envelope and FLAG as MEDIUM-confidence — see §8.5.) |
+| Muon momentum resolution           | Will implement  | ±10% relative on the central σ(p)/p = 0.15% smearing (= ±0.015% absolute on σ(p)/p), covering the residual generator-vs-detector mismatch envelope between Delphes-borrowed backgrounds and CLD signal (pitfall #1 of `prompt.md`). The size of the envelope is self-imposed (no published μμ-resolution measurement at the FCC-ee exists at Phase 1 — the FCC report §6 preamble p. 49 flags muon resolution as "still to be implemented"); the closest anchored quantity is the 10⁻⁵ scale-calibration conservative estimate from [FCCReport2025] §6.4 pp. 53–54 (verbatim in §8.4), but that quantifies the lepton momentum *scale*, not the *resolution*. Shape nuisance, FLAGGED as MEDIUM-confidence — see §8.5. |
 | Muon ID/isolation efficiency       | Will implement  | Tag-and-probe envelope ±0.1% on each muon, fully correlated, applied as norm on signal and irreducible bkg. |
 | MC statistical (Barlow-Beeston)    | Will implement  | Per-bin Poisson-derived shape via HistFactory `staterror` (`pyhf` autoMCStats). |
 
@@ -825,13 +825,24 @@ sizing"). The anchors:
   produce a smaller envelope, that smaller envelope is adopted.
 - **Muon resolution:** ±10% relative on the central σ(p)/p = 0.15%
   ([Li2025] §3.2 p. 5 detector spec) — equivalent to ±0.015%
-  absolute on σ(p)/p. This envelope covers (i) the FCC-ee Z-pole
-  calibration uncertainty (~0.005% statistical, [FCCReport2025]
-  §6.4 p. 53 derivation), and (ii) the residual generator-vs-detector
-  resolution mismatch flagged in pitfall #1 of `prompt.md`. If
-  Phase 4a finds this envelope is precision-driving (post-fit
-  impact > 0.1% on σ(ZH)), the executor must commit to a *measured*
-  calibration uncertainty in place of the envelope.
+  absolute on σ(p)/p. The size of the envelope is **self-imposed**:
+  there is no published μμ-resolution measurement at the FCC-ee at
+  Phase 1, and the FCC report explicitly flags muon resolution as
+  "still to be implemented" in its systematic programme
+  ([FCCReport2025] §6 preamble p. 49). The closest anchored quantity
+  is the 10⁻⁵ scale-calibration conservative estimate
+  ([FCCReport2025] §6.4 pp. 53–54, verbatim in §8.4), but that
+  quantifies the lepton-momentum *scale*, not the *resolution*. The
+  ±10% envelope is therefore set to bracket (i) the residual
+  generator-vs-detector resolution mismatch between Delphes-borrowed
+  backgrounds and CLD signal (pitfall #1 of `prompt.md`), and (ii)
+  the gap between the IDEA design specification σ(p)/p = 0.15% and
+  whatever in-situ resolution Phase 3 measures from Z → μμ tag-and-
+  probe diagnostics. If Phase 4a finds this envelope is precision-
+  driving (post-fit impact > 0.1% on σ(ZH)), the executor must
+  commit to a *measured* resolution uncertainty in place of the
+  envelope (e.g., from a Phase 3 Z-peak fit on CLD signal MC) and
+  re-evaluate.
 
 FLAG: this means our quoted systematic budget may be slightly
 larger than 0.0948% — that is expected and honest. The Phase 4a
