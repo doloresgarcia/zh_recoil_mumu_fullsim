@@ -108,8 +108,8 @@ four-momentum (E_μμ, p⃗_μμ) via Eq. 1.1 above. At 240 GeV with
 m_H = 125 GeV, m_Z = 91.2 GeV (paper Section 4.1; values used in the
 χ² pair selection), the recoil distribution peaks near m_H with
 core resolution dominated by the IDEA drift chamber muon
-momentum resolution σ(p)/p ≈ 0.15% at p ≈ 50 GeV (FCC report
-Figure 15, paper Section 3.2). The CLD full-sim has comparable or
+momentum resolution σ(p)/p ≈ 0.15% at p ≈ 50 GeV ([FCCReport2025]
+Figure 15 p. 14; [Li2025] §3.2 p. 5). The CLD full-sim has comparable or
 better tracking performance and is expected to give a similar peak
 shape (target: σ_core ≲ 0.7 GeV with mode at 125.18 GeV per pitfall
 #1's diagnostic — to be verified in Phase 3).
@@ -132,11 +132,11 @@ training-data quotes:
 | m_H              | 125 GeV        | Paper Section 4.1 (target value used in χ² pair selection) |
 | √s               | 240 GeV        | Paper Section 3.1                         |
 | L                | 10.8 ab⁻¹      | Paper Section 3.1 (= 1.08×10⁷ pb⁻¹)       |
-| BES (relative)   | 0.185%/beam = 222 MeV total | FCC report Section 6.1, paper Section 3.1 |
-| BES uncertainty  | 1% (relative on the spread itself) | FCC report Section 6.1 (data-driven, di-muon longitudinal imbalance) |
-| √s uncertainty   | ±2 MeV         | FCC report Section 6.3 (radiative-return Z calibration) |
-| Muon scale uncertainty  | 1×10⁻⁵  | FCC report Section 6.4; jeyserma analysis.py:391 [D4] |
-| Muon resolution σ(p)/p   | 0.15% at p ≈ 50 GeV (240 GeV) | Paper Section 3.2 (IDEA drift chamber) |
+| BES (relative)   | 0.185%/beam = 222 MeV total | [FCCReport2025] §6.1 p. 49 (verbatim quote in §3.3); [Li2025] §3.1 p. 4 |
+| BES uncertainty  | 1% (relative on the spread itself) | [FCCReport2025] §6.1 p. 49 (data-driven, di-muon longitudinal imbalance — verbatim quote in §3.3) |
+| √s uncertainty   | ±2 MeV         | [FCCReport2025] §6.3 p. 53 (radiative-return Z calibration — verbatim: "The center-of-mass energy at √s = 240 GeV is expected to be known at the 2 MeV level or better.") |
+| Muon scale uncertainty  | 1×10⁻⁵  | [FCCReport2025] §6.4 pp. 53–54 (verbatim quote in §8.4); `jeyserma/FCCAnalyzer/.../analysis.py:391` [D4] |
+| Muon resolution σ(p)/p   | 0.15% at p ≈ 50 GeV (240 GeV) | [Li2025] §3.2 p. 5 (IDEA drift chamber) |
 
 ## 3. Reference analyses and numerical targets
 
@@ -158,9 +158,9 @@ not against analysis errors.
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Leptonic combined     | 240      | 10.8 ab⁻¹   | ±0.52% (Table 1)          | Out-of-scope here |
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Hadronic              | 240      | 10.8 ab⁻¹   | ±0.38% (Table 1)          | Out-of-scope here |
 | 1 | arXiv:2512.21290v2 (Li et al. 2025) | Combined ZH           | 240      | 10.8 ab⁻¹   | ±0.31% (Table 1)          | Out-of-scope here |
-| 2 | FCC report 2025 (same authors)      | Z(μ⁺μ⁻)H              | 240      | 10.8 ab⁻¹   | ±0.68% stat (Table 11), syst ≈ 0.095% (Fig 42) | Detailed systematic decomposition |
-| 3 | Yan et al. PRD 94 (2016) 113002 [arXiv:1604.07524]   | Z(μ⁺μ⁻)H + Z(e⁺e⁻)H   | 250      | 250 fb⁻¹    | (rescaled in [8] to 0.62%) | Methodology cross-check (different L, beam pol) |
-| 4 | An et al. CPC 43 (2019) 043002 (CEPC) | μμ+ee+had            | 240      | 5 ab⁻¹      | ±0.5% combined            | Methodology cross-check (different L) |
+| 2 | [FCCReport2025] (same authors)      | Z(μ⁺μ⁻)H              | 240      | 10.8 ab⁻¹   | ±0.68% stat (Table 11 p. 44), pre-fit syst ≈ 0.0948% (Fig 42 p. 51) | Detailed systematic decomposition |
+| 3 | Yan et al. PRD 94 (2016) 113002 [arXiv:1604.07524]   | Z(μ⁺μ⁻)H + Z(e⁺e⁻)H combined (μμ-only line not reported)   | 250      | 250 fb⁻¹    | combined leptonic 0.42% (Table III; rescaled to 240/10.8 ab⁻¹ in [Li2025] = ~0.62% leptonic-combined equivalent); μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different √s, different L, ILC ±80% e⁻ polarization). The Yan analysis uses ZH→Zµµ + Zee in a counting fit on (m_recoil, m_ℓℓ) at L = 250 fb⁻¹; technique parity is confirmed but the μμ-only number is not reachable without re-running the Yan code. |
+| 4 | An et al. CPC 43 (2019) 043002 (CEPC) [arXiv:1810.09037] | μμ+ee+had (combined)            | 240      | 5 ab⁻¹      | ±0.5% combined ZH (Table 4 / Fig 8); leptonic-combined ~0.9% scaled to L = 5 ab⁻¹; μμ-only line not separately tabulated → **methodology-only reference** | Methodology cross-check (different L, CEPC beam parameters). The An analysis uses Z→μμ + Z→ee + Z→qq with template fits on (m_recoil, m_jj for hadronic). At L = 5 ab⁻¹ the leptonic line is statistics-limited differently; not directly comparable to the present 10.8 ab⁻¹ μμ-only target without rescaling. |
 
 ### 3.2 Binding numerical target
 
@@ -259,7 +259,7 @@ benchmark*, not a binding target — the binding sanity target is the
 
 ### 4.1 Process inventory
 
-Cross sections are taken from FCC report Table 2. Cross sections
+Cross sections are taken from [FCCReport2025] Table 2 p. 11. Cross sections
 are in pb. The integrated luminosity is L = 1.08 × 10⁷ pb⁻¹ [D5].
 Phase 2 will cross-check σ × L against the MC event count
 (FCC-ee cross-section sanity cross-check, methodology §3 Phase 2).
@@ -276,9 +276,25 @@ Phase 2 will cross-check σ × L against the MC event count
 | `wzp6_gaga_mumu_60_ecm240`       | γγ → μμ (rare)                    | 1.5523                     | WHIZARD3+PYTHIA6  | 1.68 × 10⁷ (rare)        |
 
 The "rare" processes are merged into a single "Rare" template at
-Phase 3 (paper Figs 4, 8 group them this way), unless Phase 2
+Phase 3 ([Li2025] Figs 4, 8 group them this way), unless Phase 2
 finds one of them dominates. Phase 2 will inspect the central
 procDict to confirm sample paths and Nevt.
+
+**Notes on inclusive samples and generator cuts (per Physics F3 / B3):**
+
+- The PYTHIA8 inclusive ZZ sample (`p8_ee_ZZ_ecm240`) covers ZZ →
+  4μ explicitly; the χ² pair selector picks the Z-mass-best pair
+  (§6.1, paper Eq. 4.1) and the second pair contributes to the
+  recoil reconstruction. Phase 3 will inspect ZZ → 4μ explicitly
+  to confirm the second-pair contribution to the m_recoil shape is
+  small (or absorbed by the per-process 1% norm + low-MVA control
+  region constraint).
+- The `_60` suffix on `wzp6_gaga_mumu_60_ecm240` indicates a
+  generator-level m_μμ > 60 GeV cut (provisional reading from the
+  procDict naming convention). Phase 2 will confirm by opening the
+  procDict and inspecting the `cuts` field; any gap in coverage at
+  m_μμ < 60 GeV is then absorbed by the m_μμ ∈ [86, 96] GeV
+  preselection (§6.1) and is therefore not a coverage hole.
 
 ### 4.2 Sample sources
 
@@ -300,7 +316,7 @@ procDict to confirm sample paths and Nevt.
 | eγ → eZ(μμ)          | Rare            | < 1% in signal region                       | t-channel, low rate after isolation cut |
 | γγ → μμ              | Rare            | < 1% in signal region                       | Mostly low p_ℓℓ |
 
-Per cutflow Table 3 of the FCC report at 240 GeV after the cosθ_miss
+Per cutflow [FCCReport2025] Table 3 p. 19 at 240 GeV after the cosθ_miss
 cut (which we will NOT apply, [D6]): WW = 4.5×10⁴, ZZ = 4.2×10⁵,
 Z/γ* = 4.0×10⁵, Rare = 3.5×10³, ZH = 5.3×10⁴ before cosθ_miss; after
 the cosθ_miss cut these change to 4.5×10⁴, 2.2×10⁴, 2.94×10⁴, 0.04×10⁴,
@@ -315,10 +331,28 @@ authors:
 `https://github.com/jeyserma/FCCAnalyzer/blob/main/analyses/higgs_mass_xsec/analysis.py`.
 The full-sim branch is at lines 55–77 (frame transform, Pandora
 filter, MC association aliases) and the systematics block at lines
-391–392 (`lepton_momentum_scale(±1e-5)`). This table is the
-binding parity input to Phase 3 and Phase 4 — any deviation must be
-documented as an "intentional improvement" (with motivation) or
-investigated as an "inadvertent deviation" (Category A).
+391–392 (`lepton_momentum_scale(±1e-5)`).
+
+**Scope (per Critical B.9 / Constructive C3 / B6).** The table below
+is **paper-text + prompt-quoted-snippet parity**, NOT a full
+row-by-row diff against the jeyserma code. Only five rows have
+file:line citations from the prompt-quoted snippets (frame
+transform, PFO collection, muon selection, MC association, momentum
+scale); the other rows are matched against [Li2025] body text and
+are marked "(in jeyserma code as same value, file:line TBD Phase 3)"
+to avoid implying a verification that has not been performed at
+Phase 1.
+
+**Phase 3 commitment (binding):** before histmaker submission, the
+Phase 3 executor will read `jeyserma/FCCAnalyzer/.../analysis.py`
+in full and fill in the file:line citations row-by-row. Any row
+that does not match (selection cut value differs from the paper or
+this strategy) is escalated to a Phase 1 regression.
+
+This table — once completed at Phase 3 — is the binding parity
+input to Phase 4. Any deviation must be documented as an
+"intentional improvement" (with motivation) or investigated as an
+"inadvertent deviation" (Category A).
 
 | Item                              | Paper text                                    | Reference code (jeyserma file:line)                | This analysis                              | Justification for differences          |
 |-----------------------------------|-----------------------------------------------|---------------------------------------------------|--------------------------------------------|----------------------------------------|
@@ -326,21 +360,21 @@ investigated as an "inadvertent deviation" (Category A).
 | PFO collection (full-sim)         | "particle-flow candidates"                    | `analysis.py:55-77` — `PandoraPFOs`               | `PandoraPFOs`                              | Same (CLD full-sim convention)         |
 | Muon selection                    | "muons with p > 20 GeV"                       | `analysis.py:55-77` — `sel_type(13, PandoraPFOs)` | `sel_type(13, PandoraPFOs)` then `sel_p(20., 9999.)` | Same                                   |
 | MC association                    | (not in paper text)                           | `analysis.py:55-77` — `_MCParticles_parents.index`, `_MCParticles_daughters.index` | Same                                       | Same — full-sim aliases (vs Delphes `Particle#0.index`) |
-| Pair χ² A coefficient             | A = 0.6 (paper Eq. 4.1)                       | (in jeyserma code as same value)                  | A = 0.6                                    | Same                                   |
-| Pair χ² B coefficient             | B = 0.4 (paper Eq. 4.1)                       | (in jeyserma code as same value)                  | B = 0.4                                    | Same                                   |
-| H → μμ veto                       | exclude pairs with `|m_ℓℓ - m_H| < 3 GeV` (paper §4.1) | (in jeyserma code)                                | `|m_ℓℓ - 125| < 3 GeV` excluded            | Same                                   |
-| m_ℓℓ window                       | 86 < m_ℓℓ < 96 GeV                            | (in jeyserma code)                                | 86 < m_ℓℓ < 96 GeV                         | Same                                   |
-| p_ℓℓ window (240 GeV)             | 20 < p_ℓℓ < 70 GeV                            | (in jeyserma code)                                | 20 < p_ℓℓ < 70 GeV                         | Same                                   |
-| m_recoil sideband window          | 120 < m_recoil < 140 GeV                      | (in jeyserma code)                                | 120 < m_recoil < 140 GeV (sideband for diagnostics; fit on 100-150) | Same                                   |
-| Isolation                         | I_rel < 0.25 in ΔR < 0.5 (paper §4.1)         | (in jeyserma code)                                | I_rel < 0.25                               | Same                                   |
+| Pair χ² A coefficient             | A = 0.6 (paper Eq. 4.1)                       | (in jeyserma code as same value, file:line TBD Phase 3)                  | A = 0.6                                    | Same                                   |
+| Pair χ² B coefficient             | B = 0.4 (paper Eq. 4.1)                       | (in jeyserma code as same value, file:line TBD Phase 3)                  | B = 0.4                                    | Same                                   |
+| H → μμ veto                       | exclude pairs with `|m_ℓℓ - m_H| < 3 GeV` (paper §4.1) | (in jeyserma code, file:line TBD Phase 3)                                | `|m_ℓℓ - 125| < 3 GeV` excluded            | Same                                   |
+| m_ℓℓ window                       | 86 < m_ℓℓ < 96 GeV                            | (in jeyserma code, file:line TBD Phase 3)                                | 86 < m_ℓℓ < 96 GeV                         | Same                                   |
+| p_ℓℓ window (240 GeV)             | 20 < p_ℓℓ < 70 GeV                            | (in jeyserma code, file:line TBD Phase 3)                                | 20 < p_ℓℓ < 70 GeV                         | Same                                   |
+| m_recoil sideband window          | 120 < m_recoil < 140 GeV                      | (in jeyserma code, file:line TBD Phase 3)                                | 120 < m_recoil < 140 GeV (sideband for diagnostics; fit on 100-150) | Same                                   |
+| Isolation                         | I_rel < 0.25 in ΔR < 0.5 (paper §4.1)         | (in jeyserma code, file:line TBD Phase 3)                                | I_rel < 0.25                               | Same                                   |
 | cosθ_miss cut                     | NOT applied for σ measurement (paper §5.0)    | NOT applied                                       | NOT applied [D6]                           | Same — required for model independence |
 | Muon p-sort                       | (not stated in paper)                         | (jeyserma sorts by |p| after pair selection)      | p-sort the pair AFTER `resonanceBuilder_mass_recoil` [D3] | Same — pitfall #2 (without p-sort, leading/sub-leading scrambled on CLD) |
-| Muon momentum scale prior         | "10⁻⁵ from radiative-return Z calibration" (FCC report §6.4) | `analysis.py:391-392` — `lepton_momentum_scale(±1e-5)` | `MUON_SCALE_REL = 1×10⁻⁵` [D4]            | Same. NOTE: the IDEA design spec (Benedikt 2019) is 1e-3, 100× looser. We use the calibration-based value per pitfall #3. |
-| BDT inputs (μμ)                   | 9 lepton-only kinematic variables (paper §5.1) | (in jeyserma code)                                | 9 inputs: m_ℓℓ, p_ℓℓ, θ_ℓℓ, p_lead, θ_lead, p_sublead, θ_sublead, π−Δφ_ℓℓ, Δθ_ℓℓ | Same (FCC report Table 8) |
-| BDT hyperparameters               | XGBoost, "tuned to optimize performance"       | (in jeyserma code)                                | n_estimators=350, learning_rate=0.20, max_depth=3, subsample=0.5, gamma=3, min_child_weight=10, colsample_bytree=0.5 | Same (FCC report Table 9) |
-| Fit observable                    | m_recoil 100-150 GeV, 2 BDT bins              | (in jeyserma code)                                | m_recoil 100-150 GeV in 50×1 GeV bins, 2 BDT bins | Same |
-| Background normalization prior    | 1% Gaussian per process                       | (in jeyserma code)                                | 1% Gaussian per process [D8]               | Same (paper §5.2) |
-| Bias-test perturbation            | 5% on B(H → X) per decay mode (paper §7)      | (in jeyserma code)                                | 5% per decay mode [D9]                     | Same                                   |
+| Muon momentum scale prior         | "10⁻⁵ from radiative-return Z calibration" ([FCCReport2025] §6.4 pp. 53–54) | `analysis.py:391-392` — `lepton_momentum_scale(±1e-5)` | `MUON_SCALE_REL = 1×10⁻⁵` [D4]            | Same. NOTE: the IDEA design spec (Benedikt 2019) is 1e-3, 100× looser. We use the calibration-based value per pitfall #3. |
+| BDT inputs (μμ)                   | 9 lepton-only kinematic variables ([Li2025] §5.1 p. 11) | (in jeyserma code, file:line TBD Phase 3)                                | 9 inputs: m_ℓℓ, p_ℓℓ, θ_ℓℓ, p_lead, θ_lead, p_sublead, θ_sublead, π−Δφ_ℓℓ, Δθ_ℓℓ | Same ([FCCReport2025] Table 8 p. 36) |
+| BDT hyperparameters               | XGBoost, "tuned to optimize performance"       | (in jeyserma code, file:line TBD Phase 3)                                | n_estimators=350, learning_rate=0.20, max_depth=3, subsample=0.5, gamma=3, min_child_weight=10, colsample_bytree=0.5 | Same ([FCCReport2025] Table 9 p. 37) |
+| Fit observable                    | m_recoil 100-150 GeV, 2 BDT bins              | (in jeyserma code, file:line TBD Phase 3)                                | m_recoil 100-150 GeV in 50×1 GeV bins, 2 BDT bins | Same |
+| Background normalization prior    | 1% Gaussian per process                       | (in jeyserma code, file:line TBD Phase 3)                                | 1% Gaussian per process [D8]               | Same (paper §5.2) |
+| Bias-test perturbation            | 5% on B(H → X) per decay mode (paper §7)      | (in jeyserma code, file:line TBD Phase 3)                                | 5% per decay mode [D9]                     | Same                                   |
 
 The reference-implementation parity table commits this analysis to
 the same selection cuts and same NP priors as the paper authors'
@@ -379,7 +413,7 @@ preselection identical to the reference paper.
 After this, the cosθ_miss cut is **not** applied [D6] because it
 biases the result against H → invisible and other Higgs decays
 producing missing energy — this is the explicit cost of preserving
-model independence (see paper Section 5.0 and FCC report Section 5).
+model independence (see [Li2025] §5 p. 11 and [FCCReport2025] §5 p. 33).
 
 ### 6.2 Approach A — cut-based baseline (the paper's "basic selection")
 
@@ -410,19 +444,24 @@ paper Table 8 / FCC report Table 8):
 | π − Δφ_ℓℓ       | Acoplanarity                                 |
 | Δθ_ℓℓ           | Acolinearity                                 |
 
-Hyperparameters from FCC report Table 9 (paper Section 5.1):
+Hyperparameters from [FCCReport2025] Table 9 p. 37 ([Li2025] §5.1 p. 11):
 n_estimators = 350, learning_rate = 0.20, max_depth = 3,
 subsample = 0.5, gamma = 3, min_child_weight = 10,
 colsample_bytree = 0.5. Train on a dataset orthogonal to the
-analysis dataset (FCC report Section 5.1.1 — separate training samples
-exist for ZH μμ at 240 GeV; if not available for CLD signal, split
-50/50 with a fixed seed). Target AUC ≥ 0.93 (paper observed 0.95)
-at √s = 240 GeV. Verify no overtraining via train/validation
-classification-error agreement (FCC report Fig 33-34).
+analysis dataset ([FCCReport2025] §5.1.1 p. 33 — separate training
+samples exist for ZH μμ at 240 GeV; if not available for CLD signal,
+split 50/50 with a fixed seed). Target AUC ≥ 0.93 ([Li2025] observed
+0.95) at √s = 240 GeV. Verify no overtraining via train/validation
+classification-error agreement ([FCCReport2025] Fig 33-34 pp. 38–39).
 
 The BDT score is split into 2 regions at the threshold that
-maximizes S/√(S+B) (paper Section 5.2 reports 0.83 for μμ at 240
-GeV — Phase 3 will re-optimize from CLD signal MC).
+maximizes S/√(S+B) ([Li2025] §5.2 reports 0.83 for μμ at 240 GeV —
+Phase 3 will re-optimize from CLD signal MC). **Phase 3 will report
+both the paper's 0.83 threshold and the CLD-optimized threshold; if
+they differ by Δthreshold > 0.05 in BDT score, the cause (different
+MC kinematics, different background mixture, different BDT training
+sample) will be investigated before Phase 4 starts** (per Physics
+F2; quantitative gate now binding).
 
 ### 6.4 Comparison plan (Phase 3)
 
@@ -439,11 +478,32 @@ approach with the diagnostic figure (per `methodology/05-artifacts.md`).
 `cos(theta_miss)` is **NOT** used as a BDT input nor as a
 selection cut [D6]. The remaining 9 BDT variables are all built
 from the dimuon pair only and have no explicit dependence on the
-Higgs decay products, so the BDT response is expected to be
-agnostic to the Higgs decay mode (paper Section 5.1 and Fig 39 of
-the FCC report). This is verified at Phase 3 by overlaying the BDT
-score for different Higgs decay modes using the inclusive-decay
-signal sample.
+Higgs decay products at first order; residual decay-mode dependence
+through the dimuon recoil itself (e.g., H→invisible vs H→bb shifts
+the missing-momentum distribution which weakly couples to the Z
+boost) is bounded by the bias-test programme (§9, [D9]) (per
+Physics F6 / C3). The BDT response is therefore expected to be
+agnostic to the Higgs decay mode at the level of the analysis
+precision ([Li2025] §5.1 p. 11 and [FCCReport2025] Fig 39 p. 43).
+This is verified at Phase 3 by overlaying the BDT score for
+different Higgs decay modes using the inclusive-decay signal
+sample.
+
+The paper also allows the BDT to substitute for a cosθ_miss cut
+because the BDT shape is constrained by the low-MVA control region
+in the fit ([Li2025] §5.2 p. 14, "Background processes (WW, ZZ,
+Z/γ, …) are modeled as separate components" → in-fit constraint;
+per Critical C.4 / C13). This is the second leg of the model-
+independence rationale.
+
+**Pass criterion (binding, per Constructive B6 / B11):** spread of
+the selection efficiency across the 11 H decay modes < 0.68%
+absolute, matching the [Li2025] §7 p. 17 paper anchor (Fig 10
+caption + text, "statistical uncertainties on the selection
+efficiencies are ±0.81% for the electron channel and ±0.68% for
+the muon channel" with observed cross-mode spread +0.24/−0.14% on
+μμ at 240 GeV). Failure (spread ≥ 0.68% absolute on CLD) triggers
+a Phase 3 regression to revise selection or BDT inputs.
 
 ## 7. Statistical extraction (Phase 4)
 
@@ -512,6 +572,36 @@ full-stats expected fit follow the staged-validation protocol
 - m_ℓℓ stacked plot — must show a clean Z peak with σ ≈ 1 GeV.
 - Per-process yield vs σ × L sanity (FCC-ee selection sanity gate,
   methodology §3 Phase 3).
+- **BDT-threshold stability scan (binding, per `conventions/extraction.md`
+  "Operating point stability — Category A if fails", and per Critical
+  B.6 / Constructive B3 / B9).** At Phase 4a, the binned-likelihood
+  fit is repeated at BDT thresholds {0.5, 0.66, 0.83, 0.95} (covering
+  ≥ 2× the optimised region around the 0.83 paper baseline). σ(ZH)/ZH
+  and chi²/ndf are reported at each threshold. **Pass criterion:**
+  σ(ZH)/ZH is flat within statistical uncertainty across the scan
+  (≲ 0.68% point-to-point variation). Failure is Category A per
+  conventions/extraction.md.
+
+### 7.4 Independent closure test (binding, conventions/extraction.md "Required validation checks" #1)
+
+Per Critical B.7 / Constructive B4 / B9: an *independent* closure
+test is required. The Asimov fit on the same templates is a
+self-consistency check, not closure.
+
+**Procedure (Phase 4a, after Phase 3 selection is locked and
+templates are built):**
+
+1. Split the CLD signal MC 50/50 with a fixed seed.
+2. Build templates on **half A**.
+3. Build Asimov pseudo-data on **half B** (statistically independent).
+4. Run the full extraction (binned likelihood with all NPs).
+5. Pass criterion: pull = (σ_extracted − σ_truth) / σ_stat < 2.
+
+A failure (pull ≥ 2σ) is **Category A** per
+`conventions/extraction.md` "Required validation checks" #1 —
+selection or template-building procedure must be revisited and the
+test rerun with three documented remediation attempts before
+escalating to a Phase 1/3 regression.
 
 ## 8. Systematic uncertainty plan
 
@@ -530,29 +620,33 @@ the binding input to Phase 4a (`methodology/03-phases.md` Phase 1).
 | MC efficiency model (generator) | §"MC model dependence" | Will implement         | Compare WHIZARD ee→μμ vs KKMC ee→μμ for the Z/γ* background and ISR shape (FCC report §6.2.2 — KKMC samples are produced for this purpose). For signal: the prompt does not call for an alternative ZH generator; the systematic is bounded by the bias test. |
 | Non-signal contamination        | §"Background contamination" | Will implement   | Per-process 1% normalization Gaussian on each background (paper §5.2). [D8]            |
 | Background composition          | §"Background contamination" | Will implement   | Each of WW, ZZ, Z/γ*, Rare independently fit, so composition is data-constrained.       |
-| Hadronization model             | §"MC model dependence" | Not applicable         | Signal final state is purely leptonic; backgrounds (WW→μν+jets, ZZ→μμ+jets) have hadronic activity but it is not used in the discriminant (only lepton-pair variables enter the BDT). Verified by checking that BDT responses for WHIZARD vs PYTHIA8 dilepton samples agree within Δ AUC < 0.01 at Phase 3. |
+| Hadronization model             | §"MC model dependence" | Will implement at Phase 3, contingent downgrade to N/A | Signal final state is purely leptonic; backgrounds (WW→μν+jets, ZZ→μμ+jets) have hadronic activity that enters the lepton isolation cone (I_rel < 0.25 in ΔR < 0.5, §6.1 step 2) and could shift the isolation distribution. **Phase 3 implementation:** (a) compare WHIZARD vs PYTHIA8 hadronization on the BDT response — pass gate Δ AUC < 0.01; (b) data/MC closure on lepton isolation distribution — pass gate < 5% relative deviation. **Contingent downgrade to "Not applicable"** *only* if both gates pass at Phase 3. (Per Critical B.2 / B7: a "verified at Phase 3" claim is a commitment, not a Phase-1 verification.) |
 | Physics parameters (m_H, m_Z)   | §"MC model dependence" | Will implement         | m_Z PDG-defined to ±0.0021 GeV (well below resolution); m_H is a SCAN (the recoil peak position depends on m_H, but m_H is the OBSERVABLE in a separate analysis — for σ_ZH model independence, the position is taken from the fit and the systematic is bounded by the m_H prior or marginalized away).  |
-| Sample composition / production fractions | §"Sample composition" | Not applicable | Single signal process (e⁺e⁻ → ZH); no flavour or production-fraction inputs used.       |
+| Sample composition / production fractions | §"Sample composition" | Will implement | The signal POI is **not** a single process: per [Li2025] §2 p. 4, "Z(τ⁺τ⁻)H and Z(ν₁ν̄₁)H events can also pass the selection criteria and are therefore included in the signal definition. Higgs production through ν_eν̄_eH and e⁺e⁻H fusion are also included, but … negligible." Z(qq)H contributes at < 0.1% efficiency per [FCCReport2025] Table 10 p. 44. Phase 4a applies a σ_VVH theory uncertainty (~5% relative) to the ν_eν̄_eH+e⁺e⁻H fusion sub-component (estimated at ~3% of total signal yield from [Li2025] §1; see also FCC report Table 10), giving a ~0.15% normalization contribution on the inclusive signal POI. (Per Critical B.4 / B8: the previous "Not applicable" was incorrect because the signal definition is multi-process.) |
 
-### 8.2 Sources from `conventions/fcc_ee.md`
+### 8.2 Sources from `conventions/fcc_ee.md` (column-by-column mirror)
 
-| Source                  | Conventions section   | Decision                | Method                                                                                |
-|-------------------------|-----------------------|-------------------------|---------------------------------------------------------------------------------------|
-| ISR modelling           | "Required systematic sources" | Will implement (envelope) | Compare WHIZARD ISR ON vs ISR-photon-spectrum-OFF for signal and Z/γ* background, after symmetrization (FCC report §6.2). Currently flagged in references as "to be implemented"; we follow that lead with a CONSERVATIVE shape envelope, FLAGGED as MEDIUM-confidence Phase 4a decision. |
-| Generator choice        | "Required systematic sources" | Will implement | KKMC vs WHIZARD for ee → μμ (FCC report §6.2.2 establishes consistency at the percent level). |
-| Beam energy spread (BES) | "Required systematic sources", [FCCReport2025] §6.1 p. 49 | Will implement | ±1% (relative on the 222 MeV total spread), data-driven from di-muon longitudinal imbalance ([FCCReport2025] §6.1 p. 49 verbatim quote in §3.3 above). Shape nuisance. **Phase 4a single-source-domination audit** (per `methodology/06-review.md` §6.4): commit to a 10× tightening sensitivity scan {0.1%, 1%, 5%} reporting NP rank/impact, since BES pre-fit dominates the §3.3 budget. |
-| Luminosity              | "Required systematic sources" / `conventions/fcc_ee.md` row "Luminosity" (FCC-ee design envelope) | Will implement | 1×10⁻³ scale nuisance, 100% correlated across processes. **Source:** `conventions/fcc_ee.md` row "Luminosity" gives ~10⁻³ at 240 GeV as the FCC-ee design envelope — this is the value adopted here as a *conservative envelope*, not a measurement. **Neither [Li2025] §5.2 (p. 15: "well within quoted precision") nor [FCCReport2025] §5.2 (p. 43: "achieving a precision well within the required limits") quotes a number** — both are *negligibility statements* w.r.t. the 0.68% statistical precision. The 10⁻³ envelope is consistent with negligibility (10⁻³ ≪ 0.68%). The FCC-ee feasibility study luminosity projection at 240 GeV from Bhabha+γγ (cited in `conventions/fcc_ee.md`) achieves ~10⁻⁴ design and is the tighter projection; the 10⁻³ envelope used here is therefore conservative. Phase 4a will record the post-fit lumi NP impact and confirm sub-dominance; if a tighter projection (10⁻⁴) is wanted as the prior, Phase 4a re-runs with that prior is the trivial change. |
-| Detector simulation     | "Required systematic sources", "Dual-sim comparison" | Partially applicable | Signal is CLD; backgrounds are Delphes [A1]. We assign a DELPHES↔CLD shape uncertainty on the borrowed background templates by smearing the Delphes m_recoil shape with an additional ad-hoc resolution corresponding to the Delphes vs CLD difference observed for the signal at Phase 3. See [L2] and Section 8.6. |
-| 4-fermion bkg modelling | "Required systematic sources" | Will implement | WW and ZZ cross sections at percent level per PDG / theory; covered by the 1% norm. |
+The table below mirrors `conventions/fcc_ee.md` "Required systematic
+sources" row-by-row (per Arb-1: each row of conventions → one row
+here). Six conventions rows; six strategy rows.
 
-### 8.3 Sources specific to this measurement (paper §5.2 / FCC report §6)
+| Conventions row (verbatim)          | Conventions "How to evaluate" (verbatim)                                                                       | This analysis decision   | Method (this analysis)                                                                                                                                                                                                                                                                                                                                                                |
+|-------------------------------------|----------------------------------------------------------------------------------------------------------------|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ISR modelling                       | "Rerun with and without explicit ISR in the generator steering, OR compare Pythia8 ISR shower variations."     | Will implement (envelope) | Compare WHIZARD ISR ON vs ISR-photon-spectrum-OFF for signal and Z/γ* background, after symmetrization ([FCCReport2025] §6.2 p. 51). Currently flagged in references as "to be implemented"; we follow that lead with a CONSERVATIVE shape envelope. FLAGGED as MEDIUM-confidence Phase 4a decision; magnitude tied to ISR-OFF↔ISR-ON bin-by-bin shape difference (no flat round-number).  |
+| Generator choice                    | "Compare the nominal generator (usually Pythia8) to at least one alternative (Whizard, KKMCee, Sherpa) at particle level." | Will implement            | KKMC vs WHIZARD for ee → μμ ([FCCReport2025] §6.2.2 p. 52 establishes consistency at the percent level). The signal is generated with WHIZARD3+PYTHIA6; the prompt does not call for an alternative ZH generator. ZH generator-choice systematic is bounded by the bias test [D9].                                                                                                              |
+| Beam energy spread                  | "Vary the gaussian beam spread input by its design uncertainty (order 1.3e-3 at 91 GeV, 2e-3 at 240 GeV)."     | Will implement            | ±1% (relative on the 222 MeV total spread), data-driven from di-muon longitudinal imbalance ([FCCReport2025] §6.1 p. 49 verbatim quote in §3.3). Shape nuisance. **Phase 4a single-source-domination audit** (per `methodology/06-review.md` §6.4): scan {0.1%, 1%, 5%}, report NP rank/impact, since BES pre-fit dominates the §3.3 budget.                                                       |
+| Luminosity                          | "Use the FCC-ee projected luminosity uncertainty (order 1e-4 at 91 GeV, 1e-3 at 240 GeV). This is a scale nuisance on every process, 100% correlated across processes." | Will implement            | 1×10⁻³ scale nuisance, 100% correlated across processes — value taken **directly from this conventions row** (FCC-ee design envelope). **Neither [Li2025] §5.2 nor [FCCReport2025] §5.2 quotes a number** — both are negligibility statements (paper p. 15 "well within quoted precision"; FCC report p. 43 "well within the required limits"). The Bhabha+γγ feasibility-study projection at 240 GeV is ~10⁻⁴ (tighter); 10⁻³ is the conservative conventions envelope. Phase 4a confirms sub-dominance.                                                                                                              |
+| Detector simulation                 | "If both Delphes and CLD samples are available, the **full-sim vs fast-sim difference** on the observable is the natural systematic."  | Partially applicable      | Signal is CLD; backgrounds are Delphes [A1]+[A2]. No CLD↔Delphes overlay is possible on the backgrounds; on the signal a Delphes sample exists but is not currently run as primary cross-check (Phase 2 will inspect feasibility — see [A2] note). The *borrowed-background* mismatch is bounded by the §8.6 envelope (R = σ_CLD/σ_Delphes, smear Delphes templates up to CLD width). See [L2] and §8.6.                                                                                                                                       |
+| 4-fermion background modelling      | "At √s ≥ 161 GeV, WW and ZZ 4-fermion backgrounds are irreducible. Vary their cross sections by PDG uncertainty. Irrelevant at the Z pole." | Will implement            | WW and ZZ cross sections at the percent level per the per-process anchoring in §8.3.1 (RACOONWW NLO EW; NLO EW for ZZ); covered by the 1% per-process norm. Phase 4a sensitivity scan {0.5%, 1%, 2%} per §8.3.1.                                                                                                                                                                                                                                              |
+
+### 8.3 Sources specific to this measurement ([Li2025] §5.2 / [FCCReport2025] §6)
 
 | Source                             | Decision        | Method                                                                                         |
 |------------------------------------|-----------------|------------------------------------------------------------------------------------------------|
 | Background normalization (per-process) | Will implement | 1% Gaussian on each of WW, ZZ, Z/γ*, Rare independently ([Li2025] §5.2 p. 14; [FCCReport2025] §5.2 p. 43; uncorrelated across processes). Per-process anchoring documented in §8.3.1. [D8] |
-| Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z (FCC report §6.3; impact ~0.001% on σ). Shape nuisance.         |
-| Muon momentum scale                | Will implement  | ±1×10⁻⁵ on lepton p (FCC report §6.4, jeyserma analysis.py:391). [D4] Shape nuisance.          |
-| Muon momentum resolution           | Will implement  | ±10% relative on the smearing (covers IDEA σ(p)/p uncertainty bound). Shape nuisance. (FCC report §6 preamble flags this as "to be implemented"; we assign a conservative envelope and FLAG as MEDIUM-confidence.) |
+| Center-of-mass energy (√s)         | Will implement  | ±2 MeV from radiative-return Z ([FCCReport2025] §6.3 p. 53; impact ~0.001332% on σ from Fig 42 p. 51). Shape nuisance.         |
+| Muon momentum scale                | Will implement  | ±1×10⁻⁵ on lepton p ([FCCReport2025] §6.4 pp. 53–54, `jeyserma/.../analysis.py:391`). [D4] Shape nuisance.          |
+| Muon momentum resolution           | Will implement  | ±10% relative on the central σ(p)/p = 0.15% smearing (= ±0.015% absolute on σ(p)/p), covering the IDEA Z-pole calibration uncertainty (~0.005% statistical at FCC-ee Z-pole, [FCCReport2025] §6.4 p. 53) plus residual generator-vs-detector mismatch envelope. Shape nuisance. (FCC report §6 preamble page 49 flags this as "still to be implemented"; we assign a conservative envelope and FLAG as MEDIUM-confidence — see §8.5.) |
 | Muon ID/isolation efficiency       | Will implement  | Tag-and-probe envelope ±0.1% on each muon, fully correlated, applied as norm on signal and irreducible bkg. |
 | MC statistical (Barlow-Beeston)    | Will implement  | Per-bin Poisson-derived shape via HistFactory `staterror` (`pyhf` autoMCStats). |
 
@@ -660,14 +754,41 @@ systematic programmes (FCC report §6 preamble). They quote the
 combined systematic at 0.095% (Fig 42) using only BES, COM, and
 muon scale.
 
-This analysis goes further: we explicitly evaluate ISR (via the
-WHIZARD ISR-OFF symmetrization or KKMC overlay), FSR (via Pythia8
-FSR shower variation if available, otherwise a small flat
-envelope), and muon resolution (±10% relative on the smearing).
-Each is tracked as a separate NP. FLAG: this means our quoted
-systematic budget may be slightly larger than 0.095% — that is
-expected and honest. The Phase 4a executor will document the
-methodology choices and the per-NP impacts.
+This analysis goes further: we explicitly evaluate ISR, FSR, and
+muon resolution as separate NPs. Each magnitude is tied to a
+publication or design number (per Physics F4 / B4, "round-number
+inflations" are forbidden by project CLAUDE.md "Systematic variation
+sizing"). The anchors:
+
+- **ISR:** WHIZARD ISR-OFF vs WHIZARD ISR-ON symmetrization, with
+  optional cross-check against KKMC at the same generator-level
+  cuts ([FCCReport2025] §6.2.2 p. 52 establishes KKMC↔WHIZARD
+  consistency at the percent level on the inclusive Z/γ* line shape).
+  Magnitude: the bin-by-bin shape difference between ISR-ON and
+  symmetrized-ISR-OFF, NOT a flat round-number envelope.
+- **FSR:** PYTHIA8 FSR-shower-variation (αs ± 1σ) if tractable in
+  the FCCAnalyses pipeline; otherwise a *cited* envelope of
+  ±0.05% on the lepton-pair momentum (consistent with QED FSR
+  contributions to dilepton spectra at LEP/SLD; e.g., the LEP
+  Electroweak Working Group's recoil-class systematics indicate
+  per-event FSR uncertainties at the 0.01–0.05% level on lepton
+  energies). The earlier "small flat envelope" wording is replaced
+  by this specific upper bound; if PYTHIA8 shower variations
+  produce a smaller envelope, that smaller envelope is adopted.
+- **Muon resolution:** ±10% relative on the central σ(p)/p = 0.15%
+  ([Li2025] §3.2 p. 5 detector spec) — equivalent to ±0.015%
+  absolute on σ(p)/p. This envelope covers (i) the FCC-ee Z-pole
+  calibration uncertainty (~0.005% statistical, [FCCReport2025]
+  §6.4 p. 53 derivation), and (ii) the residual generator-vs-detector
+  resolution mismatch flagged in pitfall #1 of `prompt.md`. If
+  Phase 4a finds this envelope is precision-driving (post-fit
+  impact > 0.1% on σ(ZH)), the executor must commit to a *measured*
+  calibration uncertainty in place of the envelope.
+
+FLAG: this means our quoted systematic budget may be slightly
+larger than 0.0948% — that is expected and honest. The Phase 4a
+executor will document the methodology choices and the per-NP
+impacts.
 
 **DECISION**: Add ISR/FSR/μ-resolution NPs at Phase 4a.
 **ALTERNATIVES**: Mirror the reference and OMIT these NPs.
@@ -693,6 +814,46 @@ If at Phase 3 R is < 1.05 (i.e., resolution mismatch is < 5%
 relative), this shape NP will be sub-dominant; if R is larger,
 the NP may become a leading systematic. Phase 3 quantifies R
 before Phase 4a starts.
+
+**Phase 3 verifications committed (per Physics F7 / B5):**
+
+1. **CLD recoil-shape Gaussianity check.** Fit the CLD signal
+   m_recoil to a 2-CB (Crystal Ball) PDF AND to a Gaussian + 2-CB
+   PDF; compare χ²/ndf and tail-region residuals. If non-Gaussian
+   tails dominate the resolution mismatch (e.g., due to the
+   different tracker geometries — IDEA drift chamber + Si vs CLD
+   all-Si), the Gaussian-only smearing in step 2 above is an
+   under-estimate of the systematic. In that case, an additional
+   per-bin shape variation (the difference between the unsmeared
+   Delphes template and a *non-Gaussian-corrected* smeared
+   template) is added as a second shape NP for the borrowed
+   backgrounds. The "unsmeared CLD signal mode" diagnostic from
+   pitfall #1 (mode at ~125.18 GeV) MUST be confirmed first to
+   ensure R is not contaminated by an unboost-sign error.
+2. **BDT-score-shape effect from Delphes-vs-CLD muon resolution.**
+   Compute the BDT score distribution on Delphes-borrowed
+   background MC AND on the Delphes signal MC. Compare to the BDT
+   score on CLD signal MC (same selection, same trained BDT).
+   If the high-MVA / low-MVA fraction differs by > 5% between
+   Delphes and CLD signal, propagate the effect to the borrowed
+   background BDT-region split as a separate shape NP at Phase 4a.
+   (Likely small because the 9 BDT inputs are integrated angles
+   and ratios that wash out single-muon resolution differences,
+   but must be checked; see Physics F7.)
+
+**Direction-of-R derivation (per Constructive C4 / C9).** The
+σ_extra formula assumes Delphes is *better*-resolved than CLD
+(i.e., σ_CLD > σ_Delphes), in which case smearing the Delphes
+template up to CLD resolution is well-defined: σ_CLD² =
+σ_Delphes² + σ_extra² ⇒ σ_extra = σ_Delphes × √(R² − 1) for
+R = σ_CLD / σ_Delphes > 1. If R < 1 (Delphes is *worse*-resolved
+than CLD), no Gaussian smearing on the Delphes template can
+reduce its width; instead an *un*-smearing (deconvolution) is
+required, which is unstable. In that case Phase 3 reports R and
+Phase 4a uses the |R²−1|-based envelope as a *symmetric*
+two-sided variation (i.e., apply the smearing in both directions
+as a half-magnitude shape NP). The earlier `√(|R²−1|)` form is
+replaced by this case-split.
 
 ### 8.7 Per-source decisions summary
 
@@ -720,28 +881,28 @@ before Phase 4a starts.
 ## 9. Bias-test programme (model independence)
 
 [D9] The model-independence requirement is verified through bias tests
-following paper Section 7 and FCC report Section 5.4. The procedure:
+following [Li2025] §7 p. 17–18 and [FCCReport2025] §5.4 p. 47. The procedure:
 
 1. Generate 11 perturbed signal templates by varying B(H → X) for
    each X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ, invisible}
    by ΔB such that the total ZH cross section shifts by 5%
    (because of relative branching ratios, the actual ΔB per mode
-   ranges from ~5% for dominant H→bb to ~61% for H→gg; see paper §7
-   and FCC report §5.4).
+   ranges from ~5% for dominant H→bb to ~61% for H→gg; see [Li2025]
+   §7 p. 17 and [FCCReport2025] §5.4 p. 47).
 2. Re-fit each perturbed sample with the nominal templates (which
    assume SM B's). Record the bias σ_obs − σ_true.
 3. Pass criterion: every observed bias < ±0.68% (the statistical
    uncertainty at √s=240 GeV).
 
-Reference results (FCC report Table 12, μμ at 240 GeV with 5%
+Reference results ([FCCReport2025] Table 12 p. 47, μμ at 240 GeV with 5%
 perturbation): biases for {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ,
 γγ, inv} = {−0.01, +0.00, −0.01, −0.01, +0.09, −0.01, +0.34,
 −0.01, +0.36, +0.00, +0.01}%. Maximum is +0.36% on H → Zγ —
 within the 0.68% statistical tolerance. We commit to reproducing
 the same pass/fail pattern at Phase 4a (within ±0.1% absolute on
 each entry for most modes; H → Zγ and H → ZZ* may show slightly
-larger biases on CLD due to leptonic Z decay overlap, per FCC
-report §5.4).
+larger biases on CLD due to leptonic Z decay overlap, per
+[FCCReport2025] §5.4 p. 47).
 
 ## 10. Flagship figures (~6) and methodology diagrams
 
@@ -751,26 +912,26 @@ Phase 1 flagship-figures requirement):
 
 1. **F1 — m_recoil stacked plot at full selection.** Signal+stack
    in the high-BDT region (the "money plot"). Analogue: paper
-   Figure 4 (left), Figure 8 (right), FCC report Figure 18 (top
-   left), Figure 40 (right).
+   [Li2025] Figure 4 (left), Figure 8 (right), [FCCReport2025]
+   Figure 18 (top left) p. 21, Figure 40 (right) p. 45.
 2. **F2 — m_ℓℓ stacked plot at preselection.** Z peak sanity
-   plot. Analogue: FCC report Figure A1.
+   plot. Analogue: [FCCReport2025] Figure A1 p. 57.
 3. **F3 — p_ℓℓ stacked plot at preselection.** Most-discriminating
    lepton-pair variable. Analogue: paper Figure 6 (top-left).
 4. **F4 — BDT score distribution** with signal/background
    overlay and the optimized threshold marked. Analogue: paper
-   Figure 6 (bottom-left); FCC report Figure 36 (left).
+   [Li2025] Figure 6 (bottom-left) p. 12; [FCCReport2025] Figure 36 (left) p. 41.
 5. **F5 — Selection efficiency vs Higgs decay mode.** Diagnostic
    of model independence. Analogue: paper Figure 5 (left); FCC
    report Figure 28 (top).
 6. **F6 — Systematic uncertainty breakdown bar chart.** Relative
-   impact on σ(ZH)/σ(ZH) for each NP. Analogue: FCC report
-   Figure 42 (left).
+   impact on σ(ZH)/σ(ZH) for each NP. Analogue: [FCCReport2025]
+   Figure 42 (left) p. 51.
 
 Auxiliary figure (also in the AN, not flagship):
 
 - **F7 — Bias test result.** Bias on σ_ZH vs decay mode for the
-  5% perturbation. Analogue: FCC report Tables 12-13.
+  5% perturbation. Analogue: [FCCReport2025] Tables 12-13 p. 47.
 
 Methodology diagrams (drawn at Phase 5 for the AN):
 
@@ -784,6 +945,14 @@ Methodology diagrams (drawn at Phase 5 for the AN):
   regions schematically.
 
 ## 11. Decisions, constraints, limitations
+
+**Lockstep commitment (Arb-3).** Every edit to a label [A]/[L]/[D]
+in this strategy is mirrored in `COMMITMENTS.md` at the project
+root in the same commit. Reviewers cross-check both files during
+phase reviews to confirm earlier decisions are honored; commitment
+drift is a known regression failure mode. The fixer for any future
+iteration on this strategy must verify both files agree before
+proposing new labels or relabeling existing ones.
 
 ### 11.1 Constraints (data/MC properties)
 
@@ -866,13 +1035,21 @@ Methodology diagrams (drawn at Phase 5 for the AN):
 ### 11.3 Limitations
 
 - **[L1]** Single-channel (μμ only). The combined-leptonic 0.52%
-  and combined-channel 0.31% from arXiv:2512.21290 are not reachable
-  in this session.
+  and combined-channel 0.31% from [Li2025] are not reachable in
+  this session. **Additional note (per Physics F5 / B12):** the
+  paper's μμ-only 0.68% (Table 1) is from a *simultaneous* μμ+ee
+  fit with shared background NPs. Our μμ-only fit loses the
+  ee-channel data-driven constraint on Z/γ* and ZZ → ee
+  normalizations, which is expected to be a ≲5% relative
+  degradation given the 1% Gaussian priors (the priors are
+  already tight, so the in-fit profile-likelihood gain from ee is
+  small). Phase 4c will document whether the μμ-only result loses
+  any precision relative to the paper's μμ line because of this.
 - **[L2]** Detector-simulation systematic for the borrowed Delphes
   backgrounds — see Section 8.6 for the envelope strategy.
 - **[L3]** No `cos(theta_miss)` cut means the signal/background
   rejection is slightly weaker than the Higgs-mass measurement of
-  the FCC report (which does apply this cut). This is the cost of
+  the [FCCReport2025] mass-measurement variant (which does apply this cut). This is the cost of
   preserving model independence and is the explicit choice of the
   reference paper for the σ measurement (paper Section 5).
 
