@@ -336,13 +336,25 @@ procDict to confirm sample paths and Nevt.
 | eγ → eZ(μμ)          | Rare            | < 1% in signal region                       | t-channel, low rate after isolation cut |
 | γγ → μμ              | Rare            | < 1% in signal region                       | Mostly low p_ℓℓ |
 
-Per cutflow [FCCReport2025] Table 3 p. 19 at 240 GeV after the cosθ_miss
-cut (which we will NOT apply, [D6]): WW = 4.5×10⁴, ZZ = 4.2×10⁵,
-Z/γ* = 4.0×10⁵, Rare = 3.5×10³, ZH = 5.3×10⁴ before cosθ_miss; after
-the cosθ_miss cut these change to 4.5×10⁴, 2.2×10⁴, 2.94×10⁴, 0.04×10⁴,
-4.82×10⁴ (essentially zeroing Rare and halving ZZ and Z/γ*). The
-analysis recovers a similar S/(S+B) without cosθ_miss by leveraging
-the BDT (paper Section 5).
+Per [FCCReport2025] Table 3 p. 19 at 240 GeV (muon final state), the
+cutflow yields at the `120 < m_recoil < 140 GeV` row (i.e., **before**
+the cosθ_miss cut, which we will NOT apply per [D6]) are: ZH = 5.31×10⁴,
+WW = 4.66×10⁴, ZZ = 4.15×10⁴, Z/γ* = 4.00×10⁵, Rare = 1.43×10⁵. After
+the `|cos θ_miss| < 0.98` cut (the next cutflow row), the same processes
+yield ZH = 4.82×10⁴, WW = 4.45×10⁴, ZZ = 2.20×10⁴, Z/γ* = 2.94×10⁴,
+Rare = 3.52×10³. The cosθ_miss cut therefore takes Rare from 1.43×10⁵
+to 3.52×10³ — a **~40× rejection** — while ZZ and Z/γ* are roughly
+halved and WW is essentially unchanged. By [D6] (no cosθ_miss for
+model independence) the present analysis forfeits this ~40× Rare
+rejection; the BDT and the m_recoil [100, 150] GeV fit window plus the
+1% per-process background priors are expected to compensate at the
+S/(S+B) level (paper Section 5; reference [Li2025] reaches 0.68% on the
+same chain *without* cosθ_miss). The rejection-power argument is
+therefore not "cosθ_miss is too weak to matter" — cosθ_miss is in fact
+strong on Rare — but rather "the model-independence cost (cosθ_miss
+biases against H → invisible and other Higgs decays with missing
+energy, [D6] and [L3]) outweighs the rejection benefit because the
+BDT recovers comparable S/B".
 
 ## 5. Reference-implementation parity table
 
