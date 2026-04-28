@@ -917,8 +917,11 @@ level.
 4. **Bias test pass criterion** — we adopt "every bias < 0.68%
    statistical uncertainty" matching the paper's definition.
    If any bias exceeds 0.68% on CLD (rather than Delphes IDEA),
-   the orchestrator should be informed and a regression to
-   Phase 1 may be triggered.
+   the orchestrator MUST be informed and a regression to Phase 1
+   **MUST** be triggered to re-evaluate selection or BDT input
+   choice (per `methodology/06-review.md` §6.7 operating-point
+   regression trigger). The "may" framing in the v1 strategy was
+   a process-protocol weakening that has been corrected.
 
 ## 14. Summary table — Phase 1 commitments
 
