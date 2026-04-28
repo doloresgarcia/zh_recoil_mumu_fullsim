@@ -179,3 +179,65 @@ Verdict file: `phase1_strategy/review/arbiter/strategy_v1_ARBITER.md`.
   (incremental session log with FCC-report verbatim quotes)
 - Updated `phase1_strategy/outputs/STRATEGY.md` (in place)
 - Updated `COMMITMENTS.md` (in place)
+
+## 2026-04-28 Phase 1 fixer iteration 2 (session fixer_iter2)
+
+Addressing arbiter verdict ITERATE iter-2 (4 Cat A, 1 Cat B residual,
+Cat C batch). Verdict file:
+`phase1_strategy/review/arbiter/strategy_v2_ARBITER.md`. Each Cat-A
+disputed fact independently verified by direct PDF read (FCC report
+pages 10–11, 14–15, 19, 38–40, 47–48, 51–54; Li2025 pages 17–19) before
+editing STRATEGY.md.
+
+**Cat A (one commit each):**
+- A.1: "Fig 42 p. 51" → "Fig 42 p. 47" in 8 locations. Direct PDF
+  confirms Fig 42 is at top of p. 47, immediately followed by §5.4
+  bias-test text. Page 51 contains §6.2 ISR + Fig 45.
+- A.2: §4.3 cutflow Rare yields un-swapped from FCC Tbl 3 p. 19 muon
+  row. Pre-cosθ_miss Rare = 1.43×10⁵ (was 3.5×10³); post-cosθ_miss
+  Rare = 3.52×10³. Acknowledged 40× cosθ_miss-on-Rare rejection
+  forfeited by [D6] in exchange for model independence; BDT + tight
+  fit window expected to compensate at S/(S+B) level.
+- A.3: §9 bias-test table re-anchored to [Li2025] Tbl 2 p. 18 (was
+  cited to FCC Tbl 12 p. 47 but values were a mix). Changed
+  H → gg from −0.01 to +0.00 (Li2025 value); kept ss = −0.01
+  (already Li2025). Added cross-paper note: 9 of 11 entries agree;
+  ss and gg differ at 0.01 level. F8 caption analogue updated.
+- A.4: Removed uncited "0.005% statistical FCC-ee Z-pole calibration"
+  from §8.3 + §8.5 (verified absent from §6.4 pp. 53–54). Re-anchored
+  ±10% relative envelope on σ(p)/p = 0.15% to (i) generator-vs-
+  detector resolution mismatch (pitfall #1) and (ii) IDEA design vs
+  Phase-3 in-situ resolution gap. Labelled "self-imposed envelope"
+  with Phase 4a measurement-based replacement trigger.
+
+**Cat B (one commit):**
+- B.1: §7.2, §12, document header line 14, COMMITMENTS.md line 76 all
+  rewritten to match [D8] / COMMITMENTS [D8]: Combine cross-check at
+  Phase 4a alongside primary pyhf result, unconditional, with σ(ZH)/ZH
+  < 1% relative + top-3 NP impact rankings agree pass criteria.
+  Removed "Phase 5 / conditional / earlier on anomaly" framing.
+
+**Cat C (one commit):**
+- Tbl 2 p. 11 → p. 10 (§4.1 + §10 F1 caption).
+- Fig 15 p. 14 → p. 15 (§2.2).
+- Fig 33-34 pp. 38-39 → p. 40 (§6.3).
+- Tbl 12/13 p. 47 → p. 48 (folded into A.3).
+- "ν₁ν̄₁" → "ν⁺ν⁻" (§8.1 sample composition row).
+- "222 MeV total" → "222 MeV per beam" (§2.3 + §3.3 BES row + §8.2).
+- Added [D10] cross-reference to §7.2 toy-plan paragraph.
+
+**Decisions during this session:**
+- Bias-test table anchored to **Li2025 Tbl 2 p. 18** (published reference,
+  binding numerical-target source per §3.2). FCC Tbl 12 p. 48 cross-cited
+  as companion source.
+- "0.005% calibration" claim **dropped entirely** (option (c) of arbiter
+  remediation) — could not locate any citable source for it. Replaced
+  with anchored generator-vs-detector + design-vs-in-situ envelope
+  rationale; ±10% magnitude unchanged.
+
+### Artifacts produced (fixer iter 2)
+- `phase1_strategy/logs/fixer_iter2_phase1_20260428_073000.md`
+  (incremental session log with PDF verification table + per-finding plan)
+- Updated `phase1_strategy/outputs/STRATEGY.md` (in place)
+- Updated `COMMITMENTS.md` (in place)
+- 6 commits: 1 per Cat A + 1 for B.1 + 1 for Cat C batch.
