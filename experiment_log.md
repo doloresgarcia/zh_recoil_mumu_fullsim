@@ -416,3 +416,68 @@ fractional Delphes BG with reference-Tbl3-validated yields):
 
 Ready for 1-bot review.
 
+## 2026-04-28 — Phase 3 fixer iter1 (session `fixer_iter1_20260428T072314Z`)
+
+Resolved all Cat A and Cat B findings from the critical reviewer
+(`phase3_selection/review/critical/SELECTION_v1_CRITICAL_REVIEW.md`)
+and plot validator
+(`phase3_selection/review/validation/SELECTION_PLOT_VALIDATION.md`)
+reviews of v1.
+
+### Cat A resolution
+
+- **A1 (N-1 plots byte-identical to stack plots):** Added pre-cut
+  histograms `m_mumu_n1` (filled on `df_pair`), `p_Z_n1` (on `df_mll`),
+  `m_recoil_n1` (on `df_pz`) in both histmakers; rebuilt CLD + Delphes
+  histograms. `plots_all.py` reads the new histograms with cut-window
+  axvspan annotations. md5 verification: P09a (3c162f97) ≠ P02
+  (60576294); P09b (195682a1) ≠ P03 (d25dc613); P09c (32fa825f) ≠ P01
+  (427dbd74).
+- **A2 (§5.2 stability table inconsistent with JSON):** Table
+  regenerated from `stability_scan.json` verbatim.
+- **A3 (experiment-label collision on all 12 figures):** All
+  `mh.label.exp_label` calls now use `llabel="Simulation"` (the stack
+  mixes CLD signal and Delphes BG; chain-mix documented in caption).
+- **A4 (legend-data overlap on P01/P09c):** `mpl_magic(ax,
+  soft_fail=True)` added before save on every figure with a legend;
+  explicit `legend_loc` per figure.
+- **A5 (bare code-variable names on P06):** `FEATURE_LABEL` map
+  translates `p_Z` → `$p_Z$`, `theta_ll` → `$\theta_{\mu\mu}$`, etc.
+- **A6 (bare underscores on P10):** `CUTFLOW_LABEL_MAP` translates
+  raw cut-stage strings to LaTeX form.
+- **A7 (`ax.barh` for P06):** Documented as targeted-rule waiver
+  (categorical horizontal bar chart; same Phase 2 F14 exception).
+- **A8 (SELECTION misrepresentation about P09c):** After A1 fix,
+  P09c IS a true N-1 plot; §8 captions rewritten.
+
+### Cat B resolution
+
+- **B1 (chi²/ndf missing from stability scan):** Added; reports 0.000
+  by construction (Asimov-on-itself fit with μ fixed at truth);
+  documented in §5.2 + JSON.
+- **B2 (stability gate 10% looser than STRATEGY 5%):** Tightened gate
+  to 0.05; reports rel_var=9.14% > 5% → FAIL at the binding gate;
+  honest documentation in §5.2 + open Phase-4a item §10.1.
+- **B3 (BDT input quality-gate table missing):** New §3.4 with per-input
+  AUC + KS-test discrimination; modelling check deferred to Phase 4a.
+  Supporting artifact `bdt_input_quality_gate.json` produced by
+  `bdt_quality_gate.py`.
+- **B4 (WW per-bin stat noise understated):** §2.3 corrected to ~32%
+  per-bin WW noise → ~1.6% per-bin total stack noise (since WW is 5%
+  of total); lifted to Phase-4a §10.5 for Barlow-Beeston-lite.
+- **B5 ([D2] MC unboost open-issue missing):** Added §10.8.
+- **B6 (closure variance formula):** `closure_test.py` corrected to
+  use `2*S_A_b + B_b` denominator. New result: μ̂=1.00460±0.00838,
+  pull=0.55σ (vs v1 pull=0.68σ).
+
+### Verification
+
+- `pixi run lint-plots` exit 0 (No plotting violations found in 20
+  file(s)).
+- All 12 figures regenerated; md5 distinct from v1 and from each other.
+- Closure test still PASS (pull 0.55σ < 2σ).
+- Stability scan FAILS at binding 5% gate (rel_var 9.14%) — honestly
+  reported as Phase-4a open item.
+- σ_ZH/ZH at OP unchanged (0.670%) — fixes did not alter the
+  selection's headline result.
+
