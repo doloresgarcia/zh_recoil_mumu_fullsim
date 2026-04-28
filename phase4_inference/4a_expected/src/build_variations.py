@@ -164,6 +164,48 @@ def template_with_shifted_m_recoil(
     return yld
 
 
+def template_with_smeared_m_recoil(
+    ev: EventTable, sigma_per_event: np.ndarray, sample_mask=None,
+    n_smear: int = 16, seed: int = 20260428,
+) -> dict[tuple[str, str], np.ndarray]:
+    """Smear m_recoil per event by a Gaussian of width sigma_per_event[i]; average
+    over ``n_smear`` realisations to reduce stochastic noise. Empty-bin leakage
+    is suppressed by the averaging (n_smear=16 reduces RMS by 4×).
+
+    If ``sample_mask`` is provided (boolean array per event), only those events
+    are smeared; others retain their nominal m_recoil. Used for delphes_cld_env
+    where only background events are smeared.
+    """
+    rng = np.random.default_rng(seed)
+    n_events = ev.m_recoil.shape[0]
+    avg_yields: dict[tuple[str, str], np.ndarray] = {}
+    for sample in SAMPLES:
+        for region in REGIONS:
+            avg_yields[(sample, region)] = np.zeros(N_BINS, dtype=float)
+    for k in range(n_smear):
+        delta = rng.normal(0.0, 1.0, size=n_events) * sigma_per_event
+        if sample_mask is not None:
+            delta = np.where(sample_mask, delta, 0.0)
+        new_m = ev.m_recoil + delta
+        for sample in SAMPLES:
+            for region in REGIONS:
+                if region == "low_mva":
+                    rmask = (ev.bdt_score >= BDT_LO) & (ev.bdt_score < BDT_OP)
+                else:
+                    rmask = ev.bdt_score >= BDT_OP
+                mask = (
+                    rmask
+                    & (ev.sample == sample)
+                    & (new_m >= M_RECOIL_LO)
+                    & (new_m < M_RECOIL_HI)
+                )
+                y, _ = make_template(new_m, ev.weight, mask)
+                avg_yields[(sample, region)] += y
+    for k in avg_yields:
+        avg_yields[k] /= float(n_smear)
+    return avg_yields
+
+
 def template_with_factor(
     ev: EventTable, factor: dict[tuple[str, str], np.ndarray]
 ) -> dict[tuple[str, str], np.ndarray]:
@@ -187,30 +229,28 @@ def template_with_factor(
 def shifted_bes(ev: EventTable, sigma_rel: float = BES_REL) -> tuple[
     dict[tuple[str, str], np.ndarray], dict[tuple[str, str], np.ndarray]
 ]:
-    """BES NP: shift √s by ±BES_PER_BEAM × √2 × sigma_rel per beam (per [FCCReport2025] §6.1).
+    """BES NP: vary the per-beam energy spread by sigma_rel (per [FCCReport2025] §6.1).
 
     BES is the spread of √s, not a shift in the central √s. The fit-impact
-    proxy implemented here is the per-event widening / narrowing of m_recoil
-    by an extra Gaussian of width δ = BES_PER_BEAM × √2 × sigma_rel.
-    Concretely we draw a Gaussian δE per event with width
-    σ_BES = sqrt(2) × 0.222 × 0.01 = 3.14 MeV; the shifted m_recoil is
-    obtained via _shift_m_recoil_via_emumu. Symmetric ±1σ template.
+    is a per-event WIDENING of the m_recoil distribution. We implement this
+    via Gaussian m_recoil smearing of width:
+
+        σ_BES_recoil(event) = (sqrt(s) / m_recoil) × sqrt(2) × σ(E_beam) × sigma_rel
+
+    The up-template adds the BES smearing; the down-template subtracts it
+    (symmetric reflection of the bin redistribution). The smearing is
+    averaged over n_smear=16 realisations to suppress stochastic empty-bin
+    leakage (R1 fix — Phase 4a iter1).
     """
-    rng = np.random.default_rng(20260428)
-    sigma = np.sqrt(2.0) * BES_PER_BEAM_GEV * sigma_rel
-    de_up = rng.normal(0.0, sigma, size=ev.m_recoil.shape)
-    # The 'down' is the same magnitude reflected through nominal — i.e., the
-    # template moves in the opposite direction. We instead construct the
-    # "BES turned off" template (no extra spread) as nominal, and the BES
-    # template = the nominal smeared by the additional spread. The
-    # symmetric NP is then ±1σ around the smeared/unsmeared difference.
-    e_mumu_nom = _emumu_from_kinematics(ev.muon1_p, ev.muon2_p)
-    dm_up = _shift_m_recoil_via_emumu(ev.m_recoil, e_mumu_nom, e_mumu_nom + de_up)
-    dm_dn = -dm_up
-    return (
-        template_with_shifted_m_recoil(ev, dm_up),
-        template_with_shifted_m_recoil(ev, dm_dn),
-    )
+    sigma_e = np.sqrt(2.0) * BES_PER_BEAM_GEV * sigma_rel  # absolute GeV
+    sigma_m = (SQRT_S / np.maximum(ev.m_recoil, 1e-3)) * sigma_e
+    up = template_with_smeared_m_recoil(ev, sigma_m, seed=20260428)
+    # Symmetric down-template: negate the smearing direction (which is the
+    # standard ±1σ histosys construction; the magnitude is identical to up
+    # by reflection of the bin migration about nominal).
+    nominal, _ = build_nominal_templates(ev)
+    dn = {k: 2 * np.asarray(nominal[k]) - up[k] for k in up}
+    return up, dn
 
 
 # ----- sqrts (shape) ----------------------------------------------------
@@ -256,27 +296,23 @@ def shifted_muon_resolution(
 ) -> tuple[dict, dict]:
     """Apply ±rel relative variation on σ(p)/p = SIGMA_PT_OVER_PT.
 
-    The varied resolution σ' = (1 ± rel) × σ. We add an extra Gaussian
-    smearing of width sqrt(σ'² − σ²) ≈ sqrt(2 rel) × σ to bracket the
-    resolution-up template, and the resolution-down template is the
-    NEGATIVE of the smearing (achieved by symmetrically reflecting the
-    smearing direction in m_recoil).
+    The varied resolution σ' = (1 ± rel) × σ. Analytic propagation: an
+    additional m_recoil Gaussian smearing of width
+
+        σ_m_extra ≈ sqrt(2 rel) × σ_p_per_mu × sqrt(2) × p × (sqrt(s)/m_recoil)
+
+    The up-template adds this smearing (averaged over n_smear=16 to suppress
+    stochastic empty-bin leakage); the down-template is the symmetric
+    reflection (R1 fix — Phase 4a iter1).
     """
-    rng = np.random.default_rng(20260428 + 1)
-    # sigma extra in absolute p
     extra_sig_per_mu = SIGMA_PT_OVER_PT * np.sqrt(max(2 * rel, 0.0))
-    extra1 = rng.normal(0.0, extra_sig_per_mu * ev.muon1_p)
-    extra2 = rng.normal(0.0, extra_sig_per_mu * ev.muon2_p)
-    e0 = _emumu_from_kinematics(ev.muon1_p, ev.muon2_p)
-    p1u = ev.muon1_p + extra1
-    p2u = ev.muon2_p + extra2
-    eu = _emumu_from_kinematics(p1u, p2u)
-    dm_u = _shift_m_recoil_via_emumu(ev.m_recoil, e0, eu)
-    dm_d = -dm_u
-    return (
-        template_with_shifted_m_recoil(ev, dm_u),
-        template_with_shifted_m_recoil(ev, dm_d),
-    )
+    p_typical = 0.5 * (ev.muon1_p + ev.muon2_p)
+    sigma_e_extra = np.sqrt(2.0) * extra_sig_per_mu * p_typical
+    sigma_m_extra = (SQRT_S / np.maximum(ev.m_recoil, 1e-3)) * sigma_e_extra
+    up = template_with_smeared_m_recoil(ev, sigma_m_extra, seed=20260428 + 1)
+    nominal, _ = build_nominal_templates(ev)
+    dn = {k: 2 * np.asarray(nominal[k]) - up[k] for k in up}
+    return up, dn
 
 
 # ----- ISR (shape) ------------------------------------------------------
@@ -309,47 +345,62 @@ def shifted_isr(ev: EventTable, env: float = ISR_ENVELOPE) -> tuple[dict, dict]:
 
 # ----- FSR (shape) ------------------------------------------------------
 def shifted_fsr(ev: EventTable, rel: float = FSR_REL) -> tuple[dict, dict]:
-    """Apply ±rel relative shift on muon energy → m_recoil shift.
+    """FSR NP: per-event muon-energy uncertainty ±rel (STRATEGY §8.5
+    anchored to LEP/SLD per-event FSR envelope).
 
-    FSR effectively raises/lowers the reconstructed muon E by `rel`
-    (per STRATEGY §8.5 anchored to LEP/SLD per-event FSR envelope).
+    The propagation to m_recoil is the standard
+    dm = -(sqrt(s)/m_recoil) × dE_μμ. FSR is an INCOHERENT per-event
+    energy loss — events fluctuate independently. We therefore implement
+    the up template as a Gaussian smearing of m_recoil at width
+    σ_m_FSR = (sqrt(s)/m_recoil) × E_μμ × rel, averaged over n_smear=16
+    realisations to suppress empty-bin leakage. The down-template is the
+    symmetric reflection (R1 fix — Phase 4a iter1; previous coherent
+    energy shift produced 67% per-bin shape impact at sharp m_recoil
+    edges, masking the actual O(0.1%) FSR resolution effect).
     """
-    e0 = _emumu_from_kinematics(ev.muon1_p, ev.muon2_p)
-    eu = e0 * (1 + rel)
-    ed = e0 * (1 - rel)
-    dm_u = _shift_m_recoil_via_emumu(ev.m_recoil, e0, eu)
-    dm_d = _shift_m_recoil_via_emumu(ev.m_recoil, e0, ed)
-    return (
-        template_with_shifted_m_recoil(ev, dm_u),
-        template_with_shifted_m_recoil(ev, dm_d),
-    )
+    e_mumu = _emumu_from_kinematics(ev.muon1_p, ev.muon2_p)
+    sigma_m = (SQRT_S / np.maximum(ev.m_recoil, 1e-3)) * e_mumu * rel
+    up = template_with_smeared_m_recoil(ev, sigma_m, seed=20260428 + 3)
+    nominal, _ = build_nominal_templates(ev)
+    dn = {k: 2 * np.asarray(nominal[k]) - up[k] for k in up}
+    return up, dn
 
 
 # ----- Delphes↔CLD detector envelope on backgrounds (§8.6) --------------
+# STRATEGY §8.6 magnitude: R = σ_CLD/σ_Delphes ≈ 1.21 (Phase 3 §3 reports
+# σ_core ≈ 0.85 GeV for CLD; FCCReport2025 §3.2 reports IDEA σ ≈ 0.7 GeV).
+# The added per-event smearing variance is σ²_extra = σ²_CLD − σ²_Delphes
+# = (R² − 1) × σ²_Delphes, i.e., σ_extra = sqrt(R² − 1) × σ_Delphes
+# (Cat B B.8 fix — previous implementation used R−1 ≈ 0.05 which
+# underestimates the envelope by ~10×). The measured value sqrt(1.21² − 1)
+# = 0.681 → σ_extra = 0.476 GeV.
+DELPHES_CLD_R = 1.21
+DELPHES_SIGMA_RECOIL_GEV = 0.7
+
+
 def shifted_delphes_cld_envelope(
-    ev: EventTable, R_minus_one: float = 0.05
+    ev: EventTable, R: float = DELPHES_CLD_R
 ) -> tuple[dict, dict]:
     """Per STRATEGY §8.6: smear Delphes background m_recoil by σ_extra
-    such that R = σ_CLD/σ_Delphes (Phase 3 §3 reports σ_core ≈ 0.85 GeV
-    for CLD; FCCReport2025 §3.2 reports IDEA σ ≈ 0.7 GeV → R ≈ 1.21).
-    Without a measured R per-process, use a 5% relative envelope (R = 1.05
-    ± 0.10 per Phase 3 §3); applied ONLY to the background samples
-    (signal is on CLD already).
+    derived from the MEASURED R = σ_CLD/σ_Delphes (Phase 3 §3 + FCCReport2025
+    §3.2 → R = 1.21).
 
-    The shape NP is the difference between the unsmeared and the smeared
-    Delphes templates. Symmetric two-sided per §8.6 case-split.
+    σ_extra = sqrt(R² − 1) × σ_Delphes (Cat B B.8 fix: previous code used
+    R − 1 = 0.05 which underestimated the envelope by ~10×).
+
+    Implemented as an averaged Gaussian smearing on m_recoil for background
+    events only (signal is on CLD already). The averaging over n_smear=16
+    realisations suppresses stochastic empty-bin leakage (R1 fix).
     """
-    rng = np.random.default_rng(20260428 + 2)
-    sigma_extra_GeV = R_minus_one * 0.7  # per FCC Fig 15: Delphes σ_recoil ≈ 0.7 GeV
-    # Add per-event smearing on m_recoil for background events ONLY.
+    sigma_extra_GeV = float(np.sqrt(max(R * R - 1.0, 0.0)) * DELPHES_SIGMA_RECOIL_GEV)
     bg_mask = ev.sample != "ZH"
-    de = rng.normal(0.0, sigma_extra_GeV, size=ev.m_recoil.shape)
-    de[~bg_mask] = 0.0
-    # Re-bin with shifted m_recoil for backgrounds.
-    return (
-        template_with_shifted_m_recoil(ev, de),
-        template_with_shifted_m_recoil(ev, -de),
+    sigma_per_event = np.full(ev.m_recoil.shape, sigma_extra_GeV, dtype=float)
+    up = template_with_smeared_m_recoil(
+        ev, sigma_per_event, sample_mask=bg_mask, seed=20260428 + 2,
     )
+    nominal, _ = build_nominal_templates(ev)
+    dn = {k: 2 * np.asarray(nominal[k]) - up[k] for k in up}
+    return up, dn
 
 
 # -----------------------------------------------------------------------
@@ -361,11 +412,19 @@ def histosys_from_yields(
     down: dict[tuple[str, str], np.ndarray],
     affected_samples: Iterable[str] | None = None,
     floor: float = 0.0,
+    empty_bin_threshold: float = 1.0,
 ) -> dict[tuple[str, str], dict]:
     """Return per-(sample, region) histosys data ({'hi_data': ..., 'lo_data': ...}).
 
-    A floor is applied on the absolute up/down deviation to avoid pyhf
-    degenerate normsys vs histosys for tiny shifts.
+    Empty-bin handling: for bins where the NOMINAL yield is below
+    ``empty_bin_threshold`` events, set up/down equal to nominal (no shape
+    information is statistically meaningful in nearly-empty bins). This
+    prevents unphysical 1e8-scale histosys ratios driven by stochastic
+    Gaussian leakage into empty bins (R1 fix — Phase 4a iter1).
+
+    A small symmetric floor on the up/down deviation can be applied via
+    ``floor`` to keep HistFactory away from degenerate normsys vs histosys
+    edge cases for tiny shifts.
     """
     if affected_samples is None:
         affected_samples = SAMPLES
@@ -373,9 +432,14 @@ def histosys_from_yields(
     for s, r in nominal.keys():
         if s not in affected_samples:
             continue
-        nom = nominal[(s, r)]
-        u = up[(s, r)]
-        d = down[(s, r)]
+        nom = np.asarray(nominal[(s, r)], dtype=float)
+        u = np.asarray(up[(s, r)], dtype=float)
+        d = np.asarray(down[(s, r)], dtype=float)
+        # Empty-bin guard: where nominal is essentially empty, the variation
+        # is meaningless — clamp up/down to nominal.
+        empty = nom < empty_bin_threshold
+        u = np.where(empty, nom, u)
+        d = np.where(empty, nom, d)
         # Optional small floor to keep histfactory happy.
         if floor > 0:
             u = np.where(np.abs(u - nom) < floor, nom + floor, u)
@@ -408,28 +472,37 @@ def build_full_workspace() -> dict:
     fsr_up, fsr_dn = shifted_fsr(ev)
     dcl_up, dcl_dn = shifted_delphes_cld_envelope(ev)
 
-    # Validation: print non-zero impact summary
-    log.info("Variation validation (sum yields per region):")
-    for label, (u, d) in [
-        ("BES", (bes_up, bes_dn)),
-        ("sqrts", (sqs_up, sqs_dn)),
-        ("muon_scale", (msc_up, msc_dn)),
-        ("muon_resolution", (mre_up, mre_dn)),
-        ("ISR", (isr_up, isr_dn)),
-        ("FSR", (fsr_up, fsr_dn)),
-        ("delphes_cld", (dcl_up, dcl_dn)),
+    # Validation log: report PER-BIN shape impact (max relative deviation
+    # over bins with nominal yield >= 1 event). Inclusive yields are
+    # conserved by construction under m_recoil shifts and so are
+    # uninformative; they are no longer the reported metric (R1 fix).
+    # Per NP, log the dominant-impacted sample. delphes_cld_env is logged
+    # on a representative background (Zmumu) since it is BG-only.
+    log.info("Variation validation (per-bin shape impact):")
+    for label, (u, d), report_sample in [
+        ("BES", (bes_up, bes_dn), "ZH"),
+        ("sqrts", (sqs_up, sqs_dn), "ZH"),
+        ("muon_scale", (msc_up, msc_dn), "ZH"),
+        ("muon_resolution", (mre_up, mre_dn), "ZH"),
+        ("ISR", (isr_up, isr_dn), "ZH"),
+        ("FSR", (fsr_up, fsr_dn), "ZH"),
+        ("delphes_cld", (dcl_up, dcl_dn), "Zmumu"),
     ]:
-        nom_sum = sum(nominal[(s, "high_mva")].sum() for s in SAMPLES)
-        u_sum = sum(u[(s, "high_mva")].sum() for s in SAMPLES)
-        d_sum = sum(d[(s, "high_mva")].sum() for s in SAMPLES)
+        nom_s = nominal[(report_sample, "high_mva")]
+        u_s = u[(report_sample, "high_mva")]
+        d_s = d[(report_sample, "high_mva")]
+        mask = nom_s >= 1.0
+        if mask.sum() == 0:
+            log.info("  %-20s (%s) no usable bins", label, report_sample)
+            continue
+        rel_u = (u_s[mask] - nom_s[mask]) / nom_s[mask]
         log.info(
-            "  %-20s nom %.2f, up %.2f (Δ%+.3f%%), dn %.2f (Δ%+.3f%%)",
+            "  %-20s (%s) max|rel_up| %.4f%% mean|rel_up| %.4f%% (n_bins_used=%d)",
             label,
-            nom_sum,
-            u_sum,
-            (u_sum - nom_sum) / nom_sum * 100,
-            d_sum,
-            (d_sum - nom_sum) / nom_sum * 100,
+            report_sample,
+            np.max(np.abs(rel_u)) * 100,
+            np.mean(np.abs(rel_u)) * 100,
+            int(mask.sum()),
         )
 
     # Pack histosys variations.
@@ -463,7 +536,13 @@ def build_full_workspace() -> dict:
                     }
                 )
 
-    # Validation block for the artifact.
+    # Validation block for the artifact (R1 fix: per-bin shape impact, not
+    # inclusive yields). Inclusive yields are conserved by construction under
+    # an m_recoil shift (events redistribute between bins), so an inclusive
+    # check returns 0 for all shape NPs even when the per-bin shape varies
+    # by O(1%). The phase 4a methodology self-check rule 2 explicitly asks
+    # whether "the impact is non-zero in at least some bins" — this
+    # validation now reports exactly that quantity.
     val_summary = {}
     for label, (u, d) in [
         ("bes", (bes_up, bes_dn)),
@@ -476,17 +555,52 @@ def build_full_workspace() -> dict:
     ]:
         per_sample = {}
         for s in SAMPLES:
-            nom = sum(nominal[(s, r)].sum() for r in REGIONS)
-            up = sum(u[(s, r)].sum() for r in REGIONS)
-            dn = sum(d[(s, r)].sum() for r in REGIONS)
+            # Concatenate per-bin yields across regions, then compute the
+            # per-bin shape impact. Mask out bins where nominal < 1 event
+            # (empty-bin guard, matching histosys_from_yields).
+            nom_concat = np.concatenate([nominal[(s, r)] for r in REGIONS])
+            up_concat = np.concatenate([u[(s, r)] for r in REGIONS])
+            dn_concat = np.concatenate([d[(s, r)] for r in REGIONS])
+            mask = nom_concat >= 1.0
+            if mask.sum() == 0:
+                # No usable bins — sample has too few events overall.
+                per_sample[s] = {
+                    "nominal_total": float(nom_concat.sum()),
+                    "rel_up_max_abs": 0.0,
+                    "rel_down_max_abs": 0.0,
+                    "rel_up_mean_abs": 0.0,
+                    "rel_down_mean_abs": 0.0,
+                    "n_bins_used": int(mask.sum()),
+                    "n_bins_total": int(len(nom_concat)),
+                    "n_bins_nontrivial_shift": 0,
+                }
+                continue
+            rel_up = (up_concat[mask] - nom_concat[mask]) / nom_concat[mask]
+            rel_dn = (dn_concat[mask] - nom_concat[mask]) / nom_concat[mask]
+            # Count bins with |rel-shift| > 1e-4 (1 part in 10^4 — well above
+            # float64 round-off threshold of 1e-16; this is the methodology
+            # self-check rule 2 quantitative gate).
+            n_nontrivial = int(
+                ((np.abs(rel_up) > 1e-4) | (np.abs(rel_dn) > 1e-4)).sum()
+            )
             per_sample[s] = {
-                "nominal": float(nom),
-                "up": float(up),
-                "down": float(dn),
-                "rel_up": float((up - nom) / max(nom, 1e-9)),
-                "rel_down": float((dn - nom) / max(nom, 1e-9)),
+                "nominal_total": float(nom_concat.sum()),
+                "rel_up_max_abs": float(np.max(np.abs(rel_up))),
+                "rel_down_max_abs": float(np.max(np.abs(rel_dn))),
+                "rel_up_mean_abs": float(np.mean(np.abs(rel_up))),
+                "rel_down_mean_abs": float(np.mean(np.abs(rel_dn))),
+                "n_bins_used": int(mask.sum()),
+                "n_bins_total": int(len(nom_concat)),
+                "n_bins_nontrivial_shift": n_nontrivial,
             }
         val_summary[label] = per_sample
+    val_summary["_methodology_self_check_note"] = (
+        "Per-bin shape impact reported per (NP, sample). Phase 4 methodology "
+        "self-check rule 2 ('impact is non-zero in at least some bins') passes "
+        "when n_bins_nontrivial_shift >= 1 for the dominant sample. Inclusive "
+        "yields are conserved by construction under any m_recoil shift; "
+        "reporting them here would always be ~0 and miss real shape impact."
+    )
     write_json(PHASE4A_OUT / "systematics_validation.json", val_summary)
 
     return ws
