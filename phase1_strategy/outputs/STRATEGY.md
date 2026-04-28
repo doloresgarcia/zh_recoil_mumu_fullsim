@@ -167,35 +167,93 @@ not against analysis errors.
 The Phase 4 expected result must satisfy:
 
 - **σ(ZH)/ZH** statistical precision (μμ-only, 240 GeV, 10.8 ab⁻¹)
-  consistent with **0.68%** (paper Table 1; FCC report Table 11)
-  within ~10% relative tolerance.
-- Total systematic impact at the level of ~0.095% (FCC report Fig 42)
-  as a sanity check; the present analysis may exceed this if it
-  treats ISR/FSR/muon-resolution systematics that the references
-  defer (see Section 8.5 below — flagged as MEDIUM-confidence
-  decision).
+  consistent with **0.68%** ([Li2025] Table 1 p. 16; [FCCReport2025]
+  Table 11 p. 44) within ~10% relative tolerance, and carrying the
+  chain-mismatch caveat of §1.1 (the published 0.68% is on Delphes
+  IDEA; this analysis runs CLD signal + Delphes backgrounds).
+  Note also that [Li2025]'s 0.68% is from a *simultaneous* μμ+ee fit
+  with shared background NPs; our μμ-only fit loses the ee data-driven
+  constraint on Z/γ* and ZZ → ee normalizations, an expected
+  ≲5% relative degradation given the 1% Gaussian priors (see [L1]).
+- **Binding sanity (paper-anchored)**: total systematic impact
+  *negligible compared to the 0.68% statistical precision* — i.e.,
+  the measurement is *statistically limited* ([Li2025] §6 p. 16:
+  "Systematic effects have been evaluated and found to be negligible
+  compared to the statistical precision (see Section 5.2); therefore
+  the measurement is expected to be statistically limited").
+- **Pre-fit benchmark (FCC-report-anchored, not binding)**: the FCC
+  report Fig 42 (page 51) shows a pre-fit decomposition with combined
+  systematic ≈ 0.0948% (BES 1% = 0.094778%; √s ±2 MeV = 0.001332%;
+  muon scale ~10⁻⁵ = 0.000068%; electron scale ~10⁻⁵ = 0.000095%;
+  combined 0.094788%). This is the **pre-fit** impact *before* the
+  in-fit constraints from the 1% per-process background NPs and the
+  low-MVA control region absorb part of the BES shape NP. The
+  "negligible compared to 0.68%" framing in [Li2025] §6 reflects the
+  *post-fit* outcome. The 0.0948% number is therefore demoted from
+  "binding sanity target" (as it appeared in v1) to **pre-fit
+  benchmark**: the analysis will produce both pre-fit impact and
+  post-fit constraint at Phase 4a and report both to the reviewer.
+- The present analysis may exceed the FCC-report 0.0948% pre-fit
+  number because it treats ISR/FSR/muon-resolution systematics that
+  the references defer (see §8.5; flagged as MEDIUM-confidence
+  decision). This is honest and expected; the binding sanity target
+  (negligibility w.r.t. 0.68%) is the test that matters.
 
 The √2 × 0.52% ≈ 0.74% heuristic in the prompt is a rough check; the
 correct binding number is the table-quoted 0.68% per channel. The
-prompt's heuristic is consistent with this within rounding.
+inverse-variance combination of the table values 0.68% (μμ) and 0.81%
+(ee) is 1/√(1/0.68² + 1/0.81²) = 0.520%, exactly matching the paper's
+0.52% leptonic-combined line — internally consistent.
 
 ### 3.3 Reference systematic programme (μμ channel)
 
-From the FCC report Section 6 and Figure 42, the published μμ-channel
-σ_ZH systematic budget at 240 GeV is:
+This is the FCC report [FCCReport2025] **pre-fit** systematic
+decomposition at 240 GeV from Figure 42 (page 51, left panel; values
+read directly from the figure, μμ at √s = 240 GeV, 10.8 ab⁻¹). It is a
+pre-fit benchmark — not the binding sanity target (see §3.2 above).
 
-| Source                       | Variation                       | Impact on σ(ZH)/σ(ZH) [%] |
-|------------------------------|---------------------------------|---------------------------|
-| Beam energy spread (BES)     | ±1% on the 222 MeV spread       | 0.0948                    |
-| Center-of-mass energy        | ±2 MeV                          | 0.0013                    |
-| Muon momentum scale          | ±10⁻⁵                           | 0.0001                    |
-| Electron momentum scale      | ±10⁻⁵                           | (not in μμ channel)       |
-| **Combined**                 |                                 | **0.0948**                |
+| Source                       | Variation                       | Pre-fit impact on σ(ZH)/σ(ZH) [%] |
+|------------------------------|---------------------------------|-----------------------------------|
+| Beam energy spread (BES)     | ±1% on the 222 MeV spread       | 0.094778                          |
+| Center-of-mass energy        | ±2 MeV                          | 0.001332                          |
+| Muon momentum scale          | ±10⁻⁵                           | 0.000068                          |
+| Electron momentum scale      | ±10⁻⁵                           | 0.000095 (not in μμ channel)      |
+| **Combined**                 |                                 | **0.094788**                      |
 
-(FCC report Figure 42, left panel, μμ at 240 GeV.) ISR, FSR, lepton
-resolution, signal-shape and background-shape modelling are flagged
-in the FCC report as "still to be implemented" (FCC report §6 preamble
-text). This analysis will go further — see Section 8.
+Detector envelope (Delphes-borrowed background; see §8.6) — TBD at
+Phase 3 from R = σ_CLD/σ_Delphes; sub-dominant if R < 1.05 (this row
+is added per Constructive C5 because the §3.3 reference budget would
+otherwise hide a systematic the present analysis adds beyond the
+reference).
+
+Verbatim from [FCCReport2025] §6.1 (page 49) for the BES "1%" prior:
+
+> "Data-driven: using ee → ff(γ) events by measuring the longitudinal
+> imbalance of di-muon spectrum and/or Bhabha during the fill. This
+> could constrain the BES uncertainty to 1%."
+
+Verbatim from [FCCReport2025] §5.3 / Fig 42 caption (page 45, with
+context for Fig 42 on page 51):
+
+> "The impact of systematic uncertainties is illustrated in Fig. 42,
+> and is found to be below 1% (relative), with the dominant
+> contribution arising from the beam energy spread (BES). The BES
+> affects the shape of the recoil mass distribution and, consequently,
+> the sensitivity to background discrimination. Nevertheless, the
+> overall impact is minimal, and the measurement remains fully
+> statistically dominated."
+
+ISR, FSR, lepton resolution, signal-shape and background-shape
+modelling are flagged in [FCCReport2025] §6 preamble text (page 49)
+as "still to be implemented". This analysis will go further — see
+Section 8.
+
+**[Li2025] Section 5.2 (p. 15) and Section 6 (p. 16) explicitly
+state that all evaluated systematics are negligible compared to
+the 0.68% statistical precision** (see verbatim quote in §3.2). The
+pre-fit 0.0948% from the FCC report is therefore a *decomposition
+benchmark*, not a binding target — the binding sanity target is the
+[Li2025] post-fit "negligible compared to 0.68%" framing.
 
 ## 4. Sample inventory and background classification
 
@@ -463,7 +521,7 @@ the binding input to Phase 4a (`methodology/03-phases.md` Phase 1).
 |-------------------------|-----------------------|-------------------------|---------------------------------------------------------------------------------------|
 | ISR modelling           | "Required systematic sources" | Will implement (envelope) | Compare WHIZARD ISR ON vs ISR-photon-spectrum-OFF for signal and Z/γ* background, after symmetrization (FCC report §6.2). Currently flagged in references as "to be implemented"; we follow that lead with a CONSERVATIVE shape envelope, FLAGGED as MEDIUM-confidence Phase 4a decision. |
 | Generator choice        | "Required systematic sources" | Will implement | KKMC vs WHIZARD for ee → μμ (FCC report §6.2.2 establishes consistency at the percent level). |
-| Beam energy spread (BES) | "Required systematic sources", FCC report §6.1 | Will implement | ±1% (relative on the 222 MeV total spread), data-driven from di-muon longitudinal imbalance (FCC report §6.1). Shape nuisance.  |
+| Beam energy spread (BES) | "Required systematic sources", [FCCReport2025] §6.1 p. 49 | Will implement | ±1% (relative on the 222 MeV total spread), data-driven from di-muon longitudinal imbalance ([FCCReport2025] §6.1 p. 49 verbatim quote in §3.3 above). Shape nuisance. **Phase 4a single-source-domination audit** (per `methodology/06-review.md` §6.4): commit to a 10× tightening sensitivity scan {0.1%, 1%, 5%} reporting NP rank/impact, since BES pre-fit dominates the §3.3 budget. |
 | Luminosity              | "Required systematic sources", paper §5.2 | Will implement | 1×10⁻³ scale nuisance, 100% correlated across processes (paper §5.2: "well within quoted precision"; FCC-ee design value ~10⁻³ at 240 GeV). |
 | Detector simulation     | "Required systematic sources", "Dual-sim comparison" | Partially applicable | Signal is CLD; backgrounds are Delphes [A1]. We assign a DELPHES↔CLD shape uncertainty on the borrowed background templates by smearing the Delphes m_recoil shape with an additional ad-hoc resolution corresponding to the Delphes vs CLD difference observed for the signal at Phase 3. See [L2] and Section 8.6. |
 | 4-fermion bkg modelling | "Required systematic sources" | Will implement | WW and ZZ cross sections at percent level per PDG / theory; covered by the 1% norm. |
