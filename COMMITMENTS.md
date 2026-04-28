@@ -73,7 +73,9 @@ during phase reviews to confirm earlier decisions are being honored.
 
 ### Method-parity commitment
 - Reference papers use RooFit / Combine. We use `pyhf` with a Combine
-  cross-check planned at Phase 5 (or earlier on anomaly).
+  cross-check **at Phase 4a alongside the primary `pyhf` result**
+  (binding, [D8]; pass criteria σ(ZH)/ZH agreement < 1% relative AND
+  top-3 NP impact rankings agree).
 
 ### Reference-implementation parity
 - Selection cuts and NP priors row-by-row matched to

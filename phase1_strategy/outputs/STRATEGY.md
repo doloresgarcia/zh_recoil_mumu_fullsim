@@ -11,8 +11,8 @@ for the WW, ZZ, Z(γ*) → μμ, and rare backgrounds (no CLD samples
 available for those processes — see [A1]).
 **Statistical extraction:** binned-likelihood template fit on the
 recoil-mass distribution split into two regions of a BDT discriminant.
-**Tool:** `pyhf` (HistFactory), with a Combine cross-check planned in
-Phase 5.
+**Tool:** `pyhf` (HistFactory), with a Combine cross-check at Phase 4a
+alongside the primary `pyhf` result (binding, [D8]).
 
 ## 1. Summary
 
@@ -603,9 +603,12 @@ scale, muon resolution, generator) enter as HistFactory histosys
 The fit is implemented in `pyhf` (HistFactory binned likelihood), a
 maintained Python package available via pixi. The reference papers
 use RooFit-based CMS Combine; both implement the same HistFactory
-mathematical model. We commit to a Combine cross-check at Phase 5
-or earlier if Phase 4a finds anomalies (per `methodology/03-phases.md`
-Phase 1 method-parity rule).
+mathematical model. We commit to a **Combine cross-check at Phase 4a
+alongside the primary `pyhf` result** (binding, [D8] / COMMITMENTS;
+see also [D10] for the toy plan that exercises the same workspaces);
+pass criteria: σ(ZH)/ZH agreement < 1% relative AND top-3 NP impact
+rankings agree (per `methodology/03-phases.md` Phase 1 method-parity
+rule).
 
 The Phase 4a Asimov fit, Phase 4b toy scan, and Phase 4c
 full-stats expected fit follow the staged-validation protocol
@@ -1224,12 +1227,15 @@ choosing `pyhf`:
    given the same templates and the same constraint terms.
 
 Cross-check commitment (per `methodology/03-phases.md` Phase 1
-method-parity rule): If Phase 4a finds anomalies (chi²/ndf
-inconsistent with toys, GoF below 1%, or fit non-convergence on
-Asimov), or unconditionally at Phase 5, we run a Combine-equivalent
-fit (or a HiggsAnalysis CombinedLimit shipped via cvmfs) and
-verify central-value and uncertainty agreement at the 1% relative
-level.
+method-parity rule and binding [D8]): we run a Combine-equivalent
+fit (HiggsAnalysis CombinedLimit, shipped via cvmfs) **at Phase 4a
+alongside the primary pyhf result**, on the same templates and the
+same NP set. Pass criteria: σ(ZH)/ZH agreement < 1% relative AND
+top-3 NP impact rankings agree. The cross-check is unconditional —
+it is not gated on a Phase 4a anomaly. This binding-from-[D8]
+commitment supersedes the v1 strategy's "at Phase 5 or earlier on
+anomaly" framing, which left the cross-check with no review value
+if deferred.
 
 ## 13. Open issues and human-gate flags
 
