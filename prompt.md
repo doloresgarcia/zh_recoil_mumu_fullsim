@@ -152,35 +152,9 @@ Each item must be checked at Phase 3.
      systematic budget) to a sub-percent contribution; the rank-1 spot
      moves to MC-stat or x-sec NPs.
 
-   **Application convention (also matters):** Jan applies the scale
-   variation to the muon 4-vectors *before* the χ² Z-builder runs, then
-   re-runs the builder on scaled muons. We apply it as a deterministic
-   ±150 GeV·rel shift to the m_recoil signal-template bin contents
-   (`build_variations.py:60–86`). Both are valid and the numerical impact
-   is the same to leading order at 1e-5. If precision on the muon_scale
-   NP itself is ever scrutinised at review, prefer Jan's kinematic-correct
-   form — apply `lepton_momentum_scale(±rel)` to the muon collection
-   before building the Z, then recompute m_recoil. The linearised form
-   we use is fine for the Asimov fit because the linear approximation is
-   exact at first order in α.
 
-4. **Field-naming differences between CLD productions.** PandoraPFOs in
-   `CLD_o2_v05` exposes the muon ID via `.type`; in `CLD_o2_v08` via
-   `.PDG`. The current FCCAnalyses C++ class only exposes `.PDG`. So
-   v05 samples cannot be analysed through fccanalysis without a schema
-   workaround — bypass via uproot if needed. The custom helper
-   `sel_muons_pandorapfos` in `functions.h` uses `.PDG`; if a future
-   production switches back to `.type` this helper will silently return
-   empty muon collections.
-
-5. **Luminosity unit conversion.** 10.8 ab⁻¹ = 10800 fb⁻¹ = 1.08 × 10⁷
+4. **Luminosity unit conversion.** 10.8 ab⁻¹ = 10800 fb⁻¹ = 1.08 × 10⁷
    pb⁻¹. Cross sections in the procDict are in pb. Don't accidentally
    write `LUMI = 10800` when treating xs in pb — that's 1000× too low and
    silently scales every weight wrong.
 
-6. **CLD MC statistics on `wzp6_ee_mumu` and `wzp6_ee_tautau` are tiny.**
-   Spring-2024 has only 99k μμ and 100k ττ events (0.17% / 0.20% of full
-   luminosity). After BDT cuts only ~41 / 3 effective events survive, each
-   carrying weight ~577 / 504. This drives the BB-lite envelope on the
-   dominant CLD background template and is the binding constraint on the
-   final precision — independent of any selection or systematic-model fix. 
