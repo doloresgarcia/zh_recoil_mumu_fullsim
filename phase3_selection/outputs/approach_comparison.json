@@ -1,0 +1,20 @@
+{
+  "approach_A_cut_based": {
+    "S": 53757.841550052166,
+    "B": 626994.7356647565,
+    "sigma_mu": 0.01534803653031802,
+    "sigma_pct": 1.5348036530318019,
+    "method": "1-bin Asimov, 120<m_recoil<140"
+  },
+  "approach_B_bdt": {
+    "threshold": 0.86,
+    "S": 41793.71561488509,
+    "B": 44308.05133475276,
+    "sigma_mu": 0.006703556120862045,
+    "sigma_pct": 0.6703556120862044,
+    "method": "shape fit on m_recoil [100.0,150.0], 50x1 GeV bins"
+  },
+  "auc_test": 0.9663244173617609,
+  "selected": "BDT",
+  "rule": "AUC >= 0.90 AND sigma_B <= 0.9 * sigma_A"
+}

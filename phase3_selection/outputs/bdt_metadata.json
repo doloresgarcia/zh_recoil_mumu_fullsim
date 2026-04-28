@@ -1,0 +1,49 @@
+{
+  "hyperparameters": {
+    "n_estimators": 350,
+    "learning_rate": 0.2,
+    "max_depth": 3,
+    "subsample": 0.5,
+    "gamma": 3,
+    "min_child_weight": 10,
+    "colsample_bytree": 0.5,
+    "objective": "binary:logistic",
+    "eval_metric": [
+      "error",
+      "logloss",
+      "auc"
+    ],
+    "tree_method": "hist",
+    "n_jobs": 4,
+    "random_state": 42
+  },
+  "auc_train": 0.9758645965648522,
+  "auc_test": 0.9663244173617609,
+  "auc_target": 0.93,
+  "auc_pass": true,
+  "n_train": 286715,
+  "n_test": 286615,
+  "feature_importance": {
+    "p_Z": 0.27520814538002014,
+    "acoplan": 0.2728170156478882,
+    "theta_ll": 0.15374958515167236,
+    "acolin": 0.08195428550243378,
+    "muon1_p": 0.07890275120735168,
+    "m_mumu": 0.04773736372590065,
+    "muon1_theta": 0.04297396540641785,
+    "muon2_theta": 0.025058310478925705,
+    "muon2_p": 0.021598557010293007
+  },
+  "bdt_inputs": [
+    "m_mumu",
+    "p_Z",
+    "theta_ll",
+    "muon1_p",
+    "muon1_theta",
+    "muon2_p",
+    "muon2_theta",
+    "acoplan",
+    "acolin"
+  ],
+  "seed": 42
+}

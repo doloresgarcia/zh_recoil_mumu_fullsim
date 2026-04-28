@@ -1,0 +1,13 @@
+{
+  "operating_point": 0.86,
+  "S_A_total": 41690.70885193348,
+  "S_B_total": 41896.722377836704,
+  "B_total": 44308.05133475276,
+  "mu_truth": 1.0,
+  "mu_hat": 1.0045441800683161,
+  "sigma_mu": 0.006714735943571243,
+  "pull": 0.6767473965475566,
+  "pass": true,
+  "criterion": "|pull| < 2",
+  "note": "Half-A templates fitted to half-B + full BG Asimov pseudo-data. mu_truth=1.0. Stat-only."
+}

@@ -32,25 +32,51 @@ includePaths = [str(HERE / "zh_recoil_helpers.h")]
 prodTag = "FCCee/winter2023/IDEA/"
 procDict = "/cvmfs/fcc.cern.ch/FCCDicts/FCCee_procDict_winter2023_IDEA.json"
 
-# WW is the largest BG by N_gen (3.7e8 events). The chi^2 + m_ll cuts
-# kill it at the 1e-3 level. fraction = 0.1 keeps 3.7e7 events for the
-# BDT training and yields >> what Phase 4a needs.
+# N_gen counts (FCC report Tbl 2 / procDict):
+#   WW   : 3.7e8   (xs 16.4 pb, dominates total events but BG yield << signal after cuts)
+#   ZZ   : 5.6e7   (xs 1.4 pb)
+#   mumu : 5.3e7   (xs 5.3 pb, dominant BG by xs in [86,96])
+#   tt   : 5.2e7   (xs 4.7 pb)
+#   gaga : 3.4e7   (xs 1.6 pb)
+#   eZ   : 6e6     (xs 0.1 pb each)
+# Pure I/O bottleneck — at full statistics, > 100M events would take hours. The
+# Asimov fit at Phase 4a depends on the WEIGHTED yield (xs*L) not the raw N_gen,
+# so a Poisson stat noise ~1/sqrt(N_proc) on each per-process BDT-region template
+# is what we manage. We choose fractions to keep N_proc per process in the
+# 1e5–1e6 range — > 1000 events per BDT-region template (~3-bin × m_recoil),
+# so the Phase 4a stat noise on the templates is < 3% per bin (acceptable
+# given the 1% per-process Gaussian norm prior).
 _smoke = os.environ.get("P3_SMOKE", "0") == "1"
 _smoke_frac = 5e-4  # ~hundreds of events per process for the smoke run
-_ww_frac = _smoke_frac if _smoke else 0.1
-_other_frac = _smoke_frac if _smoke else 1.0
 
-processList = {
-    "p8_ee_WW_ecm240":              {"fraction": _ww_frac},
-    "p8_ee_ZZ_ecm240":              {"fraction": _other_frac},
-    "wzp6_ee_mumu_ecm240":          {"fraction": _other_frac},
-    "wzp6_ee_tautau_ecm240":        {"fraction": _other_frac},
-    "wzp6_egamma_eZ_Zmumu_ecm240":  {"fraction": _other_frac},
-    "wzp6_gammae_eZ_Zmumu_ecm240":  {"fraction": _other_frac},
-    "wzp6_gaga_mumu_60_ecm240":     {"fraction": _other_frac},
-}
-print(f"[histmaker_delphes] {'SMOKE' if _smoke else 'FULL'}: "
-      f"WW frac={_ww_frac}, others frac={_other_frac}")
+if _smoke:
+    _fracs = {p: _smoke_frac for p in [
+        "p8_ee_WW_ecm240", "p8_ee_ZZ_ecm240", "wzp6_ee_mumu_ecm240",
+        "wzp6_ee_tautau_ecm240", "wzp6_egamma_eZ_Zmumu_ecm240",
+        "wzp6_gammae_eZ_Zmumu_ecm240", "wzp6_gaga_mumu_60_ecm240",
+    ]}
+else:
+    _fracs = {
+        # WW: only ~50k events make preselection at full L; fraction=0.005
+        # gives 1.87M events to process and keeps the WW preselection
+        # template at ~250 events. Phase 4a 1% norm prior absorbs the
+        # remaining stat noise.
+        "p8_ee_WW_ecm240":              0.005,
+        # ZZ: fraction 0.02 → 1.1M events to process, ~1.5k events at preselection.
+        "p8_ee_ZZ_ecm240":              0.02,
+        # Z/gamma*: dominant BG; fraction 0.02 → 1.1M events.
+        "wzp6_ee_mumu_ecm240":          0.02,
+        # tau-tau: fraction 0.02.
+        "wzp6_ee_tautau_ecm240":        0.02,
+        # gaga: fraction 0.02.
+        "wzp6_gaga_mumu_60_ecm240":     0.02,
+        # eZ rare: small samples; full statistics.
+        "wzp6_egamma_eZ_Zmumu_ecm240":  1.0,
+        "wzp6_gammae_eZ_Zmumu_ecm240":  1.0,
+    }
+
+processList = {p: {"fraction": f} for p, f in _fracs.items()}
+print("[histmaker_delphes]", "SMOKE" if _smoke else "FULL", "fractions:", _fracs)
 
 nCPUS     = 8
 doScale   = True

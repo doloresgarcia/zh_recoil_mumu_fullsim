@@ -1,0 +1,7 @@
+{
+  "architecture": "MLP(64, 64, 64) ReLU",
+  "auc_test": 0.9670929441665019,
+  "n_train_balanced": 75424,
+  "n_test": 286615,
+  "note": "Cross-check architecture per Phase 3 CLAUDE.md / STRATEGY \u00a76.4. The BDT remains the primary classifier."
+}
