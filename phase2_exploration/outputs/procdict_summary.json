@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "procDict_path": "/cvmfs/fcc.cern.ch/FCCDicts/FCCee_procDict_winter2023_IDEA.json",
+    "lumi_pb_inv": 10800000.0,
+    "lumi_human": "10.8 ab^-1 = 1.08e7 pb^-1 (COMMITMENTS [D5])",
+    "n_total_entries": 730
+  },
+  "wzp6_ee_mumuH_ecm240": {
+    "role": "signal",
+    "description": "e+e- -> ZH, Z->mumu (CLD full-sim primary)",
+    "crossSection_pb": 0.0067643,
+    "numberOfEvents": 1200000,
+    "sumOfWeights": 1200000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 73054.44,
+    "weight_per_event": 0.0608787
+  },
+  "p8_ee_WW_ecm240": {
+    "role": "background",
+    "description": "WW inclusive (PYTHIA8)",
+    "crossSection_pb": 16.4385,
+    "numberOfEvents": 373375386,
+    "sumOfWeights": 373375386,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 177535800.0,
+    "weight_per_event": 0.47548876186498273
+  },
+  "p8_ee_ZZ_ecm240": {
+    "role": "background",
+    "description": "ZZ inclusive (PYTHIA8)",
+    "crossSection_pb": 1.35899,
+    "numberOfEvents": 56162093,
+    "sumOfWeights": 56162093,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 14677092.0,
+    "weight_per_event": 0.2613344912199052
+  },
+  "wzp6_ee_mumu_ecm240": {
+    "role": "background",
+    "description": "Z/gamma* -> mumu (WHIZARD3)",
+    "crossSection_pb": 5.288,
+    "numberOfEvents": 53400000,
+    "sumOfWeights": 53400000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 57110400.0,
+    "weight_per_event": 1.0694831460674157
+  },
+  "wzp6_ee_tautau_ecm240": {
+    "role": "rare",
+    "description": "Z/gamma* -> tautau",
+    "crossSection_pb": 4.668,
+    "numberOfEvents": 52400000,
+    "sumOfWeights": 52400000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 50414400.0,
+    "weight_per_event": 0.9621068702290076
+  },
+  "wzp6_egamma_eZ_Zmumu_ecm240": {
+    "role": "rare",
+    "description": "e gamma -> e Z(mumu)",
+    "crossSection_pb": 0.10368,
+    "numberOfEvents": 6000000,
+    "sumOfWeights": 6000000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 1119744.0,
+    "weight_per_event": 0.186624
+  },
+  "wzp6_gammae_eZ_Zmumu_ecm240": {
+    "role": "rare",
+    "description": "e+ gamma -> e+ Z(mumu)",
+    "crossSection_pb": 0.10368,
+    "numberOfEvents": 5600000,
+    "sumOfWeights": 5600000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 1119744.0,
+    "weight_per_event": 0.19995428571428572
+  },
+  "wzp6_gaga_mumu_60_ecm240": {
+    "role": "rare",
+    "description": "gamma gamma -> mumu (mll>60 GeV)",
+    "crossSection_pb": 1.5523,
+    "numberOfEvents": 33900000,
+    "sumOfWeights": 33900000.0,
+    "kfactor": 1.0,
+    "matchingEfficiency": 1.0,
+    "N_expect_at_lumi": 16764840.0,
+    "weight_per_event": 0.4945380530973451
+  }
+}
