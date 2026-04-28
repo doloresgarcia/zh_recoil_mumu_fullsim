@@ -45,11 +45,16 @@ during phase reviews to confirm earlier decisions are being honored.
   abandonment that follows is [A2] above (constraint), not part of
   this decision. (Replaces the original [D7] framing.)
 - **[D8]** Statistical extraction: binned-likelihood template fit on
-  m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins, in 2 BDT regions;
-  signal POI = ZH cross-section signal strength μ; per-process
-  background normalizations as 1% Gaussian-constrained nuisances;
-  shape NPs for systematics. Tool: `pyhf`. Combine cross-check at
-  Phase 5 (or earlier if Phase 4a finds anomalies).
+  m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins (**provisional**;
+  Phase 3 bin-width scan {0.25, 0.5, 1.0 GeV} before lock — neither
+  Li2025 §5.2 nor FCCReport2025 §5.2 specifies the bin width), in 2
+  BDT regions; signal POI = ZH cross-section signal strength μ;
+  per-process background normalizations as 1% Gaussian-constrained
+  nuisances (per-process anchoring + Phase 4a sensitivity scan
+  {0.5%, 1%, 2%} per A3 / STRATEGY §8.3.1); shape NPs for
+  systematics. Tool: `pyhf`. **Combine cross-check at Phase 4a
+  alongside the primary pyhf result** (B1; pass criteria: σ(ZH)/ZH
+  agreement < 1% relative; top-3 NP impact rankings agree).
 - **[D9]** Bias-test programme: vary B(H → X) by 5% per ZH cross-section
   shift for X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ, inv}; verify
   all biases < 0.68% (statistical uncertainty at √s=240 GeV).

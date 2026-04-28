@@ -450,14 +450,33 @@ signal sample.
 ### 7.1 Method
 
 A binned-likelihood template fit is performed on the m_recoil
-distribution in [100, 150] GeV using 50 bins of 1 GeV width, in
-each of the 2 BDT-output regions defined by the optimized
-threshold (Approach B; for Approach A, the same fit window with a
-single bin in the discriminant). The signal template is the sum of
-all ZH production modes that pass selection (Z(μμ)H dominant; tiny
-contributions from Z(ττ)H, Z(qq)H, Z(νν)H per FCC report Table 10
-— each at < 0.1% efficiency). The signal is treated as a single
-parameter of interest μ = σ_ZH / σ_ZH^SM (paper Section 5.2).
+distribution in [100, 150] GeV using **50 bins of 1 GeV width**
+(provisional — see bin-width audit below), in each of the 2
+BDT-output regions defined by the optimized threshold (Approach B;
+for Approach A, the same fit window with a single bin in the
+discriminant). The signal template is the sum of all ZH production
+modes that pass selection (Z(μμ)H dominant; tiny contributions from
+Z(ττ)H, Z(qq)H, Z(νν)H per [FCCReport2025] Table 10 page 44 — each
+at < 0.1% efficiency). The signal is treated as a single parameter
+of interest μ = σ_ZH / σ_ZH^SM ([Li2025] Section 5.2 p. 14).
+
+**Bin-width audit (binding).** [Li2025] §5.2 p. 14 specifies the fit
+window 100–150 GeV and the 2-region BDT split, but does **not**
+specify the bin width. [FCCReport2025] §5.2 p. 43 likewise specifies
+"100 to 150 GeV, separately in two bins of the MVA discriminator"
+without a bin width. The 50 × 1 GeV value is therefore
+**unsourced from publication**. Because the signal core resolution
+σ_core ≈ 0.7 GeV (per pitfall #1 diagnostic) is comparable to 1 GeV
+bins, the choice is precision-critical. Phase 3 will therefore run a
+**bin-width scan {0.25, 0.5, 1.0 GeV}** before the Phase 4a fit is
+locked, reporting σ(ZH)/ZH at each bin width and chi²/ndf at the
+nominal NP point. The primary bin width adopted in Phase 4a is the
+finest bin width that (a) preserves enough events per bin for the
+HistFactory normal-approximation to apply (≥10 expected events per
+bin in the high-MVA region), and (b) does not degrade σ(ZH)/ZH by
+> 5% relative compared to the optimal. If the FCC report appendix or
+a follow-up internal note quotes a bin width, that value is adopted
+and the scan is documented as the audit. See [D8] update in §11.2.
 
 Each background process (WW, ZZ, Z/γ* → μμ, Rare) carries its
 normalization as a Gaussian-constrained nuisance with σ = 1% (paper
@@ -829,11 +848,17 @@ Methodology diagrams (drawn at Phase 5 for the AN):
   (Replaces the original [D7] "single-chain CLD primary" framing,
   which conflated the upgrade with the constraint.)
 - **[D8]** Statistical extraction = binned-likelihood template fit
-  on m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins, in 2 BDT
-  regions; signal POI = ZH cross-section signal strength μ;
-  per-process backgrounds with 1% Gaussian normalization NPs;
-  shape NPs for systematics. Tool: `pyhf`, with a Combine
-  cross-check at Phase 5 (or earlier if Phase 4a finds anomalies).
+  on m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins (**provisional;
+  Phase 3 bin-width scan {0.25, 0.5, 1.0 GeV} before lock — see
+  §7.1**; [Li2025] §5.2 and [FCCReport2025] §5.2 do **not** specify
+  the bin width, so the 50 × 1 GeV value is provisional, not paper-
+  cited), in 2 BDT regions; signal POI = ZH cross-section signal
+  strength μ; per-process backgrounds with 1% Gaussian normalization
+  NPs; shape NPs for systematics. Tool: `pyhf`, with a **Combine
+  cross-check at Phase 4a alongside the primary pyhf result**
+  (per B1 and `methodology/03-phases.md` Phase 1 method-parity rule;
+  pass criteria: σ(ZH)/ZH agreement < 1% relative; top-3 NP impact
+  rankings agree).
 - **[D9]** Bias tests: vary B(H → X) by 5% (per ZH-cross-section
   shift) for each X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ,
   inv}; verify all biases < 0.68%.
