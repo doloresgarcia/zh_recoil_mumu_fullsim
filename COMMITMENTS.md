@@ -1,0 +1,78 @@
+# COMMITMENTS
+
+Binding commitments from each phase. Reviewers cross-check this file
+during phase reviews to confirm earlier decisions are being honored.
+
+## Phase 1 (Strategy) — 2026-04-28
+
+### Constraints
+- **[A1]** CLD samples not produced for WW/ZZ/Z(γ*)/rare backgrounds at
+  √s = 240 GeV in the spring-2024 production. Backgrounds are taken
+  from Delphes winter2023 IDEA. Trigger for relaxation: production of
+  CLD WW/ZZ/Z(γ*) at `_o2_v08`.
+
+### Decisions
+- **[D1]** Delphes winter2023 IDEA backgrounds with FCCAnalyses
+  Delphes↔CLD aliasing shim (`conventions/fcc_ee.md`); mass weight = 100%.
+- **[D2]** `unBoostCrossingAngle(PandoraPFOs, +0.015f)` and
+  `unBoostCrossingAngleMC(MCParticles, +0.015f)` — positive sign,
+  opposite the FCCAnalyses helper's default. Pitfall #1 of `prompt.md`.
+- **[D3]** Sort chosen muon pair by |p| descending **after**
+  `resonanceBuilder_mass_recoil`. Pitfall #2 of `prompt.md`.
+- **[D4]** `MUON_SCALE_REL = 1×10⁻⁵` (calibration-based, jeyserma
+  `analysis.py:391`); not the IDEA design 1×10⁻³. Pitfall #3.
+- **[D5]** `LUMI = 1.08 × 10⁷ pb⁻¹` (= 10.8 ab⁻¹). Pitfall #4.
+- **[D6]** Do **not** use `cos(theta_miss)` in selection cut nor BDT
+  inputs (model-independence preservation; prompt note).
+- **[D7]** Single-chain CLD primary; **no** Phase 4c dual-sim overlay.
+  Justified by [A1] and the prompt's "Use 100%" Delphes-for-backgrounds
+  instruction.
+- **[D8]** Statistical extraction: binned-likelihood template fit on
+  m_recoil ∈ [100, 150] GeV in 50 × 1 GeV bins, in 2 BDT regions;
+  signal POI = ZH cross-section signal strength μ; per-process
+  background normalizations as 1% Gaussian-constrained nuisances;
+  shape NPs for systematics. Tool: `pyhf`. Combine cross-check at
+  Phase 5 (or earlier if Phase 4a finds anomalies).
+- **[D9]** Bias-test programme: vary B(H → X) by 5% per ZH cross-section
+  shift for X ∈ {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ, γγ, inv}; verify
+  all biases < 0.68% (statistical uncertainty at √s=240 GeV).
+
+### Limitations
+- **[L1]** Single-channel (μμ only) — combined-leptonic 0.52% and
+  combined-channel 0.31% from arXiv:2512.21290 are not reachable.
+- **[L2]** Borrowed-Delphes background detector systematic — handled
+  via Delphes↔CLD shape envelope per Phase 1 §8.6.
+- **[L3]** No cos(theta_miss) cut → S/B slightly weaker than the
+  FCC-report Higgs-mass measurement variant. Cost of [D6].
+
+### Method-parity commitment
+- Reference papers use RooFit / Combine. We use `pyhf` with a Combine
+  cross-check planned at Phase 5 (or earlier on anomaly).
+
+### Reference-implementation parity
+- Selection cuts and NP priors row-by-row matched to
+  `jeyserma/FCCAnalyzer/analyses/higgs_mass_xsec/analysis.py`,
+  full-sim branch (lines 55-77) and systematics block (lines 391-392).
+- Single ≥10× discrepancy point: muon momentum scale, where we
+  follow jeyserma's 1e-5 (not the IDEA design 1e-3) per pitfall #3.
+  Reviewer should validate.
+
+### Numerical targets
+- Statistical precision target: σ(ZH)/ZH = ±0.68% (paper
+  `papers/2512.21290v2.pdf`, Table 1; FCC report
+  `papers/ZH_mass_x_sec_Final_Report_2025.pdf`, Table 11).
+- Total systematic sanity: ~0.095% combined (FCC report Fig 42);
+  this analysis may be slightly higher because we evaluate
+  ISR/FSR/μ-resolution NPs that the references defer (MEDIUM-confidence
+  decision, Phase 1 §8.5).
+- Bias-test pass: every bias < 0.68% across 11 decay modes (Phase 1
+  §9).
+
+### Flagship figures (binding for Phase 5)
+- F1 m_recoil signal+stack at full selection
+- F2 m_ℓℓ stacked at preselection
+- F3 p_ℓℓ stacked at preselection
+- F4 BDT score distribution
+- F5 Selection efficiency vs Higgs decay mode (model independence)
+- F6 Systematic uncertainty breakdown bar chart
+- (F7 Bias test result table — auxiliary)
