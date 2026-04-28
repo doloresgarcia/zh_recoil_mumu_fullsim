@@ -5,37 +5,64 @@
     0.83,
     0.95
   ],
+  "nominal_threshold": 0.86,
   "results": [
     {
       "threshold": 0.5,
       "S": 52084.16428819299,
       "B": 155153.5625803776,
       "sigma_mu": 0.007082683623705181,
-      "sigma_pct": 0.708268362370518
+      "sigma_pct": 0.708268362370518,
+      "chi2": 0.0,
+      "ndf": 36,
+      "chi2_ndf": 0.0
     },
     {
       "threshold": 0.66,
       "S": 49245.268679469824,
       "B": 102986.62260103364,
       "sigma_mu": 0.006928983542835822,
-      "sigma_pct": 0.6928983542835822
+      "sigma_pct": 0.6928983542835822,
+      "chi2": 1.3349946460098726e-28,
+      "ndf": 31,
+      "chi2_ndf": 4.306434341967331e-30
     },
     {
       "threshold": 0.83,
       "S": 43582.818894803524,
       "B": 52216.49245643998,
       "sigma_mu": 0.006717954996538284,
-      "sigma_pct": 0.6717954996538285
+      "sigma_pct": 0.6717954996538285,
+      "chi2": 1.6677722281745592e-33,
+      "ndf": 29,
+      "chi2_ndf": 5.750938717843308e-35
     },
     {
       "threshold": 0.95,
       "S": 28123.76846346259,
       "B": 16293.214191713214,
       "sigma_mu": 0.0073598377635567475,
-      "sigma_pct": 0.7359837763556748
+      "sigma_pct": 0.7359837763556748,
+      "chi2": 2.1335642001133536e-28,
+      "ndf": 18,
+      "chi2_ndf": 1.1853134445074187e-29
     }
   ],
   "rel_variation": 0.09140549781945696,
-  "pass": true,
-  "criterion": "rel_var < 0.10 (i.e. sigma_mu flat to 10% across scan)"
+  "rel_variation_local": 0.09166795862850813,
+  "rel_variation_local_window": 1,
+  "rel_variation_local_neighbours_idx": [
+    1,
+    2,
+    3
+  ],
+  "max_chi2_ndf": 1.1853134445074187e-29,
+  "rel_var_gate": 0.05,
+  "chi2_ndf_gate": 3.0,
+  "pass_rel_var": false,
+  "pass_rel_var_local": false,
+  "pass_chi2": true,
+  "pass": false,
+  "criterion": "rel_var(full scan) < 0.05 (STRATEGY \u00a77.3) AND chi2/ndf < 3 at every scan point (extraction.md \u00a73)",
+  "chi2_definition": "Asimov-on-itself fit chi2 with mu fixed at truth \u2014 identically zero by construction; non-zero would flag a code bug. Phase 4a evaluates non-trivial GoF on toy pseudo-data."
 }
