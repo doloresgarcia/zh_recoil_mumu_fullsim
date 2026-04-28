@@ -1,0 +1,29 @@
+{
+  "wzp6_ee_mumu_ecm240": {
+    "process": "wzp6_ee_mumu_ecm240",
+    "dir": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/wzp6_ee_mumu_ecm240",
+    "file": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/wzp6_ee_mumu_ecm240/events_000362965.root",
+    "n_entries_total": 100000,
+    "n_read": 5000,
+    "n_with_pair": 3670,
+    "n_preselected": 72
+  },
+  "p8_ee_WW_ecm240": {
+    "process": "p8_ee_WW_ecm240",
+    "dir": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_WW_ecm240",
+    "file": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_WW_ecm240/events_000005189.root",
+    "n_entries_total": 100000,
+    "n_read": 5000,
+    "n_with_pair": 52,
+    "n_preselected": 3
+  },
+  "p8_ee_ZZ_ecm240": {
+    "process": "p8_ee_ZZ_ecm240",
+    "dir": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_ZZ_ecm240",
+    "file": "/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/p8_ee_ZZ_ecm240/events_000189367.root",
+    "n_entries_total": 100000,
+    "n_read": 5000,
+    "n_with_pair": 334,
+    "n_preselected": 28
+  }
+}

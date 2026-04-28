@@ -241,3 +241,63 @@ editing STRATEGY.md.
 - Updated `phase1_strategy/outputs/STRATEGY.md` (in place)
 - Updated `COMMITMENTS.md` (in place)
 - 6 commits: 1 per Cat A + 1 for B.1 + 1 for Cat C batch.
+
+## 2026-04-28 Phase 2 exploration executor (session phase2)
+
+### Plan locked
+Plan committed at `phase2_exploration/outputs/plan.md` (commit ce1a3c1).
+14 figures planned; 8 pixi-task scripts to implement; PDF build test
+included.
+
+### Sample inventory
+- **CLD signal EOS**: `…/240gev/ee_mumuH/CLD_o2_v08/rec/00017090/000/`
+  contains 100 EDM4hep ROOT files of ~1.4 GB each
+  (`ee_mumuH_rec_17090_*.root`). One file = 1000 events.
+- **procDict**: `/cvmfs/fcc.cern.ch/FCCDicts/FCCee_procDict_winter2023_IDEA.json`
+  resolved 7/8 Phase-1-listed processes. `p8_ee_ZZ_mumu_ecm240` is
+  absent (already accounted for by [D1] inclusive `p8_ee_ZZ_ecm240`).
+  Cross sections and N_gen recorded in
+  `outputs/procdict_summary.json` and verified against STRATEGY §4.1.
+- **Delphes EOS via xrootd**: not reachable from this AFS host
+  (`fsspec-xrootd` not installed). **However** the
+  `/eos/experiment/fcc/ee/generation/DelphesEvents/winter2023/IDEA/<process>/`
+  paths are reachable via direct filesystem. Background variable slice
+  proceeds.
+
+### CLD signal schema
+- Tree `events` has 1000 entries and 1367 branches.
+- `PandoraPFOs` is the canonical reco-particle collection
+  (`vector<edm4hep::ReconstructedParticleData>` with PDG, energy,
+  momentum.{x,y,z}, charge, mass, ...).
+- `MCParticles` + `_MCParticles_parents` + `_MCParticles_daughters`
+  are present. The MCRecoAssoc collection in this production is
+  `MCTruthRecoLink` (NOT `MCRecoAssociations` — note vs the alias
+  table in `conventions/fcc_ee.md`).
+
+### Pitfall #1 verified — recoil unboost sign [D2]
+On 1000-event slice from `ee_mumuH_rec_17090_1.root`, after preselection
+(2 muons p>20, OS pair via chi^2, m_ll in [86,96], p_Z in [20,70]):
+
+| Variant                  | mode [GeV] | sigma_rms (±1.5 GeV) | sigma_gauss | n_in_window |
+|--------------------------|-----------:|---------------------:|------------:|------------:|
+| no unboost               | 126.25     | 0.76                 | 1.16        | 374 |
+| `unBoostCrossingAngle(PFOs, -0.015f)` (FCCAnalyses default sign — broken) | 125.25     | 0.81                 | **2.04**    | 266 |
+| `unBoostCrossingAngle(PFOs, +0.015f)` ([D2] / jeyserma sign) | **125.25** | **0.69**             | 0.85        | 487 |
+
+The +0.015 variant gives mode = 125.25 GeV (≤ 125.2 GeV target within
+0.5 GeV binning) and sigma_rms = 0.69 GeV ≈ jeyserma's published 0.70 GeV
+core resolution — **pitfall #1 verified**, [D2] is the correct sign.
+The wrong-sign variant has a mode at the same place but a much broader
+core (sigma_gauss = 2.04 GeV vs 0.85 GeV) and far fewer events in the
+window (266 vs 487), confirming the broken peak shape described in
+`prompt.md` §pitfalls.
+
+### Implementation note: Python crossing-angle unboost
+The C++ helper `FCCAnalyses::unBoostCrossingAngle(particles, alpha)` is
+implemented in Python at `phase2_exploration/src/make_variables_cld.py:fcca_unboost`
+as
+  E'  = E*cosh(alpha) - px*sinh(alpha)
+  px' = px*cosh(alpha) - E*sinh(alpha)
+This matches `unBoostCrossingAngle(PFOs, +0.015)` per [D2].
+Phase 3 will use the C++ helper directly via FCCAnalyses; this Python
+implementation is a Phase-2 diagnostic only.
