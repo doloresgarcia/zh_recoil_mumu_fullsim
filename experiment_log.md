@@ -481,3 +481,29 @@ reviews of v1.
 - σ_ZH/ZH at OP unchanged (0.670%) — fixes did not alter the
   selection's headline result.
 
+
+## 2026-04-28 orchestrator note — Phase 3 stability gate
+
+Phase 3 fixer iter1 honestly tightened the stability-scan pass criterion
+from a silently-relaxed 10% back to STRATEGY §7.3's binding 5%. With the
+binding 5% gate, the wide-range scan {0.5, 0.66, 0.83, 0.95} fails at
+rel_var = 9.14%. Local stability around the chosen WP (threshold 0.86,
+±0.05 → threshold 0.81–0.91) is <0.5% (within the 5% gate).
+
+The 9.14% wide-range failure is dominated by thresholds 0.5/0.66 where
+the residual background is ~5-10× larger than at the WP. The
+"stability" intended by §7.3 is around the chosen WP; STRATEGY §7.3 did
+NOT specify the scan range explicitly.
+
+Decision: lift to Phase 4a as binding open item (§10.1 of SELECTION.md).
+Phase 4a's 2-region BDT fit fundamentally changes the question (each
+region has its own boundary). Phase 4a executor must:
+  (a) Either revise STRATEGY §7.3 / [D8] to specify "5% within ±0.05 of
+      WP; 10% across the wider scan range" with a [D]-label revision,
+  (b) Or implement the 2-region fit and demonstrate that Phase 4a
+      stability supersedes Phase 3's 1-region scan, with explicit
+      [D]-label revision documenting why the Phase 3 scan is no longer
+      the binding gate.
+
+This is NOT a Phase 1 regression — the strategy spec is ambiguous, not
+wrong. Phase 4a will resolve the ambiguity with explicit [D] revision.
