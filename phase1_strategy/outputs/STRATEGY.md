@@ -942,22 +942,27 @@ following [Li2025] §7 p. 17–18 and [FCCReport2025] §5.4 p. 47. The procedure
 3. Pass criterion: every observed bias < ±0.68% (the statistical
    uncertainty at √s=240 GeV).
 
-Reference results ([FCCReport2025] Table 12 p. 47, μμ at 240 GeV with 5%
-perturbation): biases for {bb, cc, ss, gg, μμ, ττ, ZZ*, WW*, Zγ,
-γγ, inv} = {−0.01, +0.00, −0.01, −0.01, +0.09, −0.01, +0.34,
+Reference results ([Li2025] Table 2 p. 18, Z(μ⁺μ⁻)H column at √s = 240
+GeV with 5% injected bias): biases for {bb, cc, ss, gg, μμ, ττ, ZZ*,
+WW*, Zγ, γγ, inv} = {−0.01, +0.00, −0.01, +0.00, +0.09, −0.01, +0.34,
 −0.01, +0.36, +0.00, +0.01}%. Maximum is +0.36% on H → Zγ —
-within the 0.68% statistical tolerance. We commit to reproducing
-the same pass/fail pattern at Phase 4a (within ±0.1% absolute on
-each entry for most modes; H → Zγ and H → ZZ* may show slightly
-larger biases on CLD due to leptonic Z decay overlap, per
-[FCCReport2025] §5.4 p. 47). The reference paper's biases for
-H → ZZ* and H → Zγ are both *positive* and similar in magnitude
-(+0.34% and +0.36%, [Li2025] Table 2 p. 18), explained physically
-by the leptonic-Z-from-Higgs overlap. **If our CLD analysis
-observes biases of *opposite sign* for these two decay modes, that
-is a regression trigger** (per Physics F8 / C4): the orchestrator
-will be informed and a Phase 1 regression evaluation initiated
-(per §13 open-issues item 4).
+within the 0.68% statistical tolerance. The companion FCC report
+[FCCReport2025] Table 12 p. 48 lists the same test from the same
+authors and agrees on 9 of 11 entries; the two papers differ at the
+0.01% level on H → ss (Li2025: −0.01; FCC report: +0.00) and on
+H → gg (Li2025: +0.00; FCC report: −0.01). The strategy anchors to
+[Li2025] Tbl 2 p. 18 because Li2025 is the published numerical-target
+reference (§3.2). We commit to reproducing the same pass/fail pattern
+at Phase 4a (within ±0.1% absolute on each entry for most modes;
+H → Zγ and H → ZZ* may show slightly larger biases on CLD due to
+leptonic Z decay overlap, per [FCCReport2025] §5.4 p. 47). The
+reference paper's biases for H → ZZ* and H → Zγ are both *positive*
+and similar in magnitude (+0.34% and +0.36%, [Li2025] Table 2 p. 18),
+explained physically by the leptonic-Z-from-Higgs overlap. **If our
+CLD analysis observes biases of *opposite sign* for these two decay
+modes, that is a regression trigger** (per Physics F8 / C4): the
+orchestrator will be informed and a Phase 1 regression evaluation
+initiated (per §13 open-issues item 4).
 
 **Optional Phase 4 stretch test (per Constructive B1 / C15).**
 If Phase 4a runs to schedule, the executor may additionally run
@@ -1008,7 +1013,8 @@ Phase 1 flagship-figures requirement):
 Auxiliary figure (also in the AN, not flagship):
 
 - **F8 — Bias test result.** Bias on σ_ZH vs decay mode for the
-  5% perturbation. Analogue: [FCCReport2025] Tables 12-13 p. 47.
+  5% perturbation. Analogue: [Li2025] Table 2 p. 18 (also
+  [FCCReport2025] Tables 12-13 p. 48).
 
 **Draft AN-grade captions (2-5 sentences each, per Constructive C2 /
 C7; locked at Phase 5).**
