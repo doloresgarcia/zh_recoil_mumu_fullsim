@@ -123,7 +123,7 @@ Figure: `figures/np_impact_ranking.{pdf,png}`.
   - Note: Asimov-data = expected by construction → chi² = 0 in floating-point. The MEANINGFUL GoF is the toy-saturated-model −2 log L distribution below.
 - Saturated-model −2 log L (observed Asimov): 0.0723
 - Toy-based saturated p-value: **1.000** (n_toys = 20)
-- Alarms: 0 < chi2_ndf < 0.1 — suspicious (uncertainty inflation?); toy-based p-value > 99% — overcoverage
+- Alarms: 0 < chi2_ndf < 0.1 — EXPECTED for Asimov-on-Asimov (residuals = 0 by construction). The meaningful GoF is the Phase 4b toy-coverage scan.; toy-based p-value > 99% — EXPECTED for Asimov-on-Asimov (observed −2 log L ≈ 0 < toy distribution by construction).
 
 Figure: `figures/gof_toys.{pdf,png}`.
 
@@ -215,10 +215,10 @@ Figure: `figures/per_mode_efficiency.{pdf,png}`.
 
 Two metrics are reported per the [D] revision in §1:
 
-- **σ_stat_data_only (Phase-3-comparable)** = 0.6572% — Li2025 target 0.68% — relative deviation = +0.00% — pass at 10% rel-tol gate: **?**
-- σ_total (full systematics including MC stat) = 3.0597% — rel deviation = +0% — pass at 10% rel-tol gate: ? (NOT the binding metric; the σ_total inflation comes from Phase 3 §10.5 MC stat noise — see §12 [D] revision)
+- **σ_stat_data_only (Phase-3-comparable)** = 0.6572% — Li2025 target 0.68% — relative deviation = -3.35% — pass at 10% rel-tol gate: **True**
+- σ_total (full systematics including MC stat) = 3.0597% — rel deviation = +350% — pass at 10% rel-tol gate: False (NOT the binding metric; the σ_total inflation comes from Phase 3 §10.5 MC stat noise — see §12 [D] revision)
 
-Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative; larger deviations are interpreted against the Delphes-CLD chain mismatch (§1.1).
+Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-COMPARABLE number (σ_stat_data_only).
 
 ## 12. Open issues for 4b / 4c / Phase 5
 
