@@ -1665,6 +1665,9 @@ Numbers from `outputs/dual_sim_resolution.json`. {#tbl:dual_sim_resolution}
 
 ![Recoil-mass zoom in [122, 128] GeV (post-BDT) with the Gaussian fit in [123, 127] GeV overlaid for each chain. The fitted core widths are σ_core(CLD) = 0.789 ± 0.015 GeV and σ_core(Delphes) = 0.550 ± 0.018 GeV; values annotated in the legend (see @tbl:dual_sim_resolution).](figures/dual_sim/D08_recoil_resolution.pdf){#fig:dual_d08}
 
+<!-- FLAGSHIP -->
+![Recoil-mass distribution at $\sqrt{s} = 240$ GeV in the $Z\to\mu^{+}\mu^{-}$ channel, full preselection (post p_Z, pre m_recoil cut), 0.1 GeV binning, normalised to 10.8 ab$^{-1}$. **Left:** Delphes IDEA winter-2023 fast-simulation signal (red unfilled line) on top of the Delphes background stack. **Right:** CLD `_o2_v08` full-simulation signal (red unfilled line) on top of the same Delphes background stack (no CLD background samples are produced, see [A1] / [A2] in §1.1). The CLD signal peak is visibly broader than the Delphes signal peak, consistent with σ_core (CLD) = 0.789 GeV vs σ_core (Delphes) = 0.550 GeV (@tbl:dual_sim_resolution). Background-stack 0.1 GeV bin-to-bin fluctuations reflect the partial-fraction Delphes background MC sampling (5% for WW, 2% for ZZ / Z(γ*) / rare); these are absorbed by the per-bin Barlow-Beeston-lite mcstat NPs in the binding 1 GeV fit (§7) and motivate the Phase 4c histmaker re-run with the larger Delphes BG fractions ([D8'] revision). The plot reproduces the layout of jeyserma's reference FCC-ee plot, providing a direct visual cross-check on chain-by-chain shape.](figures/dual_sim/D09_recoil_dual_panel_stack.pdf){#fig:dual_d09}
+
 ### Commentary
 
 CLD `_o2_v08` shows a 1.43× wider recoil-mass core resolution than
