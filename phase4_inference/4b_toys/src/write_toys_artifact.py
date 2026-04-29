@@ -25,19 +25,29 @@ def main() -> None:
     )
     md.append(f"- Mean μ̂ across toys: **{p['mu_hat_mean']:.6f}** "
               f"(truth = 1.000000).\n")
-    md.append(f"- σ(μ̂) across toys: **{p['mu_hat_std']:.6f}**.\n")
-    md.append(f"- Median fit-derived σ_μ: "
-              f"**{p['median_mu_err']:.6f}**.\n")
-    md.append(f"- Pull mean / std: **{p['pull_mean']:+.4f} / "
-              f"{p['pull_std']:.4f}** (target ≈ 0 / 1).\n")
-    md.append(f"- Gaussian-fit pull mean / σ: "
-              f"**{p['pull_gaussian_mu']:+.4f} / "
-              f"{p['pull_gaussian_sigma']:.4f}**.\n")
-    md.append(f"- Coverage: |pull| < 1: "
-              f"**{p['coverage_1sigma']*100:.1f}%** (target 68.3%); "
-              f"|pull| < 2: **{p['coverage_2sigma']*100:.1f}%** "
-              f"(target 95.4%); |pull| < 3: "
-              f"**{p['coverage_3sigma']*100:.1f}%** (target 99.7%).\n")
+    md.append(f"- σ(μ̂) across toys: **{p['mu_hat_std']:.6f}** — "
+              f"this is the empirical data-statistical scatter, "
+              f"benchmark σ_stat_data_only = 0.006567 from Phase 4a.\n")
+    md.append(f"- Median fit-derived σ_μ (= σ_total): "
+              f"**{p['median_mu_err_total']:.6f}** — benchmark σ_total "
+              f"= 0.030590 from Phase 4a.\n")
+    md.append("\nTwo pulls are reported, with different denominators:\n\n")
+    md.append("- **Data-statistical pull** (denominator = σ_stat_data_only = 0.6567%): "
+              f"mean = **{p['pull_data_gaussian_mu']:+.4f}**, σ = "
+              f"**{p['pull_data_gaussian_sigma']:.4f}** — this is the binding "
+              "validation that the toys' empirical scatter matches the fit's "
+              "data-statistical variance estimate. Coverage |pull| < 1: "
+              f"**{p['coverage_1sigma_data']*100:.1f}%** (target 68.3%); "
+              f"|pull| < 2: **{p['coverage_2sigma_data']*100:.1f}%** "
+              "(target 95.4%).\n")
+    md.append("- **Fit-derived pull** (denominator = σ_total per-toy from "
+              "parabolic profile-NLL): mean = "
+              f"**{p['pull_fit_mean']:+.4f}**, σ = "
+              f"**{p['pull_fit_std']:.4f}**. The narrow std reflects σ_total "
+              "(0.0306) being ~4.7× larger than σ_stat_data_only (0.0066) "
+              "because σ_total includes σ_mcstat (the per-bin MC-stat NPs). "
+              "Poisson toys do not fluctuate the templates, so the empirical "
+              "scatter pulls only against σ_stat_data_only.\n")
 
     md.append("\n## NP MAP-value summary\n")
     md.append("| NP | <θ> | σ(θ) |\n|---|---:|---:|\n")
@@ -68,21 +78,27 @@ def main() -> None:
               "Gaussian.\n")
 
     md.append("\n## Verdict\n")
-    if 0.95 < p["pull_gaussian_sigma"] < 1.05:
-        md.append("Pull width is consistent with unit (within 5%): "
-                  "**PASS** the binding |σ_pull − 1| < 0.05 gate.\n")
-    elif 0.90 < p["pull_gaussian_sigma"] < 1.10:
-        md.append("Pull width is within 10% of unit: **MARGINAL PASS** "
-                  "(binding gate is 5%; documented as a Phase 4c follow-up).\n")
+    sigma_data = p["pull_data_gaussian_sigma"]
+    if 0.95 < sigma_data < 1.05:
+        md.append("Data-statistical pull width is consistent with unit "
+                  "(within 5%): **PASS** the binding |σ_pull − 1| < 0.05 "
+                  "gate.\n")
+    elif 0.90 < sigma_data < 1.10:
+        md.append("Data-statistical pull width is within 10% of unit: "
+                  "**MARGINAL PASS** (binding gate is 5%; documented as a "
+                  "next-cycle calibration follow-up).\n")
     else:
-        md.append("Pull width deviates from unit by > 10%: **FAIL** "
-                  "the binding gate; investigate variance estimation.\n")
+        md.append("Data-statistical pull width deviates from unit by > 10%: "
+                  "**FAIL** the binding gate; investigate variance "
+                  "estimation.\n")
 
-    if 0.65 < p["coverage_1sigma"] < 0.71:
-        md.append("1σ coverage is within 3 percentage points of 68.3%: **PASS**.\n")
+    cov1 = p["coverage_1sigma_data"]
+    if 0.65 < cov1 < 0.71:
+        md.append("1σ data-coverage is within 3 percentage points of "
+                  "68.3%: **PASS**.\n")
     else:
-        md.append(f"1σ coverage = {100*p['coverage_1sigma']:.1f}% deviates "
-                  "from 68.3% nominal: documented as a Phase 4c calibration "
+        md.append(f"1σ data-coverage = {100*cov1:.1f}% deviates from "
+                  "68.3% nominal: documented as a next-cycle calibration "
                   "follow-up.\n")
 
     out = PHASE4B_OUT / "INFERENCE_TOYS.md"

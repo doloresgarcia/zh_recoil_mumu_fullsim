@@ -1,7 +1,18 @@
 """Generate Poisson toys from the nominal Phase 4a workspace.
 
 Each toy is an array of per-bin observed counts drawn from
-Poisson(model_expected_at_nominal_NPs).
+Poisson(model_expected_at_nominal_NPs). Optionally, the per-bin
+expected yields are themselves jittered by the per-bin BB-lite sigma
+to reproduce the MC-statistical noise component (the "full toy"
+that pulls under both data Poisson AND template variation).
+
+For Phase 4b we generate Poisson-only toys: the empirical scatter
+across these toys is the data-statistical scatter (σ_stat_data_only),
+not σ_total. This is the relevant validation: it confirms the fit
+correctly recovers the data-only variance. The full-template-variation
+toy (which would pull σ_total) requires sampling the per-bin yields
+under their BB-lite priors, an operation pyhf does not support
+natively. See INFERENCE_TOYS.md for the methodology discussion.
 
 Usage:
     pixi run p4b-toys-gen          # default: 1000 toys

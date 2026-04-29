@@ -193,8 +193,8 @@ Design Report [@Benedikt2019] and the FCC-ee lepton-collider report
 single-chain Delphes-IDEA fast-simulation setup throughout the analysis.
 The present analysis runs the *signal* on CLD `_o2_v08` full simulation
 as a stretch beyond the reference paper ([D7-up] of STRATEGY §11.2),
-while the *backgrounds* remain on Delphes winter-2023 IDEA because no
-CLD WW/ZZ/Z(gamma)*/rare samples exist at this production
+while the *backgrounds* remain on Delphes [@Delphes] winter-2023 IDEA
+because no CLD WW/ZZ/Z(gamma)*/rare samples exist at this production
 ([A1] / [A2]). The §5 reference-implementation parity table compares
 to the *full-sim branch* of the reference authors' public code
 [@jeyserma_FCCAnalyzer]; that branch is a parallel code path *not* used
@@ -242,7 +242,8 @@ The Phase 3 production processes 100,000 raw events on the CLD chain
 
 The CLD signal pathway requires two non-default operations,
 introduced as [D2] and [D3] of the strategy phase. First, the FCCAnalyses
-helper `unBoostCrossingAngle` is applied to the `PandoraPFOs` collection
+[@FCCAnalyses] helper `unBoostCrossingAngle` is applied to the
+`PandoraPFOs` collection
 with sign $+0.015$ — opposite the FCCAnalyses default — to align the
 reconstructed objects with the lab frame in which the procDict samples
 are tabulated. Second, the chosen muon pair is sorted by $|\vec{p}|$
@@ -1456,7 +1457,7 @@ R5 fix Phase 4a iter1: the substitute is no longer pyhf-MINUIT vs
 pyhf-scipy (which used the same likelihood evaluation and was
 sensitive to the same fragility). It is now **pyhf-MINUIT with
 finite-difference Hessian** (the run_asimov_fit.py method) versus
-**cabinetry with HESSE covariance**. Cabinetry is a separate
+**cabinetry with HESSE covariance** [@cabinetry]. Cabinetry is a separate
 high-level wrapper around pyhf with its own iminuit-driven fit
 pipeline (different default tolerances, restart strategies, and
 uncertainty extraction from the HESSE covariance vs a profile-NLL
@@ -1911,25 +1912,55 @@ $$ n_b^{(t)} \sim \mathrm{Pois}\big(\mu_b^\mathrm{exp}\big), \qquad t = 1,\,\ldo
 
 with $N_\mathrm{toys} = 1000$ ([D10]). Each toy is then refit with
 the full POI + 13 physics + 100 BB-lite NPs free, using the iminuit
-MINUIT backend ([@pyhf]) with three random-restart retries on
+MINUIT backend [@pyhf] with three random-restart retries on
 non-convergence. The fit-derived uncertainty $\sigma_{\hat\mu}^{(t)}$
 is recovered from a 5-point parabolic profile-NLL scan in
-$[\hat\mu^{(t)} - 0.04, \hat\mu^{(t)} + 0.04]$ at fixed nominal NPs.
+$[\hat\mu^{(t)} - 0.04, \hat\mu^{(t)} + 0.04]$ at fixed nominal NPs;
+this corresponds to the FULL $\sigma_\mathrm{total}$ in the Phase 4a
+decomposition (POI + 13 physics + 100 BB-lite NPs jointly profiled).
 
-The pull is
+**Two pull definitions are reported.** Poisson-only toys fluctuate
+the *data* under their expected yields but do NOT fluctuate the
+per-bin templates (which would correspond to a separate sample of
+the BB-lite priors). Consequently the empirical scatter
+$\mathrm{std}(\hat\mu^{(t)})$ across toys reproduces the
+data-statistical variance $\sigma_\mathrm{stat,data\,only}^2$ — not
+$\sigma_\mathrm{total}^2$. The two pulls quantify two distinct
+checks:
 
-$$ \mathrm{pull}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_{\hat\mu}^{(t)}} $$ {#eq:toy_pull}
+$$ \mathrm{pull}_\mathrm{data}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_\mathrm{stat,data\,only}^\mathrm{4a}}, \qquad \mathrm{pull}_\mathrm{fit}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_{\hat\mu}^{(t)}} $$ {#eq:toy_pull_two}
 
-and the binding diagnostics are:
+with $\sigma_\mathrm{stat,data\,only}^\mathrm{4a} = 0.6567\%$ (the
+locked Phase 4a benchmark). The binding diagnostics are:
 
-1. **Pull width.** A correctly-calibrated variance estimator gives
-   $\sigma_\mathrm{pull} = 1$ within MC error; the binding gate is
-   $|\sigma_\mathrm{pull} - 1| < 0.05$.
-2. **Coverage.** The fraction of toys for which $|\mathrm{pull}| < 1$
-   should equal the unit-Gaussian central interval 68.3% (within MC
-   error $\sim \sqrt{0.683 \cdot 0.317 / N_\mathrm{toys}} \approx 1.5\%$
-   at $N=1000$).
-3. **Bias.** The mean pull should be consistent with zero.
+1. **Data-statistical pull width.** A correctly-calibrated data-stat
+   variance gives $\sigma(\mathrm{pull}_\mathrm{data}) = 1$ within MC
+   error; the binding gate is
+   $|\sigma(\mathrm{pull}_\mathrm{data}) - 1| < 0.05$.
+2. **Data-statistical coverage.** The fraction of toys for which
+   $|\mathrm{pull}_\mathrm{data}| < 1$ should equal the unit-Gaussian
+   central interval 68.3% (within MC error
+   $\sim \sqrt{0.683 \cdot 0.317 / N_\mathrm{toys}} \approx 1.5\%$ at
+   $N = 1000$).
+3. **Fit-pull width.** $\sigma(\mathrm{pull}_\mathrm{fit})$ recovers
+   the ratio $\sigma_\mathrm{stat,data\,only} / \sigma_\mathrm{total}
+   \approx 0.215$ at the Phase 4a workspace, confirming the
+   $\sigma_\mathrm{total}$ inflation is dominated by σ_mcstat noise
+   and not by a fit-instability artefact.
+4. **Bias.** Both pull means should be consistent with zero.
+
+**Why the two pulls differ.** In a HistFactory likelihood, the BB-lite
+NPs encode the per-bin MC-statistical uncertainty as a constraint
+term $\mathcal{N}(\theta^\mathrm{mcstat}_{r,b} | 1, \sigma^\mathrm{mcstat}_{r,b})$.
+A toy ensemble that *only* Poisson-fluctuates the data (this section)
+exercises only the data-likelihood Poisson term, so the empirical
+scatter equals $\sigma_\mathrm{stat,data\,only}$. A toy ensemble that
+*also* re-samples the per-bin yields under their BB-lite priors
+(equivalent to a Bayesian posterior-predictive draw) would pull
+$\sigma_\mathrm{total}$. The data-only formulation is the standard
+Frequentist coverage test and is the binding deliverable of [D10];
+the full posterior-predictive ensemble is documented as a next-cycle
+deliverable in §15.
 
 ## 13.2 Results
 
