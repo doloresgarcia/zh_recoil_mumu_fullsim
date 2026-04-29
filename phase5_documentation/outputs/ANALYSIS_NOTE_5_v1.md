@@ -411,7 +411,7 @@ Three kinematic windows are applied before the BDT:
   N-1 plot P09c.
 
 The N-1 distributions for these three cuts are shown in
-@fig:p09abc.
+@fig:p09a.
 
 <!-- COMPOSE: 1x3 grid -->
 ![N-1 distribution for the $m_{\mu\mu}$ cut. The grey vertical band marks the $[86,96]$ GeV selection window; the signal (red) peaks on the $Z$ resonance inside the window while the $Z(\gamma^{*})$ continuum and the $\gamma\gamma\to\mu\mu$ component dominate outside. The cut preserves $> 95\%$ of on-resonance signal at this stage of the cutflow.](figures/P09a_n_minus_1_m_mumu.pdf){#fig:p09a}
@@ -492,7 +492,7 @@ depth 3, subsample 0.5, min_child_weight 10, gamma 3, colsample_bytree
 training uses a 50/50 train/test split with sample-balancing weights
 (signal weight = 1.0 per event; background weight = $w_\mathrm{event}
 \times (n_\mathrm{sig} / \sum w_\mathrm{bg})$) and yields the
-performance summarised in @fig:p04abc, which forms the central
+performance summarised in @fig:p04, which forms the central
 diagnostic triplet for the classifier:
 
 <!-- COMPOSE: 1x3 grid -->
@@ -902,7 +902,7 @@ double-count the POI.
 $\theta_\mathrm{ZZ} = +0.003$, $\theta_\mathrm{WW} = -0.004$,
 $\theta_\mathrm{Rare} = +0.007$ — all within $0.1\sigma$ of zero,
 consistent with the 2-region BDT fit's expected in-fit constraint. The
-per-process bin-by-bin impacts are shown in @fig:impact_norms_grid.
+per-process bin-by-bin impacts are shown in @fig:impact_norm_zmumu.
 
 <!-- COMPOSE: 2x2 grid -->
 ![Bin-by-bin shape impact of `norm_Zmumu` in the high-MVA region. The 1% prior is a flat shape — the $\hat\mu$ impact comes through the joint constraint with the recoil-mass shape and the low-MVA control region.](figures/impact_norm_Zmumu.pdf){#fig:impact_norm_zmumu}
@@ -1280,7 +1280,7 @@ NPs combined contribute $\sqrt{0.420^2 + 0.235^2}\% = 0.481\%$.
 
 ## 7.3 Post-fit recoil mass
 
-@fig:postfit shows the Asimov-fit post-fit $m_\mathrm{recoil}$
+@fig:postfit_high shows the Asimov-fit post-fit $m_\mathrm{recoil}$
 distributions in the two BDT regions, with the fitted signal
 (red) overlaid on the stacked backgrounds and the data (Asimov
 pseudo-data, black points) superimposed. The fit residuals (lower
