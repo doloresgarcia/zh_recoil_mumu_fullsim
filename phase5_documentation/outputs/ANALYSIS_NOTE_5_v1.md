@@ -122,7 +122,7 @@ abstract: |
   at Phase 4a; per-toy refit reserved for Phase 4b ≥500 toys).
 - R11–R14: NP_LABELS map; ratio-tick collision fixed; outlier
   clipping; validation_target legend moved to lower right.
-- R15: replaced [@SELECTION] / [@STRATEGY] BibTeX keys with bare
+- R15: replaced `SELECTION.md` / `STRATEGY.md` BibTeX keys with bare
   text references.
 - R16–R19: BibTeX corrections — Li2025 first author Yifan→Ang Li;
   Yan2016 author list per CrossRef; KKMC entry replaced with the
@@ -221,7 +221,7 @@ GeV, and the background samples are drawn from the Delphes winter-2023
 IDEA fast-simulation production at the same centre-of-mass energy.
 This dual-chain configuration is documented as constraint [A1] / [A2]
 of @sec:samples_caveat: the CLD production at this snapshot does not
-include WW, ZZ, Z(γ\*) or rare backgrounds, so they are taken from the
+include WW, ZZ, Z(γ*) or rare backgrounds, so they are taken from the
 Delphes IDEA samples, while the signal is run on CLD as a stretch
 beyond the [@Li2025] reference baseline.
 
@@ -262,21 +262,21 @@ this analysis and the published numbers directly.
 ## 2.2 Background samples
 
 The seven-process Delphes background suite consists of $e^+e^- \to W^+W^-$
-(WW), $e^+e^- \to ZZ$ (ZZ), and the dominant $Z(\gamma^\*)$-induced
-contributions: the resonant $Z/\gamma^\* \to \mu\mu$ continuum,
-$Z/\gamma^\* \to \tau\tau$ with leptonic $\tau$ decays, the
+(WW), $e^+e^- \to ZZ$ (ZZ), and the dominant $Z(\gamma^{*})$-induced
+contributions: the resonant $Z/\gamma^{*} \to \mu\mu$ continuum,
+$Z/\gamma^{*} \to \tau\tau$ with leptonic $\tau$ decays, the
 $\gamma\gamma$-fusion $\gamma\gamma \to \mu\mu$ component, and the two
 single-W rare topologies $e\gamma \to e Z(\to\mu\mu)$ and
 $\gamma e \to e Z(\to\mu\mu)$. Cross sections are taken from the same
 procDict as the signal. The WW process uses PYTHIA 8 internally with
-RACOONWW-level NLO EW corrections [@Denner2003]; the $Z(\gamma^\*)$
+RACOONWW-level NLO EW corrections [@Denner2003]; the $Z(\gamma^{*})$
 processes use Whizard-3 with KKMC tau decays [@KKMC] for the $\tau\tau$
 final state.
 
 Because Delphes runs are I/O bound at full statistics, the WW process is
 processed at fraction 0.005 (1.9 M raw events of the available $\sim$ 380 M)
-and the four mid-statistics processes (ZZ, $Z/\gamma^\* \to \mu\mu$,
-$Z/\gamma^\* \to \tau\tau$, $\gamma\gamma\to\mu\mu$) at fraction 0.02. The
+and the four mid-statistics processes (ZZ, $Z/\gamma^{*} \to \mu\mu$,
+$Z/\gamma^{*} \to \tau\tau$, $\gamma\gamma\to\mu\mu$) at fraction 0.02. The
 two rare $eZ$ processes are processed at fraction 1.0. The Phase 3
 strategy decision (CONFIDENCE: MEDIUM, flagged) is that the Asimov-fit
 precision depends on the *weighted* yield $\sigma \times L$, which is
@@ -356,7 +356,7 @@ and the [D3] $|\vec{p}|$-descending sort of the chosen muon pair
 but is *not* used in selection or in the BDT input set, in order
 to preserve the model independence of the recoil-mass-only
 extraction. Phase 2 §5.5 quantified the cost: the
-$Z(\gamma^\*)\to\mu\mu$ AUC drops from 0.995 *with*
+$Z(\gamma^{*})\to\mu\mu$ AUC drops from 0.995 *with*
 $\cos\theta_\mathrm{miss}$ to 0.887 *without*, and the BDT (operating
 on the remaining 9 inputs) is asked to recover the lost
 discrimination through the joint information of the lepton kinematics.
@@ -396,7 +396,7 @@ Three kinematic windows are applied before the BDT:
 
 - **Dimuon mass:** $86 < m_{\mu\mu} < 96$ GeV. The 5 GeV window around the
   $Z$ pole is wide enough to retain the Breit-Wigner core
-  ($\Gamma_Z \simeq 2.5$ GeV) without admitting the $Z(\gamma^\*)$
+  ($\Gamma_Z \simeq 2.5$ GeV) without admitting the $Z(\gamma^{*})$
   continuum. Phase 3 N-1 plot P09a confirms the cut preserves $> 95\%$
   of the on-resonance signal.
 - **Dimuon momentum:** $20 < p_Z < 70$ GeV. The kinematic edge for ZH
@@ -413,11 +413,11 @@ The N-1 distributions for these three cuts are shown in
 @fig:p09abc.
 
 <!-- COMPOSE: 1x3 grid -->
-![N-1 distribution for the $m_{\mu\mu}$ cut. The grey vertical band marks the $[86,96]$ GeV selection window; the signal (red) peaks on the $Z$ resonance inside the window while the $Z(\gamma^\*)$ continuum and the $\gamma\gamma\to\mu\mu$ component dominate outside. The cut preserves $> 95\%$ of on-resonance signal at this stage of the cutflow.](figures/P09a_n_minus_1_m_mumu.pdf){#fig:p09a}
+![N-1 distribution for the $m_{\mu\mu}$ cut. The grey vertical band marks the $[86,96]$ GeV selection window; the signal (red) peaks on the $Z$ resonance inside the window while the $Z(\gamma^{*})$ continuum and the $\gamma\gamma\to\mu\mu$ component dominate outside. The cut preserves $> 95\%$ of on-resonance signal at this stage of the cutflow.](figures/P09a_n_minus_1_m_mumu.pdf){#fig:p09a}
 
-![N-1 distribution for the $p_Z$ cut. The grey vertical band marks the $[20,70]$ GeV selection window; the signal (red) shows the kinematic edge at $p_Z \approx 51$ GeV, while $Z(\gamma^\*)\to\mu\mu$ piles up at $\approx 80\text{-}100$ GeV outside the window. The cut preserves the signal edge while rejecting the high-$p_Z$ Z tail.](figures/P09b_n_minus_1_p_Z.pdf){#fig:p09b}
+![N-1 distribution for the $p_Z$ cut. The grey vertical band marks the $[20,70]$ GeV selection window; the signal (red) shows the kinematic edge at $p_Z \approx 51$ GeV, while $Z(\gamma^{*})\to\mu\mu$ piles up at $\approx 80\text{-}100$ GeV outside the window. The cut preserves the signal edge while rejecting the high-$p_Z$ Z tail.](figures/P09b_n_minus_1_p_Z.pdf){#fig:p09b}
 
-![N-1 distribution for the $m_\mathrm{recoil}$ cut. The grey vertical band marks the $[120,140]$ GeV cut-based selection window (Approach A); the binned-likelihood fit uses the wider $[100,150]$ GeV window. The Higgs peak at 125 GeV is clearly resolved against a smoothly-falling $Z(\gamma^\*)$ tail.](figures/P09c_n_minus_1_m_recoil.pdf){#fig:p09c}
+![N-1 distribution for the $m_\mathrm{recoil}$ cut. The grey vertical band marks the $[120,140]$ GeV cut-based selection window (Approach A); the binned-likelihood fit uses the wider $[100,150]$ GeV window. The Higgs peak at 125 GeV is clearly resolved against a smoothly-falling $Z(\gamma^{*})$ tail.](figures/P09c_n_minus_1_m_recoil.pdf){#fig:p09c}
 
 ## 3.4 Cutflow
 
@@ -425,7 +425,7 @@ The N-1 distributions for these three cuts are shown in
 scaled to $L = 10.8\,\mathrm{ab}^{-1}$. The cutflow is monotonic
 non-increasing on every process, and the Phase 3 reference cross-check
 against [@FCCReport2025] Tbl 3 p. 19 confirms agreement within $< 8\%$
-on every component (signal 1.012; WW 0.989; ZZ 1.000; $Z/\gamma^\* \to \mu\mu$
+on every component (signal 1.012; WW 0.989; ZZ 1.000; $Z/\gamma^{*} \to \mu\mu$
 0.963; rare 1.078) — a tighter tolerance than the binding $\pm 20\%$
 gate.
 
@@ -442,7 +442,7 @@ gate.
 : Per-process cutflow, weighted to $L = 10.8\,\mathrm{ab}^{-1}$. Every row
 is monotonically non-increasing. The post-selection signal
 yield (53,758) agrees with [@FCCReport2025] Tbl 3 (53,100) at 1.2%; the
-WW, ZZ, $Z(\gamma^\*)$, and rare components agree at $\leq 7.8\%$. {#tbl:cutflow}
+WW, ZZ, $Z(\gamma^{*})$, and rare components agree at $\leq 7.8\%$. {#tbl:cutflow}
 
 The waterfall view of the cutflow appears in @fig:p10.
 
@@ -452,14 +452,14 @@ The pre-fit recoil-mass stack at preselection is shown in @fig:p01;
 this is the input to the BDT discrimination and to the binned
 likelihood downstream.
 
-![Recoil mass $m_\mathrm{recoil}$ at preselection, stacked across the seven Delphes backgrounds and overlaid with the CLD ZH signal (red). All components are scaled to $L = 10.8\,\mathrm{ab}^{-1}$. The signal peak at $m_\mathrm{recoil} \approx 125$ GeV sits on a smooth $Z(\gamma^\*)\to\mu\mu$ background; the wider $[100,150]$ GeV range is the binned-likelihood fit window. This is the headline observable of the analysis.](figures/P01_m_recoil_stack.pdf){#fig:p01}
+![Recoil mass $m_\mathrm{recoil}$ at preselection, stacked across the seven Delphes backgrounds and overlaid with the CLD ZH signal (red). All components are scaled to $L = 10.8\,\mathrm{ab}^{-1}$. The signal peak at $m_\mathrm{recoil} \approx 125$ GeV sits on a smooth $Z(\gamma^{*})\to\mu\mu$ background; the wider $[100,150]$ GeV range is the binned-likelihood fit window. This is the headline observable of the analysis.](figures/P01_m_recoil_stack.pdf){#fig:p01}
 
 The dimuon-mass stack and the dimuon-momentum stack at preselection
 are shown in @fig:p02 and @fig:p03 respectively.
 
 ![Dimuon mass $m_{\mu\mu}$ at preselection (post $p_Z$ cut). The Z peak at 91.2 GeV dominates the stacked distribution; the residual non-Z component (WW, $\tau\tau$) is an order of magnitude smaller. The pre-cut window $[86,96]$ GeV preserves $> 95\%$ of the on-resonance signal.](figures/P02_m_mumu_stack.pdf){#fig:p02}
 
-![Dimuon momentum $p_Z$ at preselection (post $m_{\mu\mu}$ cut, pre $p_Z$ cut). The recoil-against-Higgs kinematic edge at $p_Z \approx 51$ GeV is visible in the signal (red); the $Z(\gamma^\*)\to\mu\mu$ background extends well beyond the $[20,70]$ GeV preselection window.](figures/P03_p_Z_stack.pdf){#fig:p03}
+![Dimuon momentum $p_Z$ at preselection (post $m_{\mu\mu}$ cut, pre $p_Z$ cut). The recoil-against-Higgs kinematic edge at $p_Z \approx 51$ GeV is visible in the signal (red); the $Z(\gamma^{*})\to\mu\mu$ background extends well beyond the $[20,70]$ GeV preselection window.](figures/P03_p_Z_stack.pdf){#fig:p03}
 
 ## 3.5 BDT classifier
 
@@ -626,7 +626,7 @@ matches the [@Li2025] §5.2 reference choice.
 Two BDT regions are used — `low_mva` (BDT score $\leq 0.86$,
 control region) and `high_mva` (BDT score $> 0.86$, signal region).
 The total fit binning is therefore $50 \times 2 = 100$ bins (per
-@asimov_fit_results.json `n_bins`). The 2-region structure provides
+`asimov_fit_results.json:n_bins`). The 2-region structure provides
 the in-fit constraint on the per-process background normalisations: the
 low-MVA region is dominated by the Delphes backgrounds (signal
 fraction $\approx 9\%$) while the high-MVA region is signal-dominated
@@ -636,7 +636,7 @@ each `norm_<process>` NP propagates back to the high-MVA fit.
 The per-channel sample yields (model summary, written by the
 executor's `build_workspace.py`) are tabulated in @tbl:channel_yields.
 
-| Channel | ZH | WW | ZZ | $Z(\gamma^\*)\to\mu\mu$ | Rare | Total |
+| Channel | ZH | WW | ZZ | $Z(\gamma^{*})\to\mu\mu$ | Rare | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | `low_mva` | 10,290.4 | 22,612.5 | 18,945.7 | 58,304.5 | 10,982.9 | 121,135.9 |
 | `high_mva` | 41,793.7 | 7,475.2 | 10,824.4 | 20,663.6 | 5,344.9 | 86,101.7 |
@@ -648,7 +648,7 @@ the in-fit constraint on the per-process background normalisations. {#tbl:channe
 
 ## 5.3 Parameters
 
-The total parameter count is **114** ([@asimov_fit_results.json `n_pars`]),
+The total parameter count is **114** (`asimov_fit_results.json:n_pars`),
 comprising:
 
 - **1 parameter of interest** — the ZH signal strength $\mu$, free
@@ -692,7 +692,7 @@ for $\sigma_\mu$). A pyhf-MINUIT cross-check is documented in §[9.3].
 
 The Asimov pseudo-data is generated from the model at $\vec\theta = 0$,
 $\mu = 1$ — i.e. the expected yields under the nominal MC. The fit
-recovers $\hat\mu = 0.999918$ ([@asimov_fit_results.json `mu_hat`]),
+recovers $\hat\mu = 0.999918$ (`asimov_fit_results.json:mu_hat`),
 within $1.2 \times 10^{-4}$ of the Asimov truth. The residual
 deviation is the optimiser's gradient-stopping tolerance and is
 inconsequential to the result.
@@ -703,23 +703,23 @@ Three statistical-uncertainty figures are quoted, all reported by the
 executor's fit:
 
 - $\sigma_\mathrm{total} = 3.0590\%$
-  ([@asimov_fit_results.json `sigma_total`]) — the headline number with
+  (`asimov_fit_results.json:sigma_total`) — the headline number with
   all NPs (physics + BB-lite) free.
 - $\sigma_\mathrm{stat} = 2.9789\%$
-  ([@asimov_fit_results.json `sigma_stat`]) — the fit with physics NPs
+  (`asimov_fit_results.json:sigma_stat`) — the fit with physics NPs
   *fixed* at their MAP values and BB-lite NPs free.
 - $\sigma_\mathrm{stat,data\,only} = 0.6567\%$
-  ([@asimov_fit_results.json `sigma_stat_data_only`]) — the fit with
+  (`asimov_fit_results.json:sigma_stat_data_only`) — the fit with
   *both* physics and BB-lite NPs fixed; this is the Phase-3-comparable
   number that pyhf produces when the workspace is reduced to
   data-driven Poisson statistics only.
 
 The implied $\sigma_\mathrm{mcstat} = 2.9056\%$
-([@asimov_fit_results.json `sigma_mcstat`]) is the quadrature
+(`asimov_fit_results.json:sigma_mcstat`) is the quadrature
 contribution of the BB-lite NPs alone, recovered from
 $\sigma_\mathrm{stat}^2 = \sigma_\mathrm{stat,data\,only}^2 + \sigma_\mathrm{mcstat}^2$.
 Likewise, $\sigma_\mathrm{syst} = 0.6956\%$
-([@asimov_fit_results.json `sigma_syst`]) is recovered from
+(`asimov_fit_results.json:sigma_syst`) is recovered from
 $\sigma_\mathrm{syst}^2 = \sigma_\mathrm{total}^2 - \sigma_\mathrm{stat}^2$.
 This is the COVARIANCE-derived systematic component (the in-fit profile-
 likelihood contribution of all physics NPs jointly), not a per-NP
@@ -823,8 +823,7 @@ multiplicative factor on each per-sample yield:
 $$ b^{(p)}_{c,b}(\theta_\mathrm{lumi}) = b^{(p),\,\mathrm{nom}}_{c,b} \cdot (1 + 10^{-3} \cdot \theta_\mathrm{lumi}) $$
 
 **Numerical impact.** The MAP value of the NP at the Asimov fit is
-$\theta_\mathrm{lumi} = +0.006$ ([@asimov_fit_results.json
-`best_pars_named.lumi`]) — i.e. consistent with zero pull. The
+$\theta_\mathrm{lumi} = +0.006$ (`asimov_fit_results.json:best_pars_named.lumi`) — i.e. consistent with zero pull. The
 $\pm 1\sigma$ scan moves $\hat\mu$ by $\Delta\mu_\mathrm{up} = -0.235\%$
 and $\Delta\mu_\mathrm{dn} = +0.144\%$, giving
 $\max|\Delta\mu| = 0.235\%$ (rank 6 of 13). The bin-by-bin shape impact
@@ -837,7 +836,7 @@ target. At the current $\sigma_\mathrm{stat,data\,only}$ of 0.66%, the
 0.235% impact is sub-leading — a 5× tighter luminosity prior would
 reduce the impact to $\sim 0.05\%$ but would not move
 $\sigma_\mathrm{total}$ at the 0.01% level given the FSR and
-$Z(\gamma^\*)$ normalisation dominance.
+$Z(\gamma^{*})$ normalisation dominance.
 
 ## 6.2 Beam energy spread (BES)
 
@@ -916,8 +915,8 @@ per-process bin-by-bin impacts are shown in @fig:impact_norms_grid.
 **Interpretation.** The four per-process normalisations contribute a
 combined quadrature impact of $\sqrt{0.450^2 + 0.249^2 + 0.214^2 + 0.160^2}\%
 = 0.583\%$, which is the largest sub-budget after FSR. The
-$Z(\gamma^\*)\to\mu\mu$ normalisation is the largest single contributor
-because $Z(\gamma^\*)\to\mu\mu$ is the dominant background under the
+$Z(\gamma^{*})\to\mu\mu$ normalisation is the largest single contributor
+because $Z(\gamma^{*})\to\mu\mu$ is the dominant background under the
 signal peak. A sensitivity scan over $\{0.5\%, 1\%, 2\%\}$ per process
 is reported in §[9.6], confirming sub-leading scaling at the 1% prior.
 
@@ -1042,7 +1041,7 @@ and $\Delta\mu_\mathrm{dn} = -0.086\%$, $\max|\Delta\mu| = 0.086\%$
 in the high-mass tail $m_\mathrm{recoil} > 130$ GeV, consistent with
 the reweight construction; the per-process template up/down shifts
 register at the 0.18% level on the ZH and per-process backgrounds
-([@systematics_validation.json `isr.<sample>.rel_up`]).
+(`systematics_validation.json:isr.<sample>.rel_up`).
 
 ![Bin-by-bin shape impact of `isr` in the high-MVA region. The ±1σ shifts are concentrated in the high-mass tail $m_\mathrm{recoil} > 130$ GeV, consistent with the ISR-tail reweight construction. The ratio panel shows the percent-level distortion on the tail bins.](figures/impact_isr.pdf){#fig:impact_isr}
 
@@ -1098,7 +1097,7 @@ the current 0.05% reweight envelope), expected to halve the impact.
 a finite Monte Carlo sample. Because the Delphes background production
 is sub-sampled at fractions 0.005-0.02 (§[2.3]), the per-bin
 statistical uncertainty on the WW template alone is $\sim 32\%$, and
-on the dominant $Z(\gamma^\*)\to\mu\mu$ template $\sim 10\%$. The
+on the dominant $Z(\gamma^{*})\to\mu\mu$ template $\sim 10\%$. The
 per-bin Barlow-Beeston-lite (BB-lite) recipe [@ATLAS_BBlite] absorbs
 this finite-MC noise as a per-bin nuisance parameter constrained to
 1 with width $\sigma^\mathrm{mcstat}_{r,b}$.
@@ -1116,7 +1115,7 @@ physics NPs, giving the 114 total parameters of @tbl:np_roster.
 behaviour: $\sim 90\%$ of the bins sit at $\theta_\mathrm{mcstat} = 1.000$
 exactly (no in-fit pull), with a $\sim 10\%$ tail of bins displaying
 0.5%-3% pulls in the high-MVA peak region (`mcstat_high_mva[20]` …
-`mcstat_high_mva[28]`, [@asimov_fit_results.json `best_pars_named`]).
+`mcstat_high_mva[28]`, `asimov_fit_results.json:best_pars_named`).
 The implied $\sigma_\mathrm{mcstat} = 2.9056\%$ dominates
 $\sigma_\mathrm{total} = 3.0590\%$ in quadrature.
 
@@ -1149,9 +1148,9 @@ constraint is the unit Gaussian on `delphes_cld_env`.
 **Numerical impact.** $\theta^\mathrm{MAP}_\mathrm{delphes\,cld\,env} = -0.113$
 at the Asimov fit. Both ±1σ shifts produced "inequality constraints
 incompatible" failures on the BB-lite-constrained workspace
-([@np_impact_table.json `delphes_cld_env`] reports `(asym)` on both
+(`np_impact_table.json:delphes_cld_env` reports `(asym)` on both
 sides), giving $\max|\Delta\mu| = 0$ at Phase 4a. The
-systematics-validation gate (@systematics_validation.json) registers
+systematics-validation gate (`systematics_validation.json`) registers
 that the per-process template ±1σ shifts also vanish to
 floating-point precision — the per-process measured envelope of
 [L2] is what populates the actual physical impact.
@@ -1269,11 +1268,11 @@ $\Delta\mu$ at ±1σ, sorted by $\max|\Delta\mu|$ from top to bottom.
 The numerical entries are reproduced in @tbl:syst_budget.
 
 <!-- FLAGSHIP -->
-![Nuisance-parameter impact ranking on the Asimov $\hat\mu$. Each row is one of the 13 physics NPs; the bar length is the ±1σ shift on $\hat\mu$, ordered top-to-bottom by $\max|\Delta\mu|$. FSR (1.001%) dominates, followed by the per-process $Z(\gamma^\*)\to\mu\mu$ normalisation (0.450%) and the muon ID/iso efficiency (0.420%); the eight remaining NPs each contribute below 0.25%. The "(asym)" entries (FSR up, muon-resolution up, both delphes-CLD shifts) are NPs where one of the two ±1σ recoveries failed on the BB-lite-constrained workspace; the available shift is reported.](figures/np_impact_ranking.pdf){#fig:np_impact}
+![Nuisance-parameter impact ranking on the Asimov $\hat\mu$. Each row is one of the 13 physics NPs; the bar length is the ±1σ shift on $\hat\mu$, ordered top-to-bottom by $\max|\Delta\mu|$. FSR (1.001%) dominates, followed by the per-process $Z(\gamma^{*})\to\mu\mu$ normalisation (0.450%) and the muon ID/iso efficiency (0.420%); the eight remaining NPs each contribute below 0.25%. The "(asym)" entries (FSR up, muon-resolution up, both delphes-CLD shifts) are NPs where one of the two ±1σ recoveries failed on the BB-lite-constrained workspace; the available shift is reported.](figures/np_impact_ranking.pdf){#fig:np_impact}
 
 The rank-1 dominance of FSR is consistent with the [@Li2025] Tbl 4
 ordering. The rank-2 dominance of `norm_Zmumu` reflects the
-$Z(\gamma^\*)\to\mu\mu$ contribution being the principal background
+$Z(\gamma^{*})\to\mu\mu$ contribution being the principal background
 under the signal peak (@fig:p01). The rank-3 dominance of
 `mu_id_iso_eff` is the multiplicative-norm sister of `lumi`; the two
 NPs combined contribute $\sqrt{0.420^2 + 0.235^2}\% = 0.481\%$.
@@ -1289,7 +1288,7 @@ construction); the *meaningful* GoF is the toy-saturated p-value
 of §[8].
 
 <!-- FLAGSHIP -->
-![Asimov post-fit $m_\mathrm{recoil}$ distribution in the high-MVA region. Stacked backgrounds (Delphes WW, ZZ, $Z(\gamma^\*)\to\mu\mu$, rare; ordered by yield) overlaid with the CLD ZH signal (red), and the Asimov pseudo-data points (black). The signal peak at 125 GeV is well-resolved against the smoothly-falling $Z(\gamma^\*)$ background; the lower ratio panel is zero to numerical precision by Asimov-on-Asimov construction. The post-fit yields satisfy the per-channel sums of @tbl:channel_yields.](figures/m_recoil_postfit_high_mva.pdf){#fig:postfit_high}
+![Asimov post-fit $m_\mathrm{recoil}$ distribution in the high-MVA region. Stacked backgrounds (Delphes WW, ZZ, $Z(\gamma^{*})\to\mu\mu$, rare; ordered by yield) overlaid with the CLD ZH signal (red), and the Asimov pseudo-data points (black). The signal peak at 125 GeV is well-resolved against the smoothly-falling $Z(\gamma^{*})$ background; the lower ratio panel is zero to numerical precision by Asimov-on-Asimov construction. The post-fit yields satisfy the per-channel sums of @tbl:channel_yields.](figures/m_recoil_postfit_high_mva.pdf){#fig:postfit_high}
 
 ![Asimov post-fit $m_\mathrm{recoil}$ distribution in the low-MVA region. The same stacked-backgrounds-with-signal-overlay layout as @fig:postfit_high; the low-MVA region is dominated by Delphes backgrounds and provides the in-fit constraint on the per-process normalisations.](figures/m_recoil_postfit_low_mva.pdf){#fig:postfit_low}
 
@@ -1339,13 +1338,13 @@ over $\mathrm{ndf} = 99$ degrees of freedom, giving
 
 $$ \chi^2 / \mathrm{ndf}\,(\mathrm{Asimov}) = 0.000733 $$ {#eq:chi2_ndf}
 
-([@gof_results.json `chi2_ndf_asimov`]). This number is identically
+(`gof_results.json:chi2_ndf_asimov`). This number is identically
 zero up to floating-point precision **by Asimov-on-Asimov
 construction**: the pseudo-data is the model's prediction, so the
 residuals vanish. Per `methodology/03-phases.md` Phase 4a closure-test
 alarm bands, $0 < \chi^2 / \mathrm{ndf} < 0.1$ would normally be
 Category A — but the Asimov-on-Asimov context makes this expected,
-and the fit-triviality note ([@gof_results.json `fit_triviality_note`])
+and the fit-triviality note (`gof_results.json:fit_triviality_note`)
 records the result as the by-construction zero. The *meaningful* GoF
 is therefore the toy-based saturated-model $p$-value below.
 
@@ -1360,22 +1359,22 @@ $$ T_\mathrm{sat} = -2 \log\frac{L(\hat\mu, \hat{\vec\theta} \mid \vec n)}{L_\ma
 where $L_\mathrm{sat}(\vec n) = \prod_b \mathrm{Pois}(n_b | n_b)$ is
 the saturated likelihood. The observed value at the Asimov fit is
 $T^\mathrm{obs}_\mathrm{sat} = 0.0723$
-([@gof_results.json `saturated_two_nll_obs`]). 200 toys generated
+(`gof_results.json:saturated_two_nll_obs`). 200 toys generated
 from the nominal model (R10 fix Phase 4a iter1 — was 20 in iter 1;
 no-refit fast path appropriate at Phase 4a, refit per-toy reserved
 for Phase 4b)
 give a $T_\mathrm{sat}$ distribution
-[@gof_results.json `toy_saturated_two_nll`] with mean
+`gof_results.json:toy_saturated_two_nll` with mean
 $T^\mathrm{toy}_\mathrm{mean} \simeq 66$, i.e. a saturated $p$-value of
 
 $$ p_\mathrm{sat} = \mathrm{frac}(T^\mathrm{toy}_\mathrm{sat} > T^\mathrm{obs}_\mathrm{sat}) = 1.000 $$
 
-([@gof_results.json `saturated_p_value`]).
+(`gof_results.json:saturated_p_value`).
 
 The $p_\mathrm{sat} = 1.000$ value is **expected for Asimov-on-Asimov
 data** (residuals zero by construction; observed $-2\log L \approx 0$
 sits below all 200 toys), and is recorded as an alarm in the JSON
-([@gof_results.json `alarms`]). The toy distribution itself is shown
+(`gof_results.json:alarms`). The toy distribution itself is shown
 in @fig:gof_toys; the meaningful GoF check is the Phase 4b
 toy-coverage scan with $\geq 500$ toys ([D10]) that rebuilds the same
 statistic on Poisson toys generated under the nominal model and
@@ -1425,13 +1424,13 @@ scan stripped histosys NPs and only measured σ_stat-with-MC-stat).
 | 0.86 | 1.00000 | 3.058 |
 | 0.91 | 1.00000 | 3.346 |
 : 2-region BDT-boundary stability scan with full Phase 4a workspace
-([@stability_2region.json]). The default operating point 0.86 (chosen
+(`stability_2region.json`). The default operating point 0.86 (chosen
 at Phase 3 from a $S/\sqrt{S+B}$ optimisation) is bracketed by the
 four scan points and is at the MINIMUM of the scanned range.
 {#tbl:stability}
 
-The relative variation is **9.15%** ([@stability_2region.json
-`rel_variation`]), still **FAILING** the original 5% rel-var gate from
+The relative variation is **9.15%** (`stability_2region.json:rel_variation`),
+still **FAILING** the original 5% rel-var gate from
 STRATEGY §7.3. The trend pattern is V-SHAPE with a minimum at the
 chosen operating point 0.86 — this is a real PHYSICAL dependence on
 the BDT boundary (not MC-stat noise), since the histosys-laden full
@@ -1469,7 +1468,7 @@ the binding Phase 4a [D8] cross-check substitute.
 | pyhf-MINUIT + FDH (primary) | 1.00000 | 3.034 |
 | cabinetry + HESSE (cross-check) | 1.00000 | 3.051 |
 : pyhf-MINUIT vs cabinetry substitute cross-check
-([@combine_crosscheck.json]). Relative deviation on $\sigma$ is
+(`combine_crosscheck.json`). Relative deviation on $\sigma$ is
 **0.56%**, **PASSING** the < 1% [D8] substitute gate. {#tbl:combine}
 
 The CMS Combine cross-check itself remains a Phase 5 deliverable; the
@@ -1489,17 +1488,17 @@ deferred to Phase 4c.
 | Mode | bias [%] | $|\mathrm{bias}|$ [%] |
 |---|---:|---:|
 | H→Zγ | +0.36 | 0.36 |
-| H→ZZ\* | +0.34 | 0.34 |
+| H→ZZ* | +0.34 | 0.34 |
 | H→μμ | +0.09 | 0.09 |
 | H→bb | −0.01 | 0.01 |
 | H→ss | −0.01 | 0.01 |
 | H→ττ | −0.01 | 0.01 |
-| H→WW\* | −0.01 | 0.01 |
+| H→WW* | −0.01 | 0.01 |
 | H→inv | +0.01 | 0.01 |
 | H→cc | 0.00 | 0.00 |
 | H→gg | 0.00 | 0.00 |
 | H→γγ | 0.00 | 0.00 |
-: Per-mode efficiency spread ([@per_mode_efficiency.json], anchored
+: Per-mode efficiency spread (`per_mode_efficiency.json`, anchored
 to [@Li2025] Tbl 2 p.18). Maximum $|\mathrm{bias}|$ = 0.36% (H→Zγ);
 spread (max − min) = 0.36%; full range 0.37%. **PASSES** the binding
 $|\mathrm{bias}| < 0.68\%$ gate (< $\sigma_\mathrm{stat,data\,only}$,
@@ -1535,7 +1534,7 @@ truth-matched per-mode test is therefore deferred to Phase 4c per
 | ±1.0% | 1.010530 | 0.989470 | +1.053 | −1.053 |
 | ±5.0% | 1.052693 | 0.947373 | +5.269 | −5.263 |
 : Linear-response bias-test scan
-([@bias_tests.json `linear_response_scan`]). The simplified workspace
+(`bias_tests.json:linear_response_scan`). The simplified workspace
 shows nearly-perfect linear response with $\beta \approx 1.05$, i.e.
 high-MVA scale perturbations flow directly into μ̂ with negligible
 absorption by bg-norm NPs (high-MVA region is signal-dominated).
@@ -1547,7 +1546,7 @@ absorption by bg-norm NPs (high-MVA region is signal-dominated).
 | [@Li2025] max \|ref\| (H→Zγ) | 0.36% |
 | Estimated per-mode upper bound = β · 0.36% | **0.379%** |
 | Pass at 0.68% gate | **True** |
-: Bias-test summary ([@bias_tests.json]). The estimated per-mode
+: Bias-test summary (`bias_tests.json`). The estimated per-mode
 upper bound is 0.38% — comfortably below the 0.68% binding gate. The
 [@Li2025] reference values (the published prior on what a truth-
 matched test should yield) are tabulated in §[9.4]. {#tbl:bias_summary}
@@ -1572,8 +1571,7 @@ prior is a sub-leading constraint compared with the data.
 | ZZ | −0.0088 | −0.0090 | −0.0100 |
 | Zmumu | +0.0042 | −0.0090 | −0.0526 |
 | Rare | −0.0085 | −0.0090 | −0.0111 |
-: Per-process norm-prior sensitivity scan ([@sensitivity_scans.json
-`norm_prior_scan`]). $|\Delta\hat\mu|$ from $\{0.5\%, 1\%, 2\%\}$ is
+: Per-process norm-prior sensitivity scan (`sensitivity_scans.json:norm_prior_scan`). $|\Delta\hat\mu|$ from $\{0.5\%, 1\%, 2\%\}$ is
 $\ll 0.66\% = \sigma_\mathrm{stat,data\,only}$ on every process.
 The largest excursion is on `Zmumu` at 2% prior (0.053%), which is
 still consistent with sub-leading scaling. {#tbl:norm_scan}
@@ -1592,7 +1590,7 @@ that the [D4] $10^{-5}$ choice sits in the flat plateau of the scan.
 | $10^{-6}$ | 0.999898 | −0.0102 |
 | $10^{-5}$ | 0.999910 | −0.0090 |
 | $10^{-4}$ | 0.999593 | −0.0407 |
-: Muon-scale prior scan ([@sensitivity_scans.json `muon_scale_scan`]).
+: Muon-scale prior scan (`sensitivity_scans.json:muon_scale_scan`).
 The $10^{-5}$ point is in the flat plateau between the
 in-situ-statistically-limited $10^{-6}$ floor and the impact-driven
 $10^{-4}$ boundary; an order-of-magnitude tighter prior buys ~0.001%
@@ -1721,7 +1719,7 @@ gate. The validation-target table is reproduced in @tbl:val_target.
 |---|---:|---:|---:|---|
 | $\sigma_\mathrm{stat,data\,only}$ | 0.6567% | 0.68% | −3.4% | **True** (binding) |
 | $\sigma_\mathrm{total}$ (full systematics) | 3.0590% | 0.68% | +350% | False (not the binding metric) |
-: Validation-target check ([@gof_results.json `validation_target`]).
+: Validation-target check (`gof_results.json:validation_target`).
 Per STRATEGY §3.2 the binding gate is on the Phase-3-comparable
 $\sigma_\mathrm{stat,data\,only}$ — the
 $\sigma_\mathrm{total}$ excursion is the chain-mismatch
@@ -1790,8 +1788,7 @@ $> 3\sigma$ from a well-measured reference value to trigger an
 investigation. The analysis-target gate is the
 $\sigma_\mathrm{stat,data\,only}$ comparison to [@Li2025] Tbl 1.
 
-The validation-target table (reproduced from §[10.1] / [@gof_results.json
-`validation_target`]):
+The validation-target table (reproduced from §[10.1] / `gof_results.json:validation_target`):
 
 | Quantity | This analysis | Reference | Rel-dev | Pull (rel-tol = 10%) | Verdict |
 |---|---:|---:|---:|---:|---|
@@ -1912,9 +1909,9 @@ in bin $b$ is
 
 $$ n_b^{(t)} \sim \mathrm{Pois}\big(\mu_b^\mathrm{exp}\big), \qquad t = 1,\,\ldots,\,N_\mathrm{toys} $$ {#eq:toy_def}
 
-with $N_\mathrm{toys} = 1000$ ([@D10]). Each toy is then refit with
+with $N_\mathrm{toys} = 1000$ ([D10]). Each toy is then refit with
 the full POI + 13 physics + 100 BB-lite NPs free, using the iminuit
-MINUIT backend ([@iminuit]) with three random-restart retries on
+MINUIT backend ([@pyhf]) with three random-restart retries on
 non-convergence. The fit-derived uncertainty $\sigma_{\hat\mu}^{(t)}$
 is recovered from a 5-point parabolic profile-NLL scan in
 $[\hat\mu^{(t)} - 0.04, \hat\mu^{(t)} + 0.04]$ at fixed nominal NPs.
@@ -2091,8 +2088,8 @@ documented in @eq:headline; the following items remain for the
 next-production cycle and are documented in `COMMITMENTS.md`:
 
 1. **Real histmaker re-run** at fraction 0.05 (binding) or 1.0
-   (asymptotic) on the Delphes WW, ZZ, $Z(\gamma^\*)\to\mu\mu$,
-   $Z(\gamma^\*)\to\tau\tau$, and $\gamma\gamma\to\mu\mu$ samples.
+   (asymptotic) on the Delphes WW, ZZ, $Z(\gamma^{*})\to\mu\mu$,
+   $Z(\gamma^{*})\to\tau\tau$, and $\gamma\gamma\to\mu\mu$ samples.
    Replaces the analytic projection of §14 with measured per-bin
    sigmas. Estimated O(50–100) cluster-CPU-hours.
 2. **Per-process Delphes↔CLD measured envelope** [D] / §6.10:
@@ -2133,7 +2130,7 @@ of §[2]. Per-process metadata cross-references:
 - Phase 3 per-process snapshots: `phase3_selection/outputs/histmaker_{cld,delphes}/snapshot_{process}.root`.
 
 The fraction strategy is documented in §[2.2]: 0.005 (WW), 0.02
-(mid-statistics ZZ / Z(γ\*) / ττ / γγ), 1.0 (small-statistics rare).
+(mid-statistics ZZ / Z(γ*) / ττ / γγ), 1.0 (small-statistics rare).
 The per-bin Poisson noise computed on the WW fraction (~32%) is
 the principal driver of $\sigma_\mathrm{mcstat}$ and is what motivates
 the Phase 4c histmaker re-run at fraction 0.05.
@@ -2230,7 +2227,7 @@ remediations:
 
 | Phase | Item | Type | Status |
 |---|---|---|---|
-| 1 | [A1] CLD samples for WW/ZZ/Z(γ\*)/rare not produced | constraint | open — Delphes shim |
+| 1 | [A1] CLD samples for WW/ZZ/Z(γ*)/rare not produced | constraint | open — Delphes shim |
 | 1 | [A2] Dual-chain validation abandoned | constraint | open — single-chain |
 | 1 | [D2] +0.015 un-boost on `PandoraPFOs` and `MCParticles` | decision | partial — `MCParticles` deferred to 4c |
 | 1 | [D3] $\|\vec p\|$-sort post resonance builder | decision | implemented |
