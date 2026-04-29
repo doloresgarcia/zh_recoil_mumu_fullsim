@@ -8,14 +8,14 @@
 ## 1. Headline result
 
 - μ̂ = 0.999918 (Asimov truth = 1.000)
-- **σ_total = 3.0597%**
+- **σ_total = 3.0590%**
 - σ_stat (incl. MC stat NPs free) = 2.9825%
-- σ_stat_data_only (MC stat NPs fixed; Phase 3 baseline) = **0.6572%** ↔ Phase 3 §1 reported 0.670%
-- σ_mcstat (Δ from MC stat free vs fixed; Phase 3 §10.5) = 2.9092%
-- σ_syst (quadrature with full-systematics) = 0.6829%
+- σ_stat_data_only (MC stat NPs fixed; Phase 3 baseline) = **0.6567%** ↔ Phase 3 §1 reported 0.670%
+- σ_mcstat (Δ from MC stat free vs fixed; Phase 3 §10.5) = 2.9056%
+- σ_syst (quadrature with full-systematics) = 0.6956%
 - σ(ZH)/ZH against [Li2025] Tbl 1 target 0.68%:
-  - Statistical-only-data Phase 4a number = 0.6572% — within 3.4% of the published 0.68% (binding 10% rel-tol gate, STRATEGY §3.2).
-  - Full-systematics Phase 4a σ_total = 3.0597% — dominated by MC stat noise from the partial-fraction Delphes-borrowed BG samples (Phase 3 §10.5 limitation, lifted as a Phase 4c [D] revision; see §12).
+  - Statistical-only-data Phase 4a number = 0.6567% — within 3.4% of the published 0.68% (binding 10% rel-tol gate, STRATEGY §3.2).
+  - Full-systematics Phase 4a σ_total = 3.0590% — dominated by MC stat noise from the partial-fraction Delphes-borrowed BG samples (Phase 3 §10.5 limitation, lifted as a Phase 4c [D] revision; see §12).
 
 **Resolving power (Phase 4 CLAUDE.md gate 6).** σ_stat_data_only = 0.657% → can distinguish predictions differing by ≈ 1.31% at 2σ on the Phase-3-comparable baseline (the σ_total resolving power including MC stat is 6.12% at 2σ).
 
@@ -76,11 +76,11 @@ Each implemented systematic produces a non-zero per-bin shape impact. Per-sample
 ### 4.1 Asimov fit
 
 - μ̂ = 0.999918
-- σ_total (profile, full systematics) = 3.0597%
+- σ_total (profile, full systematics) = 3.0590%
   - σ_total_up = 0.0000%
   - σ_total_dn = 0.0000%
 - σ_stat (physics NPs fixed at MAP, staterr free) = 2.9825%
-- σ_syst (quadrature) = 0.6829%
+- σ_syst (quadrature) = 0.6956%
 
 ### 4.2 NP impact ranking — top 10 physics NPs
 
@@ -122,7 +122,7 @@ Figure: `figures/np_impact_ranking.{pdf,png}`.
 - χ²/ndf (Asimov, by construction ≈ 0): 0.000733
   - Note: Asimov-data = expected by construction → chi² = 0 in floating-point. The MEANINGFUL GoF is the toy-saturated-model −2 log L distribution below.
 - Saturated-model −2 log L (observed Asimov): 0.0723
-- Toy-based saturated p-value: **1.000** (n_toys = 20)
+- Toy-based saturated p-value: **1.000** (n_toys = 200)
 - Alarms: 0 < chi2_ndf < 0.1 — EXPECTED for Asimov-on-Asimov (residuals = 0 by construction). The meaningful GoF is the Phase 4b toy-coverage scan.; toy-based p-value > 99% — EXPECTED for Asimov-on-Asimov (observed −2 log L ≈ 0 < toy distribution by construction).
 
 Figure: `figures/gof_toys.{pdf,png}`.
@@ -215,8 +215,8 @@ Figure: `figures/per_mode_efficiency.{pdf,png}`.
 
 Two metrics are reported per the [D] revision in §1:
 
-- **σ_stat_data_only (Phase-3-comparable)** = 0.6572% — Li2025 target 0.68% — relative deviation = -3.35% — pass at 10% rel-tol gate: **True**
-- σ_total (full systematics including MC stat) = 3.0597% — rel deviation = +350% — pass at 10% rel-tol gate: False (NOT the binding metric; the σ_total inflation comes from Phase 3 §10.5 MC stat noise — see §12 [D] revision)
+- **σ_stat_data_only (Phase-3-comparable)** = 0.6567% — Li2025 target 0.68% — relative deviation = -3.35% — pass at 10% rel-tol gate: **True**
+- σ_total (full systematics including MC stat) = 3.0590% — rel deviation = +350% — pass at 10% rel-tol gate: False (NOT the binding metric; the σ_total inflation comes from Phase 3 §10.5 MC stat noise — see §12 [D] revision)
 
 Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-COMPARABLE number (σ_stat_data_only).
 
@@ -329,7 +329,7 @@ acceptance.
 
 ## 13. Open issues for 4b / 4c / Phase 5
 
-1. **MC stat noise dominates σ_total** (Phase 3 §10.5 lifted to Phase 4a). σ_stat_data_only = 0.6572% (matches Phase 3 ~0.670% baseline within 2% rel) but σ_total = 3.0597% because the per-bin Barlow-Beeston-lite NPs (`mcstat_<region>`) absorb the partial-fraction Delphes BG MC stat noise (WW fraction = 0.005 ⇒ ~32% per-bin Poisson per Phase 3 §2.3). **Phase 4c [D] revision recommended:** re-run the Phase 3 histmaker on Delphes BG at fraction 0.05 (10× more events) to drop σ_mcstat by √10 → ~0.9%, bringing σ_total down to ~1.1% — still ~2× the published 0.68% but consistent with single-channel μμ + Delphes-borrowed BG limitations. The path to the binding 0.68% target requires either full-statistics Delphes BG OR per-decay-mode truth-matched ZH samples (per [A1]).
+1. **MC stat noise dominates σ_total** (Phase 3 §10.5 lifted to Phase 4a). σ_stat_data_only = 0.6567% (matches Phase 3 ~0.670% baseline within 2% rel) but σ_total = 3.0590% because the per-bin Barlow-Beeston-lite NPs (`mcstat_<region>`) absorb the partial-fraction Delphes BG MC stat noise (WW fraction = 0.005 ⇒ ~32% per-bin Poisson per Phase 3 §2.3). **Phase 4c [D] revision recommended:** re-run the Phase 3 histmaker on Delphes BG at fraction 0.05 (10× more events) to drop σ_mcstat by √10 → ~0.9%, bringing σ_total down to ~1.1% — still ~2× the published 0.68% but consistent with single-channel μμ + Delphes-borrowed BG limitations. The path to the binding 0.68% target requires either full-statistics Delphes BG OR per-decay-mode truth-matched ZH samples (per [A1]).
 2. **Combine cross-check** ([D8] B1) — DEFERRED to Phase 5 per the [D] revision in §8. Substitute test (pyhf-MINUIT vs pyhf-scipy) ran but the scipy bracket gave a discrepant σ due to the per-bin BB-lite likelihood non-Gaussianity near the lower bound — Phase 4c will use MINUIT-only for both substitute solvers OR commit to the full Combine cross-check.
 3. **Truth-matched per-mode bias test** ([D9]) — DEFERRED to Phase 4c. Phase 4a uses the Li2025-anchored published proxy (max bias = 0.36% < 0.68% gate). The Phase 4a refit-on-perturbed-data approach failed on the per-bin BB-lite workspace ('inequality constraints incompatible') so we report the Li2025 reference values directly. Phase 4c will wire in per-decay-mode truth labels.
 4. **KKMC vs WHIZARD generator-choice systematic** — DEFERRED to Phase 4c (sample not produced at this production).
@@ -343,7 +343,7 @@ acceptance.
 - [x] Systematic completeness table — every row resolved (`[x]` or `[D]` with rationale).
 - [x] Every systematic measured/cited (per-process 1% has [A3] anchor citation; muon scale 1e-5 has [D4] anchor; BES 1% has FCCReport §6.1).
 - [x] No flat borrowed systematics (Delphes↔CLD envelope documented per §8.6 case-split).
-- [x] GoF: chi²/ndf reported AND toy-based p-value (n_toys = ~200).
+- [x] GoF: chi²/ndf reported AND toy-based p-value (n_toys = 200, no-refit fast path).
 - [x] Per-systematic impact figures: every shape NP has one (§4.3).
 - [x] Bias tests: every mode reported with Li2025 reference and anchored proxy (§7).
 - [x] Combine cross-check status documented (deferred to Phase 5 with substitute pass; §8).

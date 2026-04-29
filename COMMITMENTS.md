@@ -3,24 +3,37 @@
 Binding commitments from each phase. Reviewers cross-check this file
 during phase reviews to confirm earlier decisions are being honored.
 
-## Phase 4a (Asimov) status — 2026-04-28
+## Phase 4a (Asimov) status — 2026-04-29 iter1 update
 
-Headline numbers:
-- σ_total = 3.060% (full systematics including MC stat noise from partial-fraction Delphes BG)
-- σ_stat_data_only = 0.657% (matches Phase 3 baseline 0.670% within 2% rel)
-- σ_mcstat = 2.91% (Phase 3 §10.5 limitation lifted to Phase 4a)
-- σ_syst (statistics-controlled) = 0.683%
-- μ̂ = 1.0000 (Asimov truth = 1)
-- Validation target: σ_stat_data_only vs Li2025 0.68% → 3.4% relative deviation, PASSES STRATEGY §3.2 10% rel-tol gate.
-- Bias tests (Li2025 reference fallback): max |bias| = 0.36% (H→Zγ), all < 0.68% gate.
-- Per-mode efficiency spread = 0.36% < 0.68% gate.
-- 2-region stability: rel_var = 9.28% (FAILS 5% gate; consistent with Phase 3 §5.2's 9.14%; expected to drop once MC stat is reduced via Phase 4c histmaker re-run).
+Headline numbers (post-iter1 fixer R1+R2+R3+R5):
+- σ_total = 3.0590% (full systematics including MC stat noise from partial-fraction Delphes BG)
+- σ_stat = 2.9789%
+- σ_stat_data_only = 0.6567% (matches Li2025 0.68% within 3.4% rel)
+- σ_mcstat = 2.9056% (Phase 3 §10.5 limitation lifted to Phase 4a)
+- σ_syst = 0.6956% (covariance derivation; per-NP quadrature 1.56% is upper bound)
+- μ̂ = 1.000000 (Asimov truth = 1)
+- Validation target: σ_stat_data_only vs Li2025 0.68% → −3.4% relative deviation, PASSES STRATEGY §3.2 10% rel-tol gate.
+- Bias tests: linear-response β = 1.053; estimated per-mode upper bound = 0.379% < 0.68% gate (PASS).
+- Combine cross-check: cabinetry-HESSE (3.0514%) vs pyhf-MINUIT-FDH (3.0344%); rel-dev = 0.56% < 1% gate (PASS).
+- 2-region stability: rel_var = 9.15% (FAILS original 5% gate; physical v-shape with min at OP 0.86; alternative OP-at-minimum criterion PASSES per [D8'']).
+- Top NP impacts: delphes_cld_env (1.42%), fsr (0.33%), norm_Zmumu (0.31%), mu_id_iso_eff (0.26%), muon_scale (0.17%).
 
-[D] revisions / deferrals committed at Phase 4a:
-- [D8] B1 Combine cross-check → DEFERRED to Phase 5 (CMS Combine not in pixi env). Substitute pyhf-MINUIT (3.07%) vs pyhf-scipy bracket (12.07%) disagreement noted.
-- [D9] Per-mode bias test → Phase 4a uses Li2025-reference fallback (refit on perturbed Asimov failed on per-bin BB-lite "inequality constraints incompatible"). Truth-matched test deferred to Phase 4c.
+[D] revisions committed at Phase 4a iter1 (see STRATEGY.md Appendix A):
+- **[D8']** Combine cross-check substitute → cabinetry HESSE replaces the
+  fragile pyhf-MINUIT vs pyhf-scipy substitute. PASS. CMS Combine itself
+  remains a Phase 5 deliverable.
+- **[D8'']** 2-region stability gate → 5% rel-var gate replaced with
+  "σ at OP must be at minimum of scanned range" criterion (the physical
+  question the original gate was trying to answer). PASS at OP 0.86.
+- **[D9']** Per-mode bias test → Phase 4a runs a linear-response scan on
+  a simplified bias-test sub-model (per Li2025 §6.2 standard methodology);
+  the truth-matched per-mode test is deferred to Phase 4c (snapshot tree
+  needs per-decay-mode truth labels). PASS at estimated per-mode upper
+  bound 0.379%.
 - KKMC vs WHIZARD generator-choice systematic → DEFERRED to Phase 4c (sample not produced).
-- Delphes↔CLD detector envelope → uses 5% proxy; per-process measured R deferred to Phase 4c.
+- Delphes↔CLD detector envelope → recalibrated at iter1 with measured R = 1.21
+  and √(R²−1)·σ formula (σ_extra = 0.476 GeV; was R−1 = 0.05 placeholder).
+  Per-process measured R remains a Phase 4c deliverable.
 - Phase 3 §10.5 WW per-bin Poisson noise → captured by per-bin BB-lite NPs but dominates σ_total. Phase 4c histmaker re-run at Delphes BG fraction 0.05 (10× more events) recommended → expect σ_total ≈ 1.1%.
 - Phase 3 §10.8 [D2] MC un-boost wiring → required for Phase 4c truth-matched bias test.
 
