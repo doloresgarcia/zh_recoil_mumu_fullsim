@@ -59,6 +59,40 @@ def _scale_histograms(root_path: str, factor: float) -> None:
              Path(root_path).name, factor)
 
 
+def _fix_merged_tparams(merged_path: str, ref_chunk_path: str) -> None:
+    """Replace summed TParameter scalars with their per-chunk values.
+
+    hadd treats every TParameter<float|double|int> as additive across
+    its input files, but ``crossSection`` and ``intLumi`` are dataset
+    constants (not per-file extensive quantities). After hadd they
+    therefore contain N_chunks × correct_value. Restore the correct
+    scalars from one reference chunk.
+    """
+    import ROOT
+    fref = ROOT.TFile.Open(ref_chunk_path, "READ")
+    refs = {
+        name: fref.Get(name).GetVal()
+        for name in ("crossSection", "intLumi")
+        if fref.Get(name)
+    }
+    fref.Close()
+
+    f = ROOT.TFile.Open(merged_path, "UPDATE")
+    fixed = []
+    for name, val in refs.items():
+        old_obj = f.Get(name)
+        if old_obj is None:
+            continue
+        old_val = old_obj.GetVal()
+        # Re-write as a TParameter<double>; pyROOT uses GetVal()/SetVal().
+        new_obj = ROOT.TParameter("double")(name, val)
+        new_obj.Write(name, ROOT.TObject.kOverwrite)
+        fixed.append(f"{name}: {old_val:.4e} -> {val:.4e}")
+    f.Close()
+    log.info("    fixed TParameters in %s: %s",
+             Path(merged_path).name, "; ".join(fixed))
+
+
 def main() -> None:
     if shutil.which("hadd") is None:
         log.error("hadd not found — source /cvmfs/sw.hsf.org/key4hep/setup.sh first")
@@ -92,11 +126,15 @@ def main() -> None:
             # Each chunk's doScale divides by its own N_processed; hadd
             # then sums them, over-scaling by N_chunks. Compensate.
             _scale_histograms(str(out_hist), 1.0 / n_chunks)
+        # hadd ALWAYS sums TParameter scalars across input files. crossSection
+        # and intLumi are dataset constants — restore them from one chunk.
+        _fix_merged_tparams(str(out_hist), chunk_files[0])
         if snap_files:
             log.info("merging %d snap chunks → %s",
                      len(snap_files), out_snap)
             subprocess.run(["hadd", "-f", str(out_snap)] + snap_files,
                            check=True)
+            _fix_merged_tparams(str(out_snap), snap_files[0])
 
     log.info("done — outputs at %s", CHUNK_BASE)
 

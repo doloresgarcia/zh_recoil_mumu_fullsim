@@ -2,13 +2,13 @@ Phase 4a nominal workspace summary
   Channels: 2 (low_mva, high_mva)
   Channel low_mva:
     ZH       sum yield = 10290.4, modifiers = lumi, mu_id_iso_eff, mu, mcstat_low_mva
-    WW       sum yield = 22612.5, modifiers = lumi, norm_WW, mu_id_iso_eff, mcstat_low_mva
-    ZZ       sum yield = 18945.7, modifiers = lumi, norm_ZZ, mu_id_iso_eff, mcstat_low_mva
-    Zmumu    sum yield = 58304.5, modifiers = lumi, norm_Zmumu, mu_id_iso_eff, mcstat_low_mva
-    Rare     sum yield = 10982.9, modifiers = lumi, norm_Rare, mu_id_iso_eff, mcstat_low_mva
+    WW       sum yield = 22424.0, modifiers = lumi, norm_WW, mu_id_iso_eff, mcstat_low_mva
+    ZZ       sum yield = 18405.3, modifiers = lumi, norm_ZZ, mu_id_iso_eff, mcstat_low_mva
+    Zmumu    sum yield = 60706.0, modifiers = lumi, norm_Zmumu, mu_id_iso_eff, mcstat_low_mva
+    Rare     sum yield = 11537.7, modifiers = lumi, norm_Rare, mu_id_iso_eff, mcstat_low_mva
   Channel high_mva:
     ZH       sum yield = 41793.7, modifiers = lumi, mu_id_iso_eff, mu, mcstat_high_mva
-    WW       sum yield = 7475.2, modifiers = lumi, norm_WW, mu_id_iso_eff, mcstat_high_mva
-    ZZ       sum yield = 10824.4, modifiers = lumi, norm_ZZ, mu_id_iso_eff, mcstat_high_mva
-    Zmumu    sum yield = 20663.6, modifiers = lumi, norm_Zmumu, mu_id_iso_eff, mcstat_high_mva
-    Rare     sum yield = 5344.9, modifiers = lumi, norm_Rare, mu_id_iso_eff, mcstat_high_mva
+    WW       sum yield = 12000.4, modifiers = lumi, norm_WW, mu_id_iso_eff, mcstat_high_mva
+    ZZ       sum yield = 11797.7, modifiers = lumi, norm_ZZ, mu_id_iso_eff, mcstat_high_mva
+    Zmumu    sum yield = 25725.3, modifiers = lumi, norm_Zmumu, mu_id_iso_eff, mcstat_high_mva
+    Rare     sum yield = 5299.2, modifiers = lumi, norm_Rare, mu_id_iso_eff, mcstat_high_mva

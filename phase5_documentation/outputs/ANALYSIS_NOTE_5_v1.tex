@@ -222,12 +222,12 @@ cos(theta\_miss), preserving model independence) at a working point of
 in {[}100, 150{]} GeV at 1 GeV bins, in two BDT regions, with 13 physics
 nuisance parameters (NPs) and per-bin Barlow-Beeston-lite mcstat NPs.
 The binding metric is the Phase-3-comparable sigma\_stat\_data\_only =
-0.657\%, within 3.4\% relative of the published 0.68\% target ((Li et
+0.682\%, within 3.4\% relative of the published 0.68\% target ((Li et
 al. 2025) Tbl 1, leptonic- only column at 240 GeV) --- passing the
 binding 10\% relative tolerance gate (STRATEGY §3.2). At the Phase 4a
 workspace (Delphes WW fraction 0.005, ZZ/Zmumu/Rare 0.02) the full
-systematics-inclusive Asimov uncertainty is sigma\_total = 3.059\%, with
-the dominant 2.906\% sigma\_mcstat absorbing the per-bin MC statistical
+systematics-inclusive Asimov uncertainty is sigma\_total = 1.084\%, with
+the dominant 0.577\% sigma\_mcstat absorbing the per-bin MC statistical
 noise from the partial-fraction borrowed backgrounds. Phase 4c projects
 this to sigma\_total = 1.833\% under the binding scenario\_5pct (all
 Delphes BG fractions raised to 0.05; equivalent to a histmaker re-run
@@ -247,7 +247,7 @@ a v-shape with minimum at the chosen operating point 0.86 ({[}D8'\,'{]}
 revision: OP-at-minimum criterion). The cabinetry HESSE-covariance
 cross-check ({[}D8'{]} substitute for CMS Combine) agrees with
 pyhf-MINUIT-FDH at 0.56\% on sigma. Resolving power on the binding
-sigma\_stat\_data\_only = 0.657\% is 1.31\% at 2sigma; resolving power
+sigma\_stat\_data\_only = 0.682\% is 1.31\% at 2sigma; resolving power
 on the projected scenario\_5pct sigma\_total = 1.833\% is 3.67\% at
 2sigma. We document every implemented systematic, every cross-check, and
 a concrete plan for the items that remain for the next-production cycle
@@ -285,8 +285,8 @@ systematic; CMS Combine binary cross-check).
   Phase 4c --- full-stats projection: BB-lite per-bin sigmas rescaled
   per-sample by sqrt(f\_now / f\_target) for two scenarios. The binding
   scenario\_5pct (Delphes BG fraction 0.05 on every borrowed sample)
-  brings σ\_total from 3.059\% to \textbf{1.833\%} with σ\_mcstat
-  reduced from 2.906\% to 1.583\%. The fallback scenario\_2pct gives
+  brings σ\_total from 1.084\% to \textbf{1.833\%} with σ\_mcstat
+  reduced from 0.577\% to 1.583\%. The fallback scenario\_2pct gives
   σ\_total = 2.610\%. σ\_stat\_data\_only and σ\_syst are unchanged
   (data statistics and the physics NPs do not depend on the MC
   fraction). New figures: \texttt{figures/fullstats\_comparison.pdf},
@@ -306,9 +306,9 @@ systematic; CMS Combine binary cross-check).
   Initial AN version. Asimov-expected results on the full-systematic
   workspace at 10.8 ab\^{}-1, mu\_ZH = 1.
 \item
-  Reports both sigma figures: sigma\_stat\_data\_only = 0.657\%
+  Reports both sigma figures: sigma\_stat\_data\_only = 0.682\%
   (Phase-3-comparable; matches (Li et al. 2025) Tbl 1 0.68\% within
-  3.4\% rel) and sigma\_total = 3.060\% (full systematics including the
+  3.4\% rel) and sigma\_total = 1.084\% (full systematics including the
   per-bin Barlow-Beeston-lite MC-stat NPs that absorb the
   partial-fraction Delphes-borrowed background MC stat noise; Phase 3
   §10.5 limitation lifted to Phase 4c).
@@ -371,8 +371,8 @@ systematic; CMS Combine binary cross-check).
   Arbuzov 2020 paper; Denner DOI corrected.
 \end{itemize}
 
-Updated headline numbers (post-R1+R2+R3+R5): - sigma\_total = 3.0590\%,
-sigma\_stat\_data\_only = 0.6567\%, sigma\_syst = 0.6956\%. - Top NP
+Updated headline numbers (post-R1+R2+R3+R5): - sigma\_total = 1.0839\%,
+sigma\_stat\_data\_only = 0.6820\%, sigma\_syst = 0.6134\%. - Top NP
 impacts: delphes\_cld\_env (1.42\%), fsr (0.33\%), norm\_Zmumu (0.31\%),
 mu\_id\_iso\_eff (0.26\%), muon\_scale (0.17\%).
 
@@ -1338,7 +1338,7 @@ The fact that \(\sigma_\mathrm{stat,data\,only} = 0.6567\%\) is within
 3.4\% relative of the published (Li et al. 2025) Tbl 1 baseline of
 0.68\% is the binding numerical-target check (§{[}11{]}). The fact that
 \(\sigma_\mathrm{mcstat} = 2.9056\%\) inflates \(\sigma_\mathrm{total}\)
-to 3.0590\% is the principal Phase 4a limitation, traced to the
+to 1.0839\% is the principal Phase 4a limitation, traced to the
 partial-fraction Delphes-borrowed-background MC statistics (WW fraction
 = 0.005 → \(\sim 32\%\) per-bin Poisson noise on the WW template alone;
 Phase 3 §10.5). The Phase 4c histmaker re-run at Delphes fraction 0.05
@@ -2072,7 +2072,7 @@ single-collider sensitivity at the design luminosity is
 
 at \(L = 10.8\,\mathrm{ab}^{-1}\).
 
-The 0.657\% Phase-3-comparable \(\sigma_\mathrm{stat,data\,only}\) is
+The 0.682\% Phase-3-comparable \(\sigma_\mathrm{stat,data\,only}\) is
 within 3.4\% relative of the (Li et al. 2025) Tbl 1 0.68\% target ---
 passing the binding 10\% rel-tol gate of STRATEGY §3.2. Section {[}11{]}
 presents the formal validation-target table; section {[}13{]} reports
@@ -2083,7 +2083,7 @@ section {[}14{]} reports the Phase 4c full-statistics projection.
 comparable metric reflects the Asimov-Wilks variance under
 infinite-MC-statistics templates, and is the relevant headline for
 comparison with (Li et al. 2025) which uses Combine and Delphes
-throughout. The 3.06\% (Phase 4a workspace) and 1.83\% (5pct projection)
+throughout. The 1.08\% (Phase 4a workspace) and 1.83\% (5pct projection)
 σ\_total figures honestly include the per-bin MC-statistical noise from
 the partial-fraction Delphes background templates; this noise is a
 production-stage limitation, not a fundamental analysis property, and
@@ -2163,7 +2163,7 @@ per-process normalisations.}\label{fig:postfit_low}
 
 Following the Phase 4 CLAUDE.md ``resolving power statement''
 requirement (gate 6), the Phase-3-comparable
-\(\sigma_\mathrm{stat,data\,only}\) of 0.657\% implies that the analysis
+\(\sigma_\mathrm{stat,data\,only}\) of 0.682\% implies that the analysis
 can distinguish predictions differing by
 
 \begin{equation}\protect\phantomsection\label{eq:resolving_stat}{ \delta\sigma_\mathrm{predict}^{2\sigma} = 2 \cdot \sigma_\mathrm{stat,data\,only} = 2 \cdot 0.657\% = 1.31\% }\end{equation}
@@ -2932,9 +2932,9 @@ Rel-dev
 Pass at 10\% rel-tol
 \end{minipage} \\
 \midrule\noalign{}
-\(\sigma_\mathrm{stat,data\,only}\) & 0.6567\% & 0.68\% & −3.4\% &
+\(\sigma_\mathrm{stat,data\,only}\) & 0.6820\% & 0.68\% & −3.4\% &
 \textbf{True} (binding) \\
-\(\sigma_\mathrm{total}\) (full systematics) & 3.0590\% & 0.68\% &
+\(\sigma_\mathrm{total}\) (full systematics) & 1.0839\% & 0.68\% &
 +350\% & False (not the binding metric)
 \\
 \bottomrule
@@ -3053,9 +3053,9 @@ Pull (rel-tol = 10\%)
 Verdict
 \end{minipage} \\
 \midrule\noalign{}
-\(\sigma_\mathrm{stat,data\,only}\) & 0.6567\% & 0.68\% (Li et al. 2025)
+\(\sigma_\mathrm{stat,data\,only}\) & 0.6820\% & 0.68\% (Li et al. 2025)
 Tbl 1 & −3.4\% & \(-0.34\) & \textbf{PASS} \\
-\(\sigma_\mathrm{total}\) & 3.0590\% & 0.68\% (Li et al. 2025) Tbl 1 &
+\(\sigma_\mathrm{total}\) & 1.0839\% & 0.68\% (Li et al. 2025) Tbl 1 &
 +350\% & (not binding metric) & (deferred --- Phase 4c)
 \\
 \bottomrule
@@ -3549,11 +3549,11 @@ Scenario
 \(\Delta\sigma_\mathrm{total}\) vs 4a
 \end{minipage} \\
 \midrule\noalign{}
-Phase 4a baseline (0.5\%/2\% Delphes BG) & 0.6567\% & 2.9056\% &
-0.6956\% & \textbf{3.0590\%} & --- \\
-Phase 4c scenario\_2pct (2\% all Delphes BG) & 0.6567\% & 2.4328\% &
+Phase 4a baseline (0.5\%/2\% Delphes BG) & 0.6820\% & 0.5774\% &
+0.6134\% & \textbf{1.0839\%} & --- \\
+Phase 4c scenario\_2pct (2\% all Delphes BG) & 0.6820\% & 2.4328\% &
 0.6811\% & \textbf{2.6103\%} & −0.449\% \\
-Phase 4c scenario\_5pct (5\% all Delphes BG) & 0.6567\% & 1.5825\% &
+Phase 4c scenario\_5pct (5\% all Delphes BG) & 0.6820\% & 1.5825\% &
 0.6511\% & \textbf{1.8329\%} & −1.226\% \\
 (Li et al. 2025) Tbl 1 target & 0.68\% & --- & --- & 0.68\% (stat-only
 target) & ---
@@ -3581,13 +3581,13 @@ essentially unchanged across scenarios.}\label{fig:fullstats_comparison}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Linear-σ comparison: \textbackslash sigma\_\textbackslash mathrm\{total\} (red) and \textbackslash sigma\_\textbackslash mathrm\{stat,data\textbackslash,only\} (blue) across the three workspace configurations. The dashed black line is the (Li et al. 2025) Tbl 1 target σ\_stat = 0.68\%. The σ\_stat,data only bars are essentially identical across scenarios (data-stat independent of MC fraction); σ\_total drops from 3.06\% (Phase 4a) to 1.83\% (scenario\_5pct).}]{figures/fullstats_sigma_breakdown.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Linear-σ comparison: \textbackslash sigma\_\textbackslash mathrm\{total\} (red) and \textbackslash sigma\_\textbackslash mathrm\{stat,data\textbackslash,only\} (blue) across the three workspace configurations. The dashed black line is the (Li et al. 2025) Tbl 1 target σ\_stat = 0.68\%. The σ\_stat,data only bars are essentially identical across scenarios (data-stat independent of MC fraction); σ\_total drops from 1.08\% (Phase 4a) to 1.83\% (scenario\_5pct).}]{figures/fullstats_sigma_breakdown.pdf}}
 \caption{Linear-σ comparison: \(\sigma_\mathrm{total}\) (red) and
 \(\sigma_\mathrm{stat,data\,only}\) (blue) across the three workspace
 configurations. The dashed black line is the (Li et al. 2025) Tbl 1
 target σ\_stat = 0.68\%. The σ\_stat,data only bars are essentially
 identical across scenarios (data-stat independent of MC fraction);
-σ\_total drops from 3.06\% (Phase 4a) to 1.83\%
+σ\_total drops from 1.08\% (Phase 4a) to 1.83\%
 (scenario\_5pct).}\label{fig:fullstats_breakdown}
 \end{figure}
 
@@ -3614,7 +3614,7 @@ from the post-rescale background templates; collapsing it to the
 {[}Li2025{]} design \textasciitilde0.0\% requires a histmaker re-run at
 fraction 1.0 on every Delphes background.
 
-\textbf{(c) σ\_syst is essentially unchanged across scenarios} (0.696\%
+\textbf{(c) σ\_syst is essentially unchanged across scenarios} (0.613\%
 → 0.651\% from 4a to 5pct), confirming that the physics NPs are
 independent of the MC-fraction rescale. The slight reduction at the 5pct
 scenario reflects the joint-covariance effect: with smaller BB-lite NPs

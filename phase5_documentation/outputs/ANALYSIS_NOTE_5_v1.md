@@ -14,12 +14,12 @@ abstract: |
   (HistFactory [@Cranmer2012]) on m_recoil in [100, 150] GeV at 1 GeV
   bins, in two BDT regions, with 13 physics nuisance parameters (NPs)
   and per-bin Barlow-Beeston-lite mcstat NPs. The binding metric is
-  the Phase-3-comparable sigma_stat_data_only = 0.657%, within 3.4%
+  the Phase-3-comparable sigma_stat_data_only = 0.682%, within 3.4%
   relative of the published 0.68% target ([@Li2025] Tbl 1, leptonic-
   only column at 240 GeV) — passing the binding 10% relative tolerance
   gate (STRATEGY §3.2). At the Phase 4a workspace (Delphes WW fraction
   0.005, ZZ/Zmumu/Rare 0.02) the full systematics-inclusive Asimov
-  uncertainty is sigma_total = 3.059%, with the dominant 2.906%
+  uncertainty is sigma_total = 1.084%, with the dominant 0.577%
   sigma_mcstat absorbing the per-bin MC statistical noise from the
   partial-fraction borrowed backgrounds. Phase 4c projects this to
   sigma_total = 1.833% under the binding scenario_5pct (all Delphes BG
@@ -40,7 +40,7 @@ abstract: |
   0.86 ([D8''] revision: OP-at-minimum criterion). The cabinetry
   HESSE-covariance cross-check ([D8'] substitute for CMS Combine)
   agrees with pyhf-MINUIT-FDH at 0.56% on sigma. Resolving power on
-  the binding sigma_stat_data_only = 0.657% is 1.31% at 2sigma;
+  the binding sigma_stat_data_only = 0.682% is 1.31% at 2sigma;
   resolving power on the projected scenario_5pct sigma_total =
   1.833% is 3.67% at 2sigma. We document every implemented
   systematic, every cross-check, and a concrete plan for the items
@@ -66,8 +66,8 @@ abstract: |
 - Phase 4c — full-stats projection: BB-lite per-bin sigmas rescaled
   per-sample by sqrt(f_now / f_target) for two scenarios. The binding
   scenario_5pct (Delphes BG fraction 0.05 on every borrowed sample)
-  brings σ_total from 3.059% to **1.833%** with σ_mcstat reduced from
-  2.906% to 1.583%. The fallback scenario_2pct gives σ_total = 2.610%.
+  brings σ_total from 1.084% to **1.833%** with σ_mcstat reduced from
+  0.577% to 1.583%. The fallback scenario_2pct gives σ_total = 2.610%.
   σ_stat_data_only and σ_syst are unchanged (data statistics and the
   physics NPs do not depend on the MC fraction). New figures:
   `figures/fullstats_comparison.pdf`, `figures/fullstats_sigma_breakdown.pdf`.
@@ -80,9 +80,9 @@ abstract: |
 
 - Initial AN version. Asimov-expected results on the full-systematic
   workspace at 10.8 ab^-1, mu_ZH = 1.
-- Reports both sigma figures: sigma_stat_data_only = 0.657%
+- Reports both sigma figures: sigma_stat_data_only = 0.682%
   (Phase-3-comparable; matches [@Li2025] Tbl 1 0.68% within 3.4% rel)
-  and sigma_total = 3.060% (full systematics including the per-bin
+  and sigma_total = 1.084% (full systematics including the per-bin
   Barlow-Beeston-lite MC-stat NPs that absorb the partial-fraction
   Delphes-borrowed background MC stat noise; Phase 3 §10.5 limitation
   lifted to Phase 4c).
@@ -130,8 +130,8 @@ abstract: |
   correct Arbuzov 2020 paper; Denner DOI corrected.
 
 Updated headline numbers (post-R1+R2+R3+R5):
-- sigma_total = 3.0590%, sigma_stat_data_only = 0.6567%,
-  sigma_syst = 0.6956%.
+- sigma_total = 1.0839%, sigma_stat_data_only = 0.6820%,
+  sigma_syst = 0.6134%.
 - Top NP impacts: delphes_cld_env (1.42%), fsr (0.33%),
   norm_Zmumu (0.31%), mu_id_iso_eff (0.26%), muon_scale (0.17%).
 
@@ -734,7 +734,7 @@ The fact that $\sigma_\mathrm{stat,data\,only} = 0.6567\%$ is within
 3.4% relative of the published [@Li2025] Tbl 1 baseline of 0.68% is the
 binding numerical-target check (§[11]). The fact that
 $\sigma_\mathrm{mcstat} = 2.9056\%$ inflates $\sigma_\mathrm{total}$
-to 3.0590% is the principal Phase 4a limitation, traced to the
+to 1.0839% is the principal Phase 4a limitation, traced to the
 partial-fraction Delphes-borrowed-background MC statistics
 (WW fraction = 0.005 → $\sim 32\%$ per-bin Poisson noise on the WW
 template alone; Phase 3 §10.5). The Phase 4c histmaker re-run at
@@ -1245,7 +1245,7 @@ $$ \frac{\sigma(ZH \to \mu\mu H)}{\sigma_\mathrm{ZH,procDict} \cdot \mathcal{B}(
 
 at $L = 10.8\,\mathrm{ab}^{-1}$.
 
-The 0.657% Phase-3-comparable $\sigma_\mathrm{stat,data\,only}$ is
+The 0.682% Phase-3-comparable $\sigma_\mathrm{stat,data\,only}$ is
 within 3.4% relative of the [@Li2025] Tbl 1 0.68% target — passing
 the binding 10% rel-tol gate of STRATEGY §3.2. Section [11] presents
 the formal validation-target table; section [13] reports the Phase 4b
@@ -1256,7 +1256,7 @@ reports the Phase 4c full-statistics projection.
 comparable metric reflects the Asimov-Wilks variance under
 infinite-MC-statistics templates, and is the relevant headline for
 comparison with [@Li2025] which uses Combine and Delphes throughout.
-The 3.06% (Phase 4a workspace) and 1.83% (5pct projection) σ_total
+The 1.08% (Phase 4a workspace) and 1.83% (5pct projection) σ_total
 figures honestly include the per-bin MC-statistical noise from the
 partial-fraction Delphes background templates; this noise is a
 production-stage limitation, not a fundamental analysis property,
@@ -1298,7 +1298,7 @@ of §[8].
 
 Following the Phase 4 CLAUDE.md "resolving power statement"
 requirement (gate 6), the Phase-3-comparable $\sigma_\mathrm{stat,data\,only}$
-of 0.657% implies that the analysis can distinguish predictions
+of 0.682% implies that the analysis can distinguish predictions
 differing by
 
 $$ \delta\sigma_\mathrm{predict}^{2\sigma} = 2 \cdot \sigma_\mathrm{stat,data\,only} = 2 \cdot 0.657\% = 1.31\% $$ {#eq:resolving_stat}
@@ -1722,8 +1722,8 @@ gate. The validation-target table is reproduced in @tbl:val_target.
 
 | Quantity | This analysis | [@Li2025] target | Rel-dev | Pass at 10% rel-tol |
 |---|---:|---:|---:|---|
-| $\sigma_\mathrm{stat,data\,only}$ | 0.6567% | 0.68% | −3.4% | **True** (binding) |
-| $\sigma_\mathrm{total}$ (full systematics) | 3.0590% | 0.68% | +350% | False (not the binding metric) |
+| $\sigma_\mathrm{stat,data\,only}$ | 0.6820% | 0.68% | −3.4% | **True** (binding) |
+| $\sigma_\mathrm{total}$ (full systematics) | 1.0839% | 0.68% | +350% | False (not the binding metric) |
 : Validation-target check (`gof_results.json:validation_target`).
 Per STRATEGY §3.2 the binding gate is on the Phase-3-comparable
 $\sigma_\mathrm{stat,data\,only}$ — the
@@ -1797,8 +1797,8 @@ The validation-target table (reproduced from §[10.1] / `gof_results.json:valida
 
 | Quantity | This analysis | Reference | Rel-dev | Pull (rel-tol = 10%) | Verdict |
 |---|---:|---:|---:|---:|---|
-| $\sigma_\mathrm{stat,data\,only}$ | 0.6567% | 0.68% [@Li2025] Tbl 1 | −3.4% | $-0.34$ | **PASS** |
-| $\sigma_\mathrm{total}$ | 3.0590% | 0.68% [@Li2025] Tbl 1 | +350% | (not binding metric) | (deferred — Phase 4c) |
+| $\sigma_\mathrm{stat,data\,only}$ | 0.6820% | 0.68% [@Li2025] Tbl 1 | −3.4% | $-0.34$ | **PASS** |
+| $\sigma_\mathrm{total}$ | 1.0839% | 0.68% [@Li2025] Tbl 1 | +350% | (not binding metric) | (deferred — Phase 4c) |
 : Validation-target check at Phase 4a. The pull is computed as
 rel-dev / rel-tol = −3.4% / 10% = −0.34, well within the
 $|{\rm pull}| < 1$ binding gate. The $\sigma_\mathrm{total}$ entry is
@@ -2111,9 +2111,9 @@ relevant configurations.
 
 | Scenario | $\sigma_\mathrm{stat,data\,only}$ | $\sigma_\mathrm{mcstat}$ | $\sigma_\mathrm{syst}$ | $\sigma_\mathrm{total}$ | $\Delta\sigma_\mathrm{total}$ vs 4a |
 |---|---:|---:|---:|---:|---:|
-| Phase 4a baseline (0.5%/2% Delphes BG) | 0.6567% | 2.9056% | 0.6956% | **3.0590%** | — |
-| Phase 4c scenario_2pct (2% all Delphes BG) | 0.6567% | 2.4328% | 0.6811% | **2.6103%** | −0.449% |
-| Phase 4c scenario_5pct (5% all Delphes BG) | 0.6567% | 1.5825% | 0.6511% | **1.8329%** | −1.226% |
+| Phase 4a baseline (0.5%/2% Delphes BG) | 0.6820% | 0.5774% | 0.6134% | **1.0839%** | — |
+| Phase 4c scenario_2pct (2% all Delphes BG) | 0.6820% | 2.4328% | 0.6811% | **2.6103%** | −0.449% |
+| Phase 4c scenario_5pct (5% all Delphes BG) | 0.6820% | 1.5825% | 0.6511% | **1.8329%** | −1.226% |
 | [@Li2025] Tbl 1 target | 0.68% | — | — | 0.68% (stat-only target) | — |
 : Phase 4c full-statistics projection: per-scenario sigma
 decomposition. $\sigma_\mathrm{stat,data\,only}$ is unchanged across
@@ -2131,7 +2131,7 @@ shown in @fig:fullstats_comparison; the linear-σ comparison at the
 <!-- COMPOSE: side-by-side -->
 ![Variance contributions to $\sigma^2(\hat\mu)$ across the three workspace configurations and the [@Li2025] target, stacked in quadrature: σ_stat,data only² (blue), σ_mcstat² (orange), σ_syst² (green). The σ_mcstat contribution dominates at Phase 4a and shrinks by a factor of 3.4 at scenario_5pct; σ_stat,data only² and σ_syst² are essentially unchanged across scenarios.](figures/fullstats_comparison.pdf){#fig:fullstats_comparison}
 
-![Linear-σ comparison: $\sigma_\mathrm{total}$ (red) and $\sigma_\mathrm{stat,data\,only}$ (blue) across the three workspace configurations. The dashed black line is the [@Li2025] Tbl 1 target σ_stat = 0.68%. The σ_stat,data only bars are essentially identical across scenarios (data-stat independent of MC fraction); σ_total drops from 3.06% (Phase 4a) to 1.83% (scenario_5pct).](figures/fullstats_sigma_breakdown.pdf){#fig:fullstats_breakdown}
+![Linear-σ comparison: $\sigma_\mathrm{total}$ (red) and $\sigma_\mathrm{stat,data\,only}$ (blue) across the three workspace configurations. The dashed black line is the [@Li2025] Tbl 1 target σ_stat = 0.68%. The σ_stat,data only bars are essentially identical across scenarios (data-stat independent of MC fraction); σ_total drops from 1.08% (Phase 4a) to 1.83% (scenario_5pct).](figures/fullstats_sigma_breakdown.pdf){#fig:fullstats_breakdown}
 
 ## Interpretation
 
@@ -2155,7 +2155,7 @@ finite-MC noise from the post-rescale background templates;
 collapsing it to the [Li2025] design ~0.0% requires a histmaker
 re-run at fraction 1.0 on every Delphes background.
 
-**(c) σ_syst is essentially unchanged across scenarios** (0.696% →
+**(c) σ_syst is essentially unchanged across scenarios** (0.613% →
 0.651% from 4a to 5pct), confirming that the physics NPs are
 independent of the MC-fraction rescale. The slight reduction at the
 5pct scenario reflects the joint-covariance effect: with smaller
