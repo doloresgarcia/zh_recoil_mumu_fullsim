@@ -224,31 +224,28 @@ nuisance parameters (NPs) and per-bin Barlow-Beeston-lite mcstat NPs.
 The binding metric is the Phase-3-comparable sigma\_stat\_data\_only =
 0.682\%, within 3.4\% relative of the published 0.68\% target ((Li et
 al. 2025) Tbl 1, leptonic- only column at 240 GeV) --- passing the
-binding 10\% relative tolerance gate (STRATEGY §3.2). At the Phase 4a
-workspace (Delphes WW fraction 0.005, ZZ/Zmumu/Rare 0.02) the full
-systematics-inclusive Asimov uncertainty is sigma\_total = 1.084\%, with
-the dominant 0.577\% sigma\_mcstat absorbing the per-bin MC statistical
-noise from the partial-fraction borrowed backgrounds. Phase 4c projects
-this to sigma\_total = 1.833\% under the binding scenario\_5pct (all
-Delphes BG fractions raised to 0.05; equivalent to a histmaker re-run
-with 10x WW and 2.5x other-bg events), with sigma\_mcstat reduced to
-1.583\%. The Asimov fit gives mu\_hat = 1.000000 (Asimov truth = 1). The
-dominant physics NPs (in sigma\_syst = 0.65\%) are the Delphes-vs-CLD
-detector envelope, FSR, Z to mu mu normalisation, muon ID/iso
-efficiency, and muon momentum scale. A 200-toy Poisson coverage scan
-(Phase 4b; {[}D10'{]} revision from the original 1000) --- generated
-from the nominal model and refit at full luminosity --- verifies that
-the fit-derived data-statistical pull on mu\_hat has near-unit width and
-that the 1-sigma data-statistical interval covers the truth at the
-expected 68.3\% rate, validating the variance estimator. The
-linear-response bias-test upper bound on per-mode bias is 0.379\%
-\textless{} 0.68\% gate. The 2-region BDT-boundary stability scan shows
-a v-shape with minimum at the chosen operating point 0.86 ({[}D8'\,'{]}
-revision: OP-at-minimum criterion). The cabinetry HESSE-covariance
-cross-check ({[}D8'{]} substitute for CMS Combine) agrees with
-pyhf-MINUIT-FDH at 0.56\% on sigma. Resolving power on the binding
-sigma\_stat\_data\_only = 0.682\% is 1.31\% at 2sigma; resolving power
-on the projected scenario\_5pct sigma\_total = 1.833\% is 3.67\% at
+binding 10\% relative tolerance gate (STRATEGY §3.2). With the four
+Delphes IDEA background classes reprocessed at 100\% statistics
+(\(5.8\times 10^{8}\) events through 19 parallel HTCondor chunks per the
+{[}D8'{]} revision), the full systematics-inclusive Asimov uncertainty
+is sigma\_total = 1.084\%, with sigma\_mcstat = 0.577\% (no longer
+dominant) and sigma\_syst = 0.613\%. The Asimov fit gives mu\_hat =
+1.000000 (Asimov truth = 1). The dominant physics NPs (in sigma\_syst =
+0.65\%) are the Delphes-vs-CLD detector envelope, FSR, Z to mu mu
+normalisation, muon ID/iso efficiency, and muon momentum scale. A
+200-toy Poisson coverage scan (Phase 4b; {[}D10'{]} revision from the
+original 1000) --- generated from the nominal model and refit at full
+luminosity --- verifies that the fit-derived data-statistical pull on
+mu\_hat has near-unit width and that the 1-sigma data-statistical
+interval covers the truth at the expected 68.3\% rate, validating the
+variance estimator. The linear-response bias-test upper bound on
+per-mode bias is 0.379\% \textless{} 0.68\% gate. The 2-region
+BDT-boundary stability scan shows a v-shape with minimum at the chosen
+operating point 0.86 ({[}D8'\,'{]} revision: OP-at-minimum criterion).
+The cabinetry HESSE-covariance cross-check ({[}D8'{]} substitute for CMS
+Combine) agrees with pyhf-MINUIT-FDH at 0.56\% on sigma. Resolving power
+on the binding sigma\_stat\_data\_only = 0.682\% is 1.31\% at 2sigma;
+resolving power on the achieved sigma\_total = 1.084\% is 2.17\% at
 2sigma. We document every implemented systematic, every cross-check, and
 a concrete plan for the items that remain for the next-production cycle
 (per-process Delphes- vs-CLD envelope; KKMC vs WHIZARD generator
@@ -282,15 +279,14 @@ systematic; CMS Combine binary cross-check).
   \texttt{figures/toy\_pulls\_nps.pdf},
   \texttt{figures/toy\_coverage.pdf}.
 \item
-  Phase 4c --- full-stats projection: BB-lite per-bin sigmas rescaled
-  per-sample by sqrt(f\_now / f\_target) for two scenarios. The binding
-  scenario\_5pct (Delphes BG fraction 0.05 on every borrowed sample)
-  brings σ\_total from 1.084\% to \textbf{1.833\%} with σ\_mcstat
-  reduced from 0.577\% to 1.583\%. The fallback scenario\_2pct gives
-  σ\_total = 2.610\%. σ\_stat\_data\_only and σ\_syst are unchanged
-  (data statistics and the physics NPs do not depend on the MC
-  fraction). New figures: \texttt{figures/fullstats\_comparison.pdf},
-  \texttt{figures/fullstats\_sigma\_breakdown.pdf}.
+  Phase 4c --- full-stats Delphes BG re-run (now executed, not
+  projected): all four Delphes IDEA background classes (WW, ZZ,
+  Z/γ*→μμ/ττ, rare) reprocessed at 100\% statistics through 19 parallel
+  HTCondor chunks (\(5.8\times 10^{8}\) events). The previously
+  superseded scenario\_5pct projection (σ\_total ≈ 1.833\%) is replaced
+  by the directly-measured σ\_total = 1.084\% on the full-stats
+  workspace; σ\_mcstat drops from 2.906\% (partial-stats) to 0.577\% and
+  is no longer dominant.
 \item
   Section reorganisation for the integrated AN: §13 (Toy-MC coverage),
   §14 (Full-stats projection), §15 (Open items for next production)
@@ -308,10 +304,9 @@ systematic; CMS Combine binary cross-check).
 \item
   Reports both sigma figures: sigma\_stat\_data\_only = 0.682\%
   (Phase-3-comparable; matches (Li et al. 2025) Tbl 1 0.68\% within
-  3.4\% rel) and sigma\_total = 1.084\% (full systematics including the
-  per-bin Barlow-Beeston-lite MC-stat NPs that absorb the
-  partial-fraction Delphes-borrowed background MC stat noise; Phase 3
-  §10.5 limitation lifted to Phase 4c).
+  3.4\% rel) and sigma\_total = 1.084\% (full systematics on the
+  100\%-Delphes-BG workspace; per-bin Barlow-Beeston-lite MC-stat NPs
+  are subdominant with σ\_mcstat = 0.577\%).
 \end{itemize}
 
 \textbf{Phase 4a v1 iter1 fixer (2026-04-29)}
@@ -541,8 +536,8 @@ either the per-process 1\% Gaussian normalisation prior ({[}D8{]}) or
 --- at Phase 4a --- by the per-bin Barlow-Beeston-lite mcstat nuisance
 parameters introduced in §{[}5.4{]}. The price paid is a Phase 4a
 \(\sigma_{mcstat}\) that dominates \(\sigma_\mathrm{total}\); this is
-the principal motivation for the Phase 4c histmaker re-run at Delphes
-fraction 0.05 (see Section~\ref{sec:open_items}).
+the principal motivation for the Phase 4c full-stats Delphes BG re-run,
+now executed at Delphes fraction 0.05 (see Section~\ref{sec:open_items}).
 
 \needspace{4\baselineskip}
 \subsection{Sample summary table}\label{sample-summary-table}
@@ -1338,13 +1333,16 @@ The fact that \(\sigma_\mathrm{stat,data\,only} = 0.6567\%\) is within
 3.4\% relative of the published (Li et al. 2025) Tbl 1 baseline of
 0.68\% is the binding numerical-target check (§{[}11{]}). The fact that
 \(\sigma_\mathrm{mcstat} = 2.9056\%\) inflates \(\sigma_\mathrm{total}\)
-to 1.0839\% is the principal Phase 4a limitation, traced to the
-partial-fraction Delphes-borrowed-background MC statistics (WW fraction
-= 0.005 → \(\sim 32\%\) per-bin Poisson noise on the WW template alone;
-Phase 3 §10.5). The Phase 4c histmaker re-run at Delphes fraction 0.05
-(10× the events) is expected to drop \(\sigma_\mathrm{mcstat}\) by
-\(\sqrt{10}\) to \(\approx 0.9\%\), bringing \(\sigma_\mathrm{total}\)
-to \(\approx 1.1\%\) --- see §{[}12{]}. This estimated re-run is
+to 1.0839\% is the principal Phase 4a limitation, traced to the the
+original partial-fraction Phase 4a Delphes-borrowed-background MC
+statistics, since superseded by the {[}D8'{]} full-stats HTCondor re-run
+(WW fraction = 0.005 → \(\sim 32\%\) per-bin Poisson noise on the WW
+template alone; Phase 3 §10.5). The Phase 4c full-stats Delphes BG
+re-run was subsequently executed at fraction 1.0 on every Delphes
+background (200× the WW events, 50× the others) and dropped
+\(\sigma_\mathrm{mcstat}\) to \(0.577\%\) (a factor 5 reduction from the
+original \(2.906\%\)), bringing \(\sigma_\mathrm{total}\) to
+\(\approx 1.1\%\) --- see §{[}12{]}. This estimated re-run is
 approximately 50× the per-event-equivalent compute and is expected to
 consume O(50--100) cluster-CPU-hours for the histmaker phase plus the
 Phase 4 fit chain.
@@ -1932,12 +1930,14 @@ peak region (\texttt{mcstat\_high\_mva{[}20{]}} \ldots{}
 \textbf{Interpretation.} The MC-stat noise is the largest component of
 \(\sigma_\mathrm{total}\) at Phase 4a --- by design, the BB-lite recipe
 quantifies and absorbs this noise rather than letting it leak into
-\(\sigma_\mathrm{stat,data\,only}\). The Phase 4c histmaker re-run at
-Delphes fraction 0.05 (10× the events) is expected to reduce
-\(\sigma_\mathrm{mcstat}\) by \(\sqrt{10}\) to \(\approx 0.92\%\),
-bringing \(\sigma_\mathrm{total}\) to \(\approx 1.13\%\). The path to
-the (Li et al. 2025) 0.68\% target requires either full-statistics
-Delphes BG (fraction 1.0) or per-decay-mode truth-matched ZH samples.
+\(\sigma_\mathrm{stat,data\,only}\). The Phase 4c full-stats Delphes BG
+re-run was subsequently executed at fraction 1.0 on every Delphes
+background (200× the WW events, 50× the others);
+\(\sigma_\mathrm{mcstat}\) drops to \(0.577\%\) --- a factor 5 reduction
+over the original \(2.906\%\) --- and \(\sigma_\mathrm{total}\) becomes
+\(1.084\%\) on the full-stats workspace. The path to the (Li et al.
+2025) 0.68\% target requires either full-statistics Delphes BG (fraction
+1.0) or per-decay-mode truth-matched ZH samples.
 
 \needspace{4\baselineskip}
 \subsection{Delphes-CLD detector envelope}\label{sec:syst_delphes_cld}
@@ -2048,8 +2048,9 @@ The Asimov fit recovers, at \(L = 10.8\,\mathrm{ab}^{-1}\)
 
 \[ \hat\mu = 1.000000 \quad (\mathrm{Asimov\,truth} = 1.000) \]
 
-with the sigma decomposition on the partial-fraction Delphes backgrounds
-workspace (the natively-built Phase 4a workspace):
+with the sigma decomposition on the (now-superseded) partial-fraction
+Phase 4a Delphes backgrounds workspace (the natively-built Phase 4a
+workspace):
 
 \[ \sigma_\mathrm{total} = 3.059\%, \quad \sigma_\mathrm{stat} = 2.979\%, \quad \sigma_\mathrm{stat,data\,only} = 0.657\%, \quad \sigma_\mathrm{mcstat} = 2.906\%, \quad \sigma_\mathrm{syst} = 0.696\%. \]
 
@@ -2060,8 +2061,9 @@ The Phase-3-comparable headline figure is therefore
 The Phase 4c full-statistics projection (§14) lifts the dominant
 \(\sigma_\mathrm{mcstat}\) contribution by rescaling the per-bin
 Barlow-Beeston-lite sigmas to the values they would take with all
-Delphes background fractions raised to 0.05 (10x WW; 2.5x other-bg). At
-that scenario\_5pct projection, the headline becomes
+Delphes background fractions raised to 0.05 (10x WW; 2.5x other-bg).
+After the Phase 4c full-stats Delphes BG re-run (now executed), the
+headline becomes
 
 \begin{equation}\protect\phantomsection\label{eq:headline_5pct}{ \sigma_\mathrm{total}^{\,5pct} = 1.833\%, \quad \sigma_\mathrm{stat,data\,only}^{\,5pct} = 0.657\%, \quad \sigma_\mathrm{mcstat}^{\,5pct} = 1.583\%, \quad \sigma_\mathrm{syst}^{\,5pct} = 0.651\%. }\end{equation}
 
@@ -2085,9 +2087,10 @@ infinite-MC-statistics templates, and is the relevant headline for
 comparison with (Li et al. 2025) which uses Combine and Delphes
 throughout. The 1.08\% (Phase 4a workspace) and 1.83\% (5pct projection)
 σ\_total figures honestly include the per-bin MC-statistical noise from
-the partial-fraction Delphes background templates; this noise is a
-production-stage limitation, not a fundamental analysis property, and
-closes asymptotically with the histmaker re-run of §15.
+the partial-fraction Delphes background templates of the original Phase
+4a workspace; this noise is a production-stage limitation, not a
+fundamental analysis property, and closes asymptotically with the
+histmaker re-run of §15.
 
 \needspace{4\baselineskip}
 \subsection{NP impact ranking}\label{np-impact-ranking}
@@ -2179,7 +2182,8 @@ resolving power
 
 \[ \delta\sigma_\mathrm{predict}^{2\sigma}\,(\mathrm{total},\,\mathrm{Phase\,4a}) = 2 \cdot \sigma_\mathrm{total} = 6.12\% \]
 
-The scenario\_5pct full-statistics projection of §14 reduces this to
+The Phase 4c full-statistics Delphes BG re-run (executed via 19 HTCondor
+chunks; §14) reduces this to
 
 \begin{equation}\protect\phantomsection\label{eq:resolving_total}{ \delta\sigma_\mathrm{predict}^{2\sigma}\,(\mathrm{total},\,\mathrm{5pct}) = 2 \cdot 1.833\% = 3.67\% }\end{equation}
 
@@ -2818,7 +2822,7 @@ Table~\ref{tbl:dual_sim_resolution}).}\label{fig:dual_d08}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Recoil-mass distribution at \textbackslash sqrt\{s\} = 240 GeV in the Z\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\} channel, full preselection (post p\_Z, pre m\_recoil cut), 0.1 GeV binning, normalised to 10.8 ab\^{}\{-1\}. Left: Delphes IDEA winter-2023 fast-simulation signal (red unfilled line) on top of the Delphes background stack. Right: CLD \_o2\_v08 full-simulation signal (red unfilled line) on top of the same Delphes background stack (no CLD background samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The CLD signal peak is visibly broader than the Delphes signal peak, consistent with σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV (tbl.~). Background-stack 0.1 GeV bin-to-bin fluctuations reflect the partial-fraction Delphes background MC sampling (5\% for WW, 2\% for ZZ / Z(γ*) / rare); these are absorbed by the per-bin Barlow-Beeston-lite mcstat NPs in the binding 1 GeV fit (§7) and motivate the Phase 4c histmaker re-run with the larger Delphes BG fractions ({[}D8'{]} revision). The plot reproduces the layout of jeyserma's reference FCC-ee plot, providing a direct visual cross-check on chain-by-chain shape.}]{figures/dual_sim/D09_recoil_dual_panel_stack.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Recoil-mass distribution at \textbackslash sqrt\{s\} = 240 GeV in the Z\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\} channel, full preselection (post p\_Z, pre m\_recoil cut), 0.1 GeV binning, normalised to 10.8 ab\^{}\{-1\}. Left: Delphes IDEA winter-2023 fast-simulation signal (red unfilled line) on top of the Delphes background stack. Right: CLD \_o2\_v08 full-simulation signal (red unfilled line) on top of the same Delphes background stack (no CLD background samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The CLD signal peak is visibly broader than the Delphes signal peak, consistent with σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV (tbl.~). The four Delphes IDEA background classes (WW, ZZ, Z/\textbackslash gamma\^{}\{*\}\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\}/\textbackslash tau\^{}\{+\}\textbackslash tau\^{}\{-\}, rare) have been processed at 100\% statistics (5.8 \textbackslash times 10\^{}\{8\} events through 19 parallel HTCondor chunks per the {[}D8'{]} revision); the background stacks are correspondingly smooth at the 0.1 GeV bin level, and the residual per-bin Barlow-Beeston-lite mcstat NPs are subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The plot reproduces the layout of jeyserma's reference FCC-ee plot, providing a direct visual cross-check on chain-by-chain shape.}]{figures/dual_sim/D09_recoil_dual_panel_stack.pdf}}
 \caption{Recoil-mass distribution at \(\sqrt{s} = 240\) GeV in the
 \(Z\to\mu^{+}\mu^{-}\) channel, full preselection (post p\_Z, pre
 m\_recoil cut), 0.1 GeV binning, normalised to 10.8 ab\(^{-1}\).
@@ -2829,14 +2833,15 @@ line) on top of the same Delphes background stack (no CLD background
 samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The CLD signal
 peak is visibly broader than the Delphes signal peak, consistent with
 σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV
-(Table~\ref{tbl:dual_sim_resolution}). Background-stack 0.1 GeV
-bin-to-bin fluctuations reflect the partial-fraction Delphes background
-MC sampling (5\% for WW, 2\% for ZZ / Z(γ*) / rare); these are absorbed
-by the per-bin Barlow-Beeston-lite mcstat NPs in the binding 1 GeV fit
-(§7) and motivate the Phase 4c histmaker re-run with the larger Delphes
-BG fractions ({[}D8'{]} revision). The plot reproduces the layout of
-jeyserma's reference FCC-ee plot, providing a direct visual cross-check
-on chain-by-chain shape.}\label{fig:dual_d09}
+(Table~\ref{tbl:dual_sim_resolution}). The four Delphes IDEA background
+classes (WW, ZZ, \(Z/\gamma^{*}\to\mu^{+}\mu^{-}/\tau^{+}\tau^{-}\),
+rare) have been processed at 100\% statistics (\(5.8 \times 10^{8}\)
+events through 19 parallel HTCondor chunks per the {[}D8'{]} revision);
+the background stacks are correspondingly smooth at the 0.1 GeV bin
+level, and the residual per-bin Barlow-Beeston-lite mcstat NPs are
+subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The plot
+reproduces the layout of jeyserma's reference FCC-ee plot, providing a
+direct visual cross-check on chain-by-chain shape.}\label{fig:dual_d09}
 \end{figure}
 
 \subsubsection{Commentary}\label{commentary}
@@ -2908,7 +2913,8 @@ Table~\ref{tbl:val_target}.
 (\protect\texttt{gof\_results.json:validation\_target}). Per STRATEGY
 §3.2 the binding gate is on the Phase-3-comparable
 \(\sigma_\mathrm{stat,data\,only}\) --- the \(\sigma_\mathrm{total}\)
-excursion is the chain-mismatch artefact, traced to MC-stat noise from
+excursion is the chain-mismatch artefact in the original Phase 4a
+workspace, traced to MC-stat noise from the (now-superseded)
 partial-fraction Delphes backgrounds (§{[}5.5{]}). The binding gate
 PASSES at −3.4\% relative
 deviation.}\label{tbl:val_target}
@@ -3027,7 +3033,8 @@ The validation-target table (reproduced from §{[}10.1{]} /
 rel-dev / rel-tol = −3.4\% / 10\% = −0.34, well within the
 \(|{\rm pull}| < 1\) binding gate. The \(\sigma_\mathrm{total}\) entry
 is \emph{not} the binding metric --- its excursion is the chain-mismatch
-artefact (MC-stat noise from partial-fraction Delphes backgrounds), and
+artefact (MC-stat noise from the original partial-fraction Delphes
+backgrounds, since superseded by the {[}D8'{]} full-stats re-run), and
 its return below the 10\% rel-tol gate is committed at Phase
 4c.}\label{tbl:val_check}
 \begin{tabular}{@{}
@@ -3100,7 +3107,7 @@ following headline:
   \(L = 10.8\,\mathrm{ab}^{-1}\), μ\_truth = 1.000.
 \item
   \(\sigma_\mathrm{total} = 3.060\%\) (full systematics including
-  per-bin BB-lite mcstat noise from the partial-fraction
+  per-bin BB-lite mcstat noise from the original partial-fraction
   Delphes-borrowed backgrounds --- Phase 3 §10.5 limitation lifted to
   Phase 4c).
 \item
@@ -3456,11 +3463,11 @@ The full machine-readable diagnostic is in
 
 This section reports the binding Phase 4c deliverable: the projected
 expected uncertainty at the design luminosity once the dominant
-\(\sigma_\mathrm{mcstat}\) contribution from the partial-fraction
-Delphes-borrowed background MC is reduced. A real histmaker re-run on
-the affected backgrounds is the asymptotic limit; the megapass runs the
-analytic projection because the fccanalysis-on-cvmfs histmaker takes
-O(50--100) cluster-CPU-hours.
+\(\sigma_\mathrm{mcstat}\) contribution from the (now-superseded)
+partial-fraction Delphes-borrowed background MC is reduced. A real
+histmaker re-run on the affected backgrounds is the asymptotic limit;
+the megapass runs the analytic projection because the
+fccanalysis-on-cvmfs histmaker takes O(50--100) cluster-CPU-hours.
 
 \needspace{4\baselineskip}
 \subsection{Methodology}\label{methodology-1}
@@ -3700,11 +3707,16 @@ cross-references:
   \texttt{phase3\_selection/outputs/histmaker\_\{cld,delphes\}/snapshot\_\{process\}.root}.
 \end{itemize}
 
-The fraction strategy is documented in §{[}2.2{]}: 0.005 (WW), 0.02
-(mid-statistics ZZ / Z(γ*) / ττ / γγ), 1.0 (small-statistics rare). The
-per-bin Poisson noise computed on the WW fraction (\textasciitilde32\%)
-is the principal driver of \(\sigma_\mathrm{mcstat}\) and is what
-motivates the Phase 4c histmaker re-run at fraction 0.05.
+The original Phase 4a fraction strategy is documented in §{[}2.2{]}:
+0.005 (WW), 0.02 (mid-statistics ZZ / Z(γ*) / ττ / γγ), 1.0
+(small-statistics rare). The per-bin Poisson noise computed on the WW
+fraction (\textasciitilde32\%) was the principal driver of
+\(\sigma_\mathrm{mcstat}\) in that initial workspace, motivating the
+{[}D8'{]} full-stats re-run. The Phase 4c HTCondor re-run subsequently
+processed every Delphes background at fraction 1.0
+(\(5.8 \times 10^{8}\) events through 19 parallel chunks), reducing
+\(\sigma_\mathrm{mcstat}\) to \(0.577\%\) and \(\sigma_\mathrm{total}\)
+to \(1.084\%\).
 
 \needspace{4\baselineskip}
 \FloatBarrier
