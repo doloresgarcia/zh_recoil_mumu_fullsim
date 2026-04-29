@@ -23,12 +23,18 @@ HERE = REPO_ROOT / "phase3_selection" / "src"
 sys.path.insert(0, str(HERE))
 
 # Re-use build_graph etc. from histmaker_delphes.
+import histmaker_delphes as _hd  # noqa: E402
 from histmaker_delphes import build_graph  # noqa: F401, E402
 
 PROC_NAME = os.environ["FCC_HISTMAKER_PROC"]
 CHUNK_IDX = os.environ.get("FCC_HISTMAKER_CHUNK", "00")
 INPUT_DIR = os.environ["FCC_HISTMAKER_INPUTDIR"]
 OUT_DIR_ENV = os.environ["FCC_HISTMAKER_OUTDIR"]
+
+# Snapshot path in build_graph reads `outputDir` as a module-level global
+# of histmaker_delphes — override it so the snapshot lands in the chunk dir.
+_hd.outputDir = OUT_DIR_ENV
+Path(OUT_DIR_ENV).mkdir(parents=True, exist_ok=True)
 
 # Count files for logging.
 n_files = len(list(Path(INPUT_DIR).glob("*.root")))
@@ -45,6 +51,7 @@ processList = {
 }
 
 prodTag      = "FCCee/winter2023/IDEA/"
+procDict     = "/cvmfs/fcc.cern.ch/FCCDicts/FCCee_procDict_winter2023_IDEA.json"
 nCPUS        = 8
 doScale      = True
 intLumi      = 1.08e7  # pb^-1 ([D5] = 10.8 ab^-1)

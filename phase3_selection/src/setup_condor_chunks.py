@@ -81,11 +81,13 @@ def main() -> None:
         chunks = _chunk(files, n_chunks)
         for i, chunk in enumerate(chunks):
             # Symlink dir of files for this chunk (fccanalysis 'inputDir').
+            # FCC-analyses expects <inputDir>/<proc_name>/*.root layout.
             chunk_dir = FILE_LIST_DIR / f"{proc}__chunk_{i:02d}"
-            chunk_dir.mkdir(parents=True, exist_ok=True)
+            inner_dir = chunk_dir / proc
+            inner_dir.mkdir(parents=True, exist_ok=True)
             for src in chunk:
                 src_p = Path(src)
-                link = chunk_dir / src_p.name
+                link = inner_dir / src_p.name
                 if not link.exists():
                     link.symlink_to(src_p)
             # Companion text file list (for debugging / human inspection).
@@ -102,14 +104,18 @@ def main() -> None:
         "#!/bin/bash\n"
         "# Worker entry script for one (process, chunk) pair.\n"
         "# Argv: $1 = proc, $2 = chunk_idx, $3 = chunk_input_dir\n"
-        "set -euo pipefail\n"
+        "# NOTE: do not use 'set -u' before sourcing key4hep; the cvmfs\n"
+        "# setup.sh has unbound-variable references (positional args)\n"
+        "# that break under -u.\n"
+        "set -eo pipefail\n"
         "PROC=$1\n"
         "CHUNK=$2\n"
         "CHUNKDIR=$3\n"
         "REPO=" + str(REPO_ROOT) + "\n"
         'echo "[run_chunk] PROC=$PROC CHUNK=$CHUNK CHUNKDIR=$CHUNKDIR"\n'
         'echo "[run_chunk] hostname=$(hostname) date=$(date)"\n'
-        "source /cvmfs/sw.hsf.org/key4hep/setup.sh > /dev/null\n"
+        "source /cvmfs/sw.hsf.org/key4hep/setup.sh > /dev/null 2>&1\n"
+        'echo "[run_chunk] key4hep sourced; fccanalysis=$(which fccanalysis)"\n'
         "cd $REPO\n"
         "export FCC_HISTMAKER_PROC=$PROC\n"
         "export FCC_HISTMAKER_CHUNK=$CHUNK\n"
