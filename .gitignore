@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.pyo
 .pixi/
+
+# Large derived artifacts (regenerable; excluded from git to keep repo under GitHub's 100MB/file limit)
+phase3_selection/outputs/training_tree.npz
+phase3_selection/outputs/training_tree_scored.npz
+phase4_inference/4b_toys/logs/refit_*.log
