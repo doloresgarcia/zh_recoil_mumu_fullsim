@@ -1,76 +1,34 @@
 {
-  "CLD_o2_v08_signal": {
-    "mode_GeV": 125.05,
-    "sigma_core_GeV": 0.7887202180592829,
-    "sigma_core_err_GeV": 0.01518842488568361,
-    "fwhm_2p355_GeV": 0.7218683651804683,
-    "sigma_RMS_123_127_GeV": 0.7573087116342896,
-    "fit_window_GeV": [
+  "cld": {
+    "fit_window": [
       123.0,
       127.0
     ],
-    "n_events_post_bdt": 57209
+    "mode": 125.05,
+    "mean_in_window": 125.28529204639601,
+    "rms_in_window": 0.7573087116342896,
+    "gauss_A": 2443.9408343222835,
+    "gauss_mu": 125.30135808624351,
+    "gauss_sigma": 0.7887202180592829,
+    "gauss_sigma_err": 0.01518842488568361,
+    "fwhm_over_2355_fit": 0.7887202180592829,
+    "fwhm_over_2355_hist": 0.7218683651804683
   },
-  "Delphes_winter2023_IDEA_signal": {
-    "mode_GeV": 125.05,
-    "sigma_core_GeV": 0.5500150801926427,
-    "sigma_core_err_GeV": 0.01835207240432126,
-    "fwhm_2p355_GeV": 0.4670912951167704,
-    "sigma_RMS_123_127_GeV": 0.6190428848766956,
-    "fit_window_GeV": [
+  "delphes": {
+    "fit_window": [
       123.0,
       127.0
     ],
-    "n_events_post_bdt": 695783
+    "mode": 125.05,
+    "mean_in_window": 125.29834904954848,
+    "rms_in_window": 0.6190428848766956,
+    "gauss_A": 40890.3113065934,
+    "gauss_mu": 125.2390411619694,
+    "gauss_sigma": 0.5500150801926427,
+    "gauss_sigma_err": 0.01835207240432126,
+    "fwhm_over_2355_fit": 0.5500150801926427,
+    "fwhm_over_2355_hist": 0.4670912951167704
   },
-  "ratio_Delphes_over_CLD": {
-    "sigma_core": 0.6973513136838362,
-    "sigma_RMS": 0.8174247507872804
-  },
-  "provenance": {
-    "source_histogram": "m_recoil post-BDT (BDT > 0.86), 0.1 GeV bins, [120, 140] GeV",
-    "fit_function": "single Gaussian, A * exp(-0.5 * ((x-mu)/sigma)^2)",
-    "fit_window_GeV": [
-      123.0,
-      127.0
-    ],
-    "fit_method": "scipy.optimize.curve_fit, sigma = sqrt(max(N, 1))",
-    "produced_by": "phase4_inference/4a_expected/src/plots_dual_sim.py",
-    "binding_precision_target": "0.68% on sigma_ZH x B(Z->mumu) (Li2025 Tbl 1)",
-    "interpretation": "Gauss sigma_core measures the CORE recoil-mass resolution. Delphes IDEA (parametric tracker) is TIGHTER than CLD full-sim by factor ~1.43; the Phase 4a chain-mismatch envelope (5% proxy, [L2]) is the systematic that bounds this difference."
-  },
-  "_raw_measurement": {
-    "cld": {
-      "fit_window": [
-        123.0,
-        127.0
-      ],
-      "mode": 125.05,
-      "mean_in_window": 125.28529204639601,
-      "rms_in_window": 0.7573087116342896,
-      "gauss_A": 2443.9408343222835,
-      "gauss_mu": 125.30135808624351,
-      "gauss_sigma": 0.7887202180592829,
-      "gauss_sigma_err": 0.01518842488568361,
-      "fwhm_over_2355_fit": 0.7887202180592829,
-      "fwhm_over_2355_hist": 0.7218683651804683
-    },
-    "delphes": {
-      "fit_window": [
-        123.0,
-        127.0
-      ],
-      "mode": 125.05,
-      "mean_in_window": 125.29834904954848,
-      "rms_in_window": 0.6190428848766956,
-      "gauss_A": 40890.3113065934,
-      "gauss_mu": 125.2390411619694,
-      "gauss_sigma": 0.5500150801926427,
-      "gauss_sigma_err": 0.01835207240432126,
-      "fwhm_over_2355_fit": 0.5500150801926427,
-      "fwhm_over_2355_hist": 0.4670912951167704
-    },
-    "n_cld_post_bdt": 57209,
-    "n_del_post_bdt": 695783
-  }
+  "n_cld_post_bdt": 57209,
+  "n_del_post_bdt": 695783
 }

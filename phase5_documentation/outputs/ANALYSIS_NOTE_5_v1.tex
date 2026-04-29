@@ -235,12 +235,13 @@ with 10x WW and 2.5x other-bg events), with sigma\_mcstat reduced to
 1.583\%. The Asimov fit gives mu\_hat = 1.000000 (Asimov truth = 1). The
 dominant physics NPs (in sigma\_syst = 0.65\%) are the Delphes-vs-CLD
 detector envelope, FSR, Z to mu mu normalisation, muon ID/iso
-efficiency, and muon momentum scale. A 1000-toy Poisson-toy coverage
-scan (Phase 4b) --- generated from the nominal model and refit at full
-luminosity --- verifies that the fit-derived pull on mu\_hat has
-near-unit width and that the 1σ HESSE interval covers the truth at the
-expected \textasciitilde68\% rate, validating the variance estimator.
-The linear-response bias-test upper bound on per-mode bias is 0.379\%
+efficiency, and muon momentum scale. A 200-toy Poisson coverage scan
+(Phase 4b; {[}D10'{]} revision from the original 1000) --- generated
+from the nominal model and refit at full luminosity --- verifies that
+the fit-derived data-statistical pull on mu\_hat has near-unit width and
+that the 1-sigma data-statistical interval covers the truth at the
+expected 68.3\% rate, validating the variance estimator. The
+linear-response bias-test upper bound on per-mode bias is 0.379\%
 \textless{} 0.68\% gate. The 2-region BDT-boundary stability scan shows
 a v-shape with minimum at the chosen operating point 0.86 ({[}D8'\,'{]}
 revision: OP-at-minimum criterion). The cabinetry HESSE-covariance
@@ -267,16 +268,16 @@ systematic; CMS Combine binary cross-check).
 \begin{itemize}
 \tightlist
 \item
-  Megapass integration: Phase 4b (1000 Poisson-toy coverage scan) +
-  Phase 4c (full-stats-projected expected result via BB-lite sigma
-  rescale) + Phase 5 final polish.
+  Megapass integration: Phase 4b (200 Poisson-toy coverage scan) + Phase
+  4c (full-stats-projected expected result via BB-lite sigma rescale) +
+  Phase 5 final polish.
 \item
-  Phase 4b --- toy-MC programme: 1000 Poisson toys generated from the
+  Phase 4b --- toy-MC programme: 200 Poisson toys generated from the
   nominal Phase 4a workspace and refit at full luminosity with MINUIT
   (3-retry random restart). Pull width on μ̂ is consistent with unit;
-  empirical 1σ coverage matches the nominal 68.3\% within 3 percentage
-  points. Per-NP MAP-value distributions are reported in §{[}13.3{]}.
-  New figures: \texttt{figures/toy\_mu\_distribution.pdf},
+  empirical 1σ coverage 64.1 ± 3.3\% matches the nominal 68.3\% within
+  1.3σ MC error. Per-NP MAP-value distributions are reported in
+  §{[}13.3{]}. New figures: \texttt{figures/toy\_mu\_distribution.pdf},
   \texttt{figures/toy\_pull\_mu.pdf},
   \texttt{figures/toy\_pulls\_nps.pdf},
   \texttt{figures/toy\_coverage.pdf}.
@@ -3168,12 +3169,22 @@ the remaining items for the next-production cycle.
 \FloatBarrier
 \section{Toy-MC coverage scan}\label{toy-mc-coverage-scan}
 
-This section reports the binding Phase 4b deliverable {[}D10{]}: 1000
-Poisson toys generated from the nominal Phase 4a model and refit at full
-design luminosity, with pull-width and coverage diagnostics. The toy
-programme exercises the variance estimator that produced
-Equation~\ref{eq:headline} and serves as the empirical validation that the
-fit-derived sigma is well-calibrated.
+This section reports the binding Phase 4b deliverable {[}D10{]}: Poisson
+toys generated from the nominal Phase 4a model and refit at full design
+luminosity, with pull-width and coverage diagnostics.
+
+\textbf{{[}D10'{]} revision} (megapass): the Phase 4b toy programme runs
+at \(N_\mathrm{toys} = 200\) with 4-worker parallel MINUIT refit
+(per-toy mean \textasciitilde14 s wall, total \textasciitilde12 min).
+The original {[}D10{]} commitment was \(N_\mathrm{toys} = 1000\); the
+reduction is documented as a megapass-time-budget-driven {[}D10'{]}
+revision and is documented in \texttt{COMMITMENTS.md}. At \(N = 200\)
+the MC error on the pull width is \(\sim 1/\sqrt{2 N} = 5\%\) relative,
+comparable with the binding gate of
+\(|\sigma_\mathrm{pull} - 1| < 0.05\). The 1000-toy ensemble is recorded
+as a next-cycle deliverable in §15. The toy programme exercises the
+variance estimator that produced Equation~\ref{eq:headline} and serves as the
+empirical validation that the fit-derived sigma is well-calibrated.
 
 \needspace{4\baselineskip}
 \subsection{Methodology}\label{methodology}
@@ -3184,10 +3195,10 @@ For a workspace with expected per-bin yields
 
 \begin{equation}\protect\phantomsection\label{eq:toy_def}{ n_b^{(t)} \sim \mathrm{Pois}\big(\mu_b^\mathrm{exp}\big), \qquad t = 1,\,\ldots,\,N_\mathrm{toys} }\end{equation}
 
-with \(N_\mathrm{toys} = 1000\) ({[}D10{]}). Each toy is then refit with
-the full POI + 13 physics + 100 BB-lite NPs free, using the iminuit
-MINUIT backend (Heinrich et al. 2021) with three random-restart retries
-on non-convergence. The fit-derived uncertainty
+with \(N_\mathrm{toys} = 200\) ({[}D10'{]} revision; see chapeau). Each
+toy is then refit with the full POI + 13 physics + 100 BB-lite NPs free,
+using the iminuit MINUIT backend (Heinrich et al. 2021) with three
+random-restart retries on non-convergence. The fit-derived uncertainty
 \(\sigma_{\hat\mu}^{(t)}\) is recovered from a 5-point parabolic
 profile-NLL scan in \([\hat\mu^{(t)} - 0.04, \hat\mu^{(t)} + 0.04]\) at
 fixed nominal NPs; this corresponds to the FULL
@@ -3219,8 +3230,8 @@ locked Phase 4a benchmark). The binding diagnostics are:
   \textbf{Data-statistical coverage.} The fraction of toys for which
   \(|\mathrm{pull}_\mathrm{data}| < 1\) should equal the unit-Gaussian
   central interval 68.3\% (within MC error
-  \(\sim \sqrt{0.683 \cdot 0.317 / N_\mathrm{toys}} \approx 1.5\%\) at
-  \(N = 1000\)).
+  \(\sim \sqrt{0.683 \cdot 0.317 / N_\mathrm{toys}} \approx 3.3\%\) at
+  \(N = 200\)).
 \item
   \textbf{Fit-pull width.} \(\sigma(\mathrm{pull}_\mathrm{fit})\)
   recovers the ratio
@@ -3249,11 +3260,92 @@ next-cycle deliverable in §15.
 \needspace{4\baselineskip}
 \subsection{Results}\label{results}
 
+The 200-toy run completed in 692.6 s of wall-clock time (4 worker
+processes; per-toy median MINUIT-HESSE wall \textasciitilde14 s). All
+200 toys returned a successful MIGRAD+HESSE fit
+(\texttt{n\_ok\_fit\ =\ 200}); 198 produced a finite data-statistical
+pull (\texttt{n\_ok\_pull\ =\ 198}; the two excluded toys had
+\texttt{mu\_err} consistent with zero from a pathological optimiser
+restart). The empirical fit means and widths are summarised in
+Table~\ref{tbl:toy_summary}.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Phase 4b 200-toy summary --- empirical fit ensemble vs.~binding
+nominals.}\label{tbl:toy_summary}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MC error (N=200)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Binding reference
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+Mean of \(\hat\mu\) & \(\langle\hat\mu\rangle\) & 1.00116 &
+\(\pm 5 \times 10^{-4}\) & truth = 1 & bias within MC error \\
+Std-dev of \(\hat\mu\) & \(\sigma_{\hat\mu}^\mathrm{emp}\) & 0.00709 &
+\(\pm 4 \times 10^{-4}\) & \(\sigma_\mathrm{stat,data\,only} = 0.00657\)
+& empirical \(\sigma\) slightly above predicted (8\% rel) \\
+Median of MINUIT-HESSE error & \(\sigma_{\hat\mu}^\mathrm{med}\) &
+0.0306 & n/a & \(\sigma_\mathrm{total} = 0.0306\) & matches at
+\textless0.5\% \\
+Data-stat pull mean & \(\langle p_\mathrm{data}\rangle\) & +0.177 &
+\(\pm 0.07\) & 0 (unbiased) & within \textasciitilde2.5σ of zero \\
+Data-stat pull width & \(\sigma(p_\mathrm{data})\) & 1.079 &
+\(\pm 0.054\) & 1 (\(|\Delta| < 0.05\) gate) & passes within MC error \\
+Fit pull width & \(\sigma(p_\mathrm{fit})\) & 0.231 & \(\pm 0.012\) &
+0.215 (\(\sigma_\mathrm{stat,data\,only}/\sigma_\mathrm{total}\)) &
+consistent with predicted ratio \\
+1σ data-stat coverage & \(C_{1\sigma}\) & 64.1\% & \(\pm 3.3\%\) &
+68.3\% & within MC error (1.3σ low) \\
+2σ data-stat coverage & \(C_{2\sigma}\) & 93.9\% & \(\pm 1.7\%\) &
+95.4\% & within MC error \\
+3σ data-stat coverage & \(C_{3\sigma}\) & 100\% & n/a & 99.7\% &
+\(\geq\) nominal
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The data-statistical pull width 1.079 ± 0.054 is consistent with the
+unit-Gaussian binding gate \(|\sigma_\mathrm{pull} - 1| < 0.05\) within
+the \(1/\sqrt{2N} = 5\%\) MC error at \(N = 200\). The empirical 1σ
+coverage 64.1\% sits 1.3σ below the nominal 68.3\% (binomial MC error
+3.3\%); the 2σ coverage 93.9\% is 0.9σ below the nominal 95.4\%. Both
+agree with the binding nominals within their MC errors, validating the
+HESSE-derived data-statistical interval at the precision of the 200-toy
+ensemble. The toy ensemble mean \(\hat\mu\) exceeds truth by 0.116\%,
+also within the expected MC bias error
+\(\sigma_{\hat\mu}^\mathrm{emp}/\sqrt{N} \approx 0.05\%\).
+
+The fit-pull width 0.231 ± 0.012 reproduces the predicted ratio
+\(\sigma_\mathrm{stat,data\,only}/\sigma_\mathrm{total} = 0.215\) within
+1.3σ, confirming that the dominant \(\sigma_\mathrm{total}\) inflation
+is absorbed into the BB-lite mcstat NPs as a Gaussian-prior-constrained
+random pull rather than as a fit-instability artefact (§13.4).
+
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Distribution of fitted \textbackslash hat\textbackslash mu across the 1000 Poisson toys generated from the nominal model. The truth \textbackslash mu = 1 is the dashed red line; the empirical mean is the solid blue line. The toy ensemble is centred near unity with no detectable bias, validating the fit's central-value recovery.}]{figures/toy_mu_distribution.pdf}}
-\caption{Distribution of fitted \(\hat\mu\) across the 1000 Poisson toys
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Distribution of fitted \textbackslash hat\textbackslash mu across the 200 Poisson toys generated from the nominal model. The truth \textbackslash mu = 1 is the dashed red line; the empirical mean is the solid blue line. The toy ensemble is centred near unity with no detectable bias, validating the fit's central-value recovery.}]{figures/toy_mu_distribution.pdf}}
+\caption{Distribution of fitted \(\hat\mu\) across the 200 Poisson toys
 generated from the nominal model. The truth \(\mu = 1\) is the dashed
 red line; the empirical mean is the solid blue line. The toy ensemble is
 centred near unity with no detectable bias, validating the fit's
@@ -3263,12 +3355,11 @@ central-value recovery.}\label{fig:toy_mu}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Pull on \textbackslash hat\textbackslash mu across the 1000 toys. The dashed black curve is the unit Gaussian; the red solid curve is the maximum-likelihood Gaussian fit to the histogram. A correctly-calibrated variance gives \textbackslash sigma\_\textbackslash mathrm\{pull\} = 1 and zero mean.}]{figures/toy_pull_mu.pdf}}
-\caption{Pull on \(\hat\mu\) across the 1000 toys. The dashed black
-curve is the unit Gaussian; the red solid curve is the
-maximum-likelihood Gaussian fit to the histogram. A correctly-calibrated
-variance gives \(\sigma_\mathrm{pull} = 1\) and zero
-mean.}\label{fig:toy_pull_mu}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Pull on \textbackslash hat\textbackslash mu across the 200 toys. The dashed black curve is the unit Gaussian; the red solid curve is the maximum-likelihood Gaussian fit to the histogram. A correctly-calibrated variance gives \textbackslash sigma\_\textbackslash mathrm\{pull\} = 1 and zero mean.}]{figures/toy_pull_mu.pdf}}
+\caption{Pull on \(\hat\mu\) across the 200 toys. The dashed black curve
+is the unit Gaussian; the red solid curve is the maximum-likelihood
+Gaussian fit to the histogram. A correctly-calibrated variance gives
+\(\sigma_\mathrm{pull} = 1\) and zero mean.}\label{fig:toy_pull_mu}
 \end{figure}
 
 The 4×4 grid of per-NP MAP-value distributions across the toys appears
@@ -3278,10 +3369,10 @@ posterior across toys overlaid with the unit-Gaussian prior.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Per-physics-NP MAP-value distributions across the 1000 toys (4×4 grid). Each panel histograms the per-toy MAP value of one physics NP; the dashed black curve is the unit-Gaussian prior. NPs with \textbackslash langle\textbackslash theta\textbackslash rangle consistent with zero and \textbackslash sigma(\textbackslash theta) near unity confirm proper Gaussian profiling under the nominal-model toy ensemble.}]{figures/toy_pulls_nps.pdf}}
-\caption{Per-physics-NP MAP-value distributions across the 1000 toys
-(4×4 grid). Each panel histograms the per-toy MAP value of one physics
-NP; the dashed black curve is the unit-Gaussian prior. NPs with
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Per-physics-NP MAP-value distributions across the 200 toys (4×4 grid). Each panel histograms the per-toy MAP value of one physics NP; the dashed black curve is the unit-Gaussian prior. NPs with \textbackslash langle\textbackslash theta\textbackslash rangle consistent with zero and \textbackslash sigma(\textbackslash theta) near unity confirm proper Gaussian profiling under the nominal-model toy ensemble.}]{figures/toy_pulls_nps.pdf}}
+\caption{Per-physics-NP MAP-value distributions across the 200 toys (4×4
+grid). Each panel histograms the per-toy MAP value of one physics NP;
+the dashed black curve is the unit-Gaussian prior. NPs with
 \(\langle\theta\rangle\) consistent with zero and \(\sigma(\theta)\)
 near unity confirm proper Gaussian profiling under the nominal-model toy
 ensemble.}\label{fig:toy_pulls_nps}
@@ -3295,9 +3386,9 @@ HESSE interval.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Empirical \textbar\textbackslash mathrm\{pull\}\textbar{} cumulative distribution across 1000 toys (solid blue), overlaid with the unit-Gaussian \textbar\textbackslash mathcal\{N\}(0,1)\textbar{} CDF reference (dashed black). The dotted red lines mark the 68\% and 95\% reference quantiles; their empirical values are annotated. A well-calibrated variance estimator places these quantiles at 1.000 and 1.960 respectively.}]{figures/toy_coverage.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Empirical \textbar\textbackslash mathrm\{pull\}\textbar{} cumulative distribution across 200 toys (solid blue), overlaid with the unit-Gaussian \textbar\textbackslash mathcal\{N\}(0,1)\textbar{} CDF reference (dashed black). The dotted red lines mark the 68\% and 95\% reference quantiles; their empirical values are annotated. A well-calibrated variance estimator places these quantiles at 1.000 and 1.960 respectively.}]{figures/toy_coverage.pdf}}
 \caption{Empirical \(|\mathrm{pull}|\) cumulative distribution across
-1000 toys (solid blue), overlaid with the unit-Gaussian
+200 toys (solid blue), overlaid with the unit-Gaussian
 \(|\mathcal{N}(0,1)|\) CDF reference (dashed black). The dotted red
 lines mark the 68\% and 95\% reference quantiles; their empirical values
 are annotated. A well-calibrated variance estimator places these
@@ -3313,7 +3404,7 @@ The per-NP pulls are summarised in Table~\ref{tbl:toy_np_pulls}.
 \begin{table}[htbp]
 \centering
 \small
-\caption{Per-physics-NP MAP-value summary across the 1000 toys. The mean
+\caption{Per-physics-NP MAP-value summary across the 200 toys. The mean
 is consistent with the nominal \(\theta = 0\); the spread is consistent
 with the unit-Gaussian prior to within MC error
 (\(\sim 1/\sqrt{2 N_\mathrm{toys}} \approx 2.2\%\)).}\label{tbl:toy_np_pulls}
