@@ -26,7 +26,20 @@ import pyhf.infer.mle as mle
 
 from _common import PHASE4A_OUT, log, write_json
 
-pyhf.set_backend("numpy")
+# Use MINUIT for the MLE and impact loop (R2 fix — Phase 4a iter1).
+# scipy + finite-difference Hessian was producing NaN on FSR / muon_resolution
+# in the impact loop because the (asym) optimiser failed at the constraint
+# boundary; MINUIT with its trust-region step handles those constrained
+# minima robustly.
+try:
+    from pyhf.optimize.opt_minuit import minuit_optimizer
+
+    pyhf.set_backend("numpy", minuit_optimizer(verbose=0))
+    _USE_MINUIT = True
+except Exception as exc:
+    log.warning("MINUIT optimizer unavailable (%s); falling back to scipy", exc)
+    pyhf.set_backend("numpy")
+    _USE_MINUIT = False
 
 WS_PATH = PHASE4A_OUT / "model_workspace.json"
 
@@ -178,27 +191,44 @@ def main() -> None:
     sigma_syst = float(np.sqrt(max(sigma_total**2 - sigma_stat**2, 0.0)))
     sigma_mcstat = float(np.sqrt(max(sigma_stat**2 - sigma_stat_data**2, 0.0)))
 
-    # 4. NP impact ranking — ±1σ shift on each physics NP.
-    log.info("Computing NP impact ranking (physics NPs only) ...")
+    # 4. NP impact ranking — ±1σ shift on each physics NP. Use MINUIT
+    # with up to 3 random restarts on failure (R2 fix — Phase 4a iter1).
+    log.info("Computing NP impact ranking (physics NPs only, MINUIT)...")
     t0 = time.time()
     phys_nps = physics_np_names(model)
     by_np: dict[str, dict] = {}
+    rng = np.random.default_rng(20260428)
     for name in phys_nps:
         idx = par_names.index(name)
         for sign, label in ((+1.0, "up"), (-1.0, "dn")):
             shift = best[idx] + sign * 1.0
             fp = [False] * model.config.npars
             fp[idx] = True
-            ip = list(best)
-            ip[idx] = shift
-            try:
-                refit, _ = mle.fit(
-                    data, model, init_pars=ip, fixed_params=fp, return_fitted_val=True
-                )
-                d_mu = float(np.asarray(refit)[poi_idx]) - mu_hat
-            except Exception as exc:
-                log.warning("Impact fit failed for %s (%s): %s", name, label, exc)
-                d_mu = float("nan")
+            d_mu = float("nan")
+            for attempt in range(3):
+                ip = list(best)
+                ip[idx] = shift
+                if attempt > 0:
+                    # Random perturbation on free NPs (not POI, not fixed NP)
+                    # to escape a stuck optimum.
+                    for j in range(model.config.npars):
+                        if j == idx or j == poi_idx:
+                            continue
+                        ip[j] = float(ip[j]) + float(rng.normal(0, 0.1))
+                try:
+                    refit, _ = mle.fit(
+                        data, model, init_pars=ip, fixed_params=fp,
+                        return_fitted_val=True,
+                    )
+                    d_mu = float(np.asarray(refit)[poi_idx]) - mu_hat
+                    break
+                except Exception as exc:
+                    if attempt == 2:
+                        log.warning(
+                            "Impact fit failed for %s (%s) after %d retries: %s",
+                            name, label, attempt + 1, exc,
+                        )
+                    continue
             by_np.setdefault(name, {})[label] = d_mu
     impacts = []
     for n, d in by_np.items():
@@ -245,8 +275,8 @@ def main() -> None:
         "samples": list(model.config.samples),
         "physics_nps": phys_nps,
         "best_pars_named": dict(zip(model.config.par_names, best.tolist())),
-        "fit_optimizer": "scipy + numerical Hessian",
-        "uncertainty_method": "Hessian-from-finite-difference (POI row/col only for fast path)",
+        "fit_optimizer": "iminuit (pyhf MINUIT backend) + numerical Hessian" if _USE_MINUIT else "scipy + numerical Hessian",
+        "uncertainty_method": "Hessian-from-finite-difference (full POI row/col + Cov)",
     }
     write_json(PHASE4A_OUT / "asimov_fit_results.json", payload)
 

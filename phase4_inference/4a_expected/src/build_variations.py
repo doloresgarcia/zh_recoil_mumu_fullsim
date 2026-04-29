@@ -440,6 +440,18 @@ def histosys_from_yields(
         empty = nom < empty_bin_threshold
         u = np.where(empty, nom, u)
         d = np.where(empty, nom, d)
+        # Non-negativity floor on histosys templates (R2 fix — Phase 4a
+        # iter1). The symmetric down construction d = 2*nom - up can produce
+        # negative bin contents when up exceeds 2*nom in noisy bins (e.g.,
+        # Gaussian-smeared backgrounds in low-statistics regions). Negative
+        # template bins make HistFactory's log-likelihood evaluate to
+        # log(negative) → NaN, breaking MINUIT and scipy alike. Clamp to a
+        # small fraction of nominal (1e-6 of nom_total) to preserve shape
+        # information without negative bins.
+        nom_total = float(np.sum(nom))
+        nonneg_floor = max(1e-6 * nom_total, 1e-9)
+        u = np.maximum(u, nonneg_floor)
+        d = np.maximum(d, nonneg_floor)
         # Optional small floor to keep histfactory happy.
         if floor > 0:
             u = np.where(np.abs(u - nom) < floor, nom + floor, u)
