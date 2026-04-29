@@ -1,0 +1,106 @@
+Universe              = vanilla
+Executable            = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/run_chunk.sh
+Arguments             = $(proc) $(chunk) $(chunkdir)
+Log                   = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/logs/$(proc)__chunk_$(chunk).log
+Output                = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/logs/$(proc)__chunk_$(chunk).out
+Error                 = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/logs/$(proc)__chunk_$(chunk).err
++JobFlavour           = "workday"
+RequestCpus           = 8
+RequestMemory         = 8000
+should_transfer_files = NO
+getenv                = True
+
+proc = p8_ee_WW_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_00
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 01
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_01
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 02
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_02
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 03
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_03
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 04
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_04
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 05
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_05
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 06
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_06
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 07
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_07
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 08
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_08
+Queue 1
+
+proc = p8_ee_WW_ecm240
+chunk = 09
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_WW_ecm240__chunk_09
+Queue 1
+
+proc = p8_ee_ZZ_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_ZZ_ecm240__chunk_00
+Queue 1
+
+proc = p8_ee_ZZ_ecm240
+chunk = 01
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/p8_ee_ZZ_ecm240__chunk_01
+Queue 1
+
+proc = wzp6_ee_mumu_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_ee_mumu_ecm240__chunk_00
+Queue 1
+
+proc = wzp6_ee_mumu_ecm240
+chunk = 01
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_ee_mumu_ecm240__chunk_01
+Queue 1
+
+proc = wzp6_ee_tautau_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_ee_tautau_ecm240__chunk_00
+Queue 1
+
+proc = wzp6_ee_tautau_ecm240
+chunk = 01
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_ee_tautau_ecm240__chunk_01
+Queue 1
+
+proc = wzp6_gaga_mumu_60_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_gaga_mumu_60_ecm240__chunk_00
+Queue 1
+
+proc = wzp6_egamma_eZ_Zmumu_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_egamma_eZ_Zmumu_ecm240__chunk_00
+Queue 1
+
+proc = wzp6_gammae_eZ_Zmumu_ecm240
+chunk = 00
+chunkdir = /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/analyses/zh_recoil_mumu/phase3_selection/condor/file_lists/wzp6_gammae_eZ_Zmumu_ecm240__chunk_00
+Queue 1
