@@ -125,6 +125,9 @@ def build_graph(df, dataset):
     )
     df = df.Define("n_muons", "(int) muons.size()")
 
+    # n_muons (post p>20 GeV) — for D07 multiplicity comparison.
+    results.append(df.Histo1D(("n_muons_all", "", 11, -0.5, 10.5), "n_muons"))
+
     # Inclusive cutflow counter (cf0).
     df = df.Define("cut0_idx", "0")
     results.append(df.Histo1D(("cutflow", "", 8, 0.0, 8.0), "cut0_idx"))
@@ -153,6 +156,10 @@ def build_graph(df, dataset):
                .Define("p_Z",      "pkin.p_ll")
                .Define("theta_ll", "pkin.theta_ll")
                .Define("m_recoil", "pkin.m_recoil"))
+
+    # m_recoil pre-BDT, fine binning [120, 140] GeV @ 0.1 GeV bins for D01.
+    results.append(df_pair.Histo1D(
+        ("m_recoil_fine_prebdt", "", 200, 120.0, 140.0), "m_recoil"))
 
     # --- N-1 histograms (Phase-3 fixer iter1, finding A1) ---
     # `m_mumu_n1`: filled on df_pair (post OS-pair, pre m_mumu and pre p_Z).
@@ -195,6 +202,8 @@ def build_graph(df, dataset):
              .Define("muon2_p",     "zh_recoil::p_of(pair[1])")
              .Define("muon1_theta", "zh_recoil::theta_of(pair[0])")
              .Define("muon2_theta", "zh_recoil::theta_of(pair[1])")
+             .Define("muon1_costh", "TMath::Cos(zh_recoil::theta_of(pair[0]))")
+             .Define("muon2_costh", "TMath::Cos(zh_recoil::theta_of(pair[1]))")
              .Define("acoplan",     "zh_recoil::acoplanarity(pair)")
              .Define("acolin",      "zh_recoil::acolinearity(pair)")
              .Define("dr_mu",       "zh_recoil::dr_mumu(pair)")
@@ -208,12 +217,17 @@ def build_graph(df, dataset):
     # fixer iter1 finding A1).
     results.append(df_pz.Histo1D(("m_recoil",       "", 50, 100.0, 150.0), "m_recoil"))
     results.append(df_pz.Histo1D(("m_recoil_n1",    "", 50, 100.0, 150.0), "m_recoil"))
+    # Fine-binned m_recoil at preselection (matches D02 binning).
+    results.append(df_pz.Histo1D(("m_recoil_fine_presel", "", 200, 120.0, 140.0), "m_recoil"))
     results.append(df_pz.Histo1D(("m_mumu",         "", 100, 80.0, 100.0), "m_mumu"))
     results.append(df_pz.Histo1D(("p_Z",            "", 80, 0.0, 80.0),    "p_Z"))
     results.append(df_pz.Histo1D(("muon1_p",        "", 100, 0.0, 100.0),  "muon1_p"))
     results.append(df_pz.Histo1D(("muon2_p",        "", 100, 0.0, 100.0),  "muon2_p"))
     results.append(df_pz.Histo1D(("muon1_theta",    "", 100, 0.0, 3.15),   "muon1_theta"))
     results.append(df_pz.Histo1D(("muon2_theta",    "", 100, 0.0, 3.15),   "muon2_theta"))
+    # cos(theta_mu) at preselection — D05/D06 use [-1, 1].
+    results.append(df_pz.Histo1D(("muon1_costh",    "", 100, -1.0, 1.0),   "muon1_costh"))
+    results.append(df_pz.Histo1D(("muon2_costh",    "", 100, -1.0, 1.0),   "muon2_costh"))
     results.append(df_pz.Histo1D(("theta_ll",       "", 100, 0.0, 3.15),   "theta_ll"))
     results.append(df_pz.Histo1D(("acoplanarity",   "", 100, 0.0, 3.15),   "acoplan"))
     results.append(df_pz.Histo1D(("acolinearity",   "", 100, 0.0, 3.15),   "acolin"))
