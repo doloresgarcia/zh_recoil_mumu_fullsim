@@ -1,0 +1,7 @@
+{
+  "n_toys": 1000,
+  "seed": 20260428,
+  "n_bins": 100,
+  "nominal_expected_sum": 207237.7268687021,
+  "workspace": "phase4_inference/4a_expected/outputs/model_workspace.json"
+}

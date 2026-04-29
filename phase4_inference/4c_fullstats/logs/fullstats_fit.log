@@ -1,0 +1,114 @@
+[04/29/26 06:11:49] INFO     ===================================================
+                             =========                                          
+                    INFO     Loading workspace                                  
+                             /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/a
+                             nalyses/zh_recoil_mumu/phase4_inference/4c_fullstat
+                             s/outputs/workspace_scenario_5pct.json             
+                    INFO     Validating spec against schema: workspace.json     
+                    INFO     Validating spec against schema: model.json         
+                    INFO     adding modifier bes (1 new nuisance parameters)    
+                    INFO     adding modifier delphes_cld_env (1 new nuisance    
+                             parameters)                                        
+                    INFO     adding modifier fsr (1 new nuisance parameters)    
+                    INFO     adding modifier isr (1 new nuisance parameters)    
+                    INFO     adding modifier muon_resolution (1 new nuisance    
+                             parameters)                                        
+                    INFO     adding modifier muon_scale (1 new nuisance         
+                             parameters)                                        
+                    INFO     adding modifier sqrts (1 new nuisance parameters)  
+                    INFO     adding modifier mu (1 new nuisance parameters)     
+                    INFO     adding modifier lumi (1 new nuisance parameters)   
+                    INFO     adding modifier mu_id_iso_eff (1 new nuisance      
+                             parameters)                                        
+                    INFO     adding modifier norm_Rare (1 new nuisance          
+                             parameters)                                        
+                    INFO     adding modifier norm_WW (1 new nuisance parameters)
+                    INFO     adding modifier norm_ZZ (1 new nuisance parameters)
+                    INFO     adding modifier norm_Zmumu (1 new nuisance         
+                             parameters)                                        
+                    INFO     adding modifier mcstat_high_mva (50 new nuisance   
+                             parameters)                                        
+                    INFO     adding modifier mcstat_low_mva (50 new nuisance    
+                             parameters)                                        
+                    INFO     Running Asimov MLE ...                             
+[04/29/26 06:11:51] INFO       μ_hat = 1.000000, 2 log L = 409.5864 in 1.5s     
+                    INFO     Computing σ_total (full Hessian)...                
+                    INFO     Computing numerical Hessian on 114 free parameters 
+                             ...                                                
+[04/29/26 06:11:56] INFO     Hessian computation done in 5.2s                   
+                    INFO       σ_total = 0.018329 (1.8329%)                     
+                    INFO     Computing σ_stat (physics NPs fixed)...            
+                    INFO     Computing numerical Hessian on 101 free parameters 
+                             ...                                                
+[04/29/26 06:12:00] INFO     Hessian computation done in 3.9s                   
+                    INFO       σ_stat (with mcstat free) = 0.017134 (1.7134%)   
+                    INFO     Computing σ_stat_data_only (all NPs except μ       
+                             fixed)...                                          
+                    INFO     Computing numerical Hessian on 1 free parameters   
+                             ...                                                
+                    INFO     Hessian computation done in 0.0s                   
+                    INFO       σ_stat_data_only = 0.006567 (0.6567%)            
+                    INFO     ===================================================
+                             =========                                          
+                    INFO     Loading workspace                                  
+                             /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/a
+                             nalyses/zh_recoil_mumu/phase4_inference/4c_fullstat
+                             s/outputs/workspace_scenario_2pct.json             
+                    INFO     Validating spec against schema: workspace.json     
+[04/29/26 06:12:01] INFO     Validating spec against schema: model.json         
+                    INFO     adding modifier bes (1 new nuisance parameters)    
+                    INFO     adding modifier delphes_cld_env (1 new nuisance    
+                             parameters)                                        
+                    INFO     adding modifier fsr (1 new nuisance parameters)    
+                    INFO     adding modifier isr (1 new nuisance parameters)    
+                    INFO     adding modifier muon_resolution (1 new nuisance    
+                             parameters)                                        
+                    INFO     adding modifier muon_scale (1 new nuisance         
+                             parameters)                                        
+                    INFO     adding modifier sqrts (1 new nuisance parameters)  
+                    INFO     adding modifier mu (1 new nuisance parameters)     
+                    INFO     adding modifier lumi (1 new nuisance parameters)   
+                    INFO     adding modifier mu_id_iso_eff (1 new nuisance      
+                             parameters)                                        
+                    INFO     adding modifier norm_Rare (1 new nuisance          
+                             parameters)                                        
+                    INFO     adding modifier norm_WW (1 new nuisance parameters)
+                    INFO     adding modifier norm_ZZ (1 new nuisance parameters)
+                    INFO     adding modifier norm_Zmumu (1 new nuisance         
+                             parameters)                                        
+                    INFO     adding modifier mcstat_high_mva (50 new nuisance   
+                             parameters)                                        
+                    INFO     adding modifier mcstat_low_mva (50 new nuisance    
+                             parameters)                                        
+                    INFO     Running Asimov MLE ...                             
+[04/29/26 06:12:02] INFO       μ_hat = 1.000000, 2 log L = 460.5567 in 1.3s     
+                    INFO     Computing σ_total (full Hessian)...                
+                    INFO     Computing numerical Hessian on 114 free parameters 
+                             ...                                                
+[04/29/26 06:12:07] INFO     Hessian computation done in 4.8s                   
+                    INFO       σ_total = 0.026103 (2.6103%)                     
+                    INFO     Computing σ_stat (physics NPs fixed)...            
+                    INFO     Computing numerical Hessian on 101 free parameters 
+                             ...                                                
+[04/29/26 06:12:11] INFO     Hessian computation done in 4.0s                   
+[04/29/26 06:12:12] INFO       σ_stat (with mcstat free) = 0.025199 (2.5199%)   
+                    INFO     Computing σ_stat_data_only (all NPs except μ       
+                             fixed)...                                          
+                    INFO     Computing numerical Hessian on 1 free parameters   
+                             ...                                                
+                    INFO     Hessian computation done in 0.0s                   
+                    INFO       σ_stat_data_only = 0.006567 (0.6567%)            
+                    INFO                                                        
+                             ===================================================
+                             =========                                          
+                    INFO     Phase 4c full-stats summary:                       
+                    INFO       Phase 4a baseline: σ_total = 3.0590%, σ_mcstat = 
+                             2.9056%                                            
+                    INFO       scenario_5pct: σ_total = 1.8329%, σ_mcstat =     
+                             1.5825%, σ_syst = 0.6511%                          
+                    INFO       scenario_2pct: σ_total = 2.6103%, σ_mcstat =     
+                             2.4328%, σ_syst = 0.6811%                          
+                    INFO     Wrote                                              
+                             /afs/cern.ch/work/m/mgarciam/private/FCC_FSA_work/a
+                             nalyses/zh_recoil_mumu/phase4_inference/4c_fullstat
+                             s/outputs/fullstats_results.json                   

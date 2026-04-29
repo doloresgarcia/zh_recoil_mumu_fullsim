@@ -1,0 +1,32 @@
+{
+  "fraction_now": {
+    "WW": 0.005,
+    "ZZ": 0.02,
+    "Zmumu": 0.02,
+    "Rare": 0.02,
+    "ZH": 1.0
+  },
+  "scenarios": {
+    "scenario_5pct": {
+      "target_fraction": 0.05,
+      "factors": {
+        "WW": 0.31622776601683794,
+        "ZZ": 0.6324555320336759,
+        "Zmumu": 0.6324555320336759,
+        "Rare": 0.6324555320336759,
+        "ZH": 1.0
+      }
+    },
+    "scenario_2pct": {
+      "target_fraction": 0.02,
+      "factors": {
+        "WW": 0.5,
+        "ZZ": 1.0,
+        "Zmumu": 1.0,
+        "Rare": 1.0,
+        "ZH": 1.0
+      }
+    }
+  },
+  "note": "Phase 4c projection: BB-lite per-bin sigma scaled by sqrt(fraction_now / fraction_target). Equivalent to running the Phase 3 histmaker at fraction_target events, holding templates fixed. Yields and shapes unchanged; only mcstat noise reduced. Reproduces what a histmaker re-run would give up to per-bin Poisson fluctuations."
+}
