@@ -13,6 +13,7 @@ echo "[2/5] Pandoc → .tex ..."
 cd phase5_documentation/outputs
 pixi run pandoc ANALYSIS_NOTE_5_v1.md -o ANALYSIS_NOTE_5_v1.tex --standalone \
   --include-in-header=../../conventions/preamble.tex \
+  --include-in-header=analysis_preamble.tex \
   --number-sections --toc --filter pandoc-crossref --citeproc \
   --bibliography=references.bib
 

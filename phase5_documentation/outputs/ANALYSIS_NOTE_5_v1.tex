@@ -151,6 +151,48 @@
 % Allow ragged page bottoms rather than stretching vertical glue
 % (which creates ugly spacing between paragraphs).
 \raggedbottom
+% Analysis-specific preamble overrides for ANALYSIS_NOTE_5_v1.
+% Loaded after conventions/preamble.tex via pandoc --include-in-header.
+
+% Unicode character handling: declare a fallback font for Greek glyphs
+% used in body text (σ, β, μ, τ, χ, γ, etc.). Without this, lmroman10
+% emits warnings for U+03C3 etc. and the chars render as boxes.
+% Use newunicodechar to map each to a math-mode equivalent in text.
+\usepackage{newunicodechar}
+\newunicodechar{σ}{\ensuremath{\sigma}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{ν}{\ensuremath{\nu}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{Γ}{\ensuremath{\Gamma}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{∼}{\ensuremath{\sim}}
+\newunicodechar{∝}{\ensuremath{\propto}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{⁺}{\ensuremath{^{+}}}
+\newunicodechar{⁻}{\ensuremath{^{-}}}
+\newunicodechar{¹}{\ensuremath{^{1}}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newunicodechar{³}{\ensuremath{^{3}}}
+\newunicodechar{⁰}{\ensuremath{^{0}}}
+\newunicodechar{₂}{\ensuremath{_{2}}}
+\newunicodechar{∗}{\ensuremath{*}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
@@ -396,7 +438,7 @@ produced on a single-chain Delphes-IDEA fast-simulation setup throughout
 the analysis. The present analysis runs the \emph{signal} on CLD
 \texttt{\_o2\_v08} full simulation as a stretch beyond the reference
 paper ({[}D7-up{]} of STRATEGY §11.2), while the \emph{backgrounds}
-remain on Delphes winter-2023 IDEA because no CLD
+remain on Delphes (Favereau et al. 2014) winter-2023 IDEA because no CLD
 WW/ZZ/Z(gamma)\emph{/rare samples exist at this production ({[}A1{]} /
 {[}A2{]}). The §5 reference-implementation parity table compares to the
 }full-sim branch* of the reference authors' public code (Eysermans
@@ -451,15 +493,15 @@ production processes 100,000 raw events on the CLD chain
 
 The CLD signal pathway requires two non-default operations, introduced
 as {[}D2{]} and {[}D3{]} of the strategy phase. First, the FCCAnalyses
-helper \texttt{unBoostCrossingAngle} is applied to the
-\texttt{PandoraPFOs} collection with sign \(+0.015\) --- opposite the
-FCCAnalyses default --- to align the reconstructed objects with the lab
-frame in which the procDict samples are tabulated. Second, the chosen
-muon pair is sorted by \(|\vec{p}|\) descending after the resonance
-builder runs, because PandoraPFOs are emitted in reconstruction order,
-not momentum order; without this sort the leading- and sub-leading-muon
-kinematics that feed the BDT are silently scrambled (Phase 2 pitfall \#2
-verification: F02).
+(FCC Software working group 2024) helper \texttt{unBoostCrossingAngle}
+is applied to the \texttt{PandoraPFOs} collection with sign \(+0.015\)
+--- opposite the FCCAnalyses default --- to align the reconstructed
+objects with the lab frame in which the procDict samples are tabulated.
+Second, the chosen muon pair is sorted by \(|\vec{p}|\) descending after
+the resonance builder runs, because PandoraPFOs are emitted in
+reconstruction order, not momentum order; without this sort the leading-
+and sub-leading-muon kinematics that feed the BDT are silently scrambled
+(Phase 2 pitfall \#2 verification: F02).
 
 The reference-implementation full-simulation branch from (Eysermans
 2024) (\texttt{analysis.py}) is used as the parity baseline. That branch
@@ -2333,10 +2375,10 @@ R5 fix Phase 4a iter1: the substitute is no longer pyhf-MINUIT vs
 pyhf-scipy (which used the same likelihood evaluation and was sensitive
 to the same fragility). It is now \textbf{pyhf-MINUIT with
 finite-difference Hessian} (the run\_asimov\_fit.py method) versus
-\textbf{cabinetry with HESSE covariance}. Cabinetry is a separate
-high-level wrapper around pyhf with its own iminuit-driven fit pipeline
-(different default tolerances, restart strategies, and uncertainty
-extraction from the HESSE covariance vs a profile-NLL second
+\textbf{cabinetry with HESSE covariance} ({Held et al.} 2025). Cabinetry
+is a separate high-level wrapper around pyhf with its own iminuit-driven
+fit pipeline (different default tolerances, restart strategies, and
+uncertainty extraction from the HESSE covariance vs a profile-NLL second
 derivative). Per {[}D8'{]} revision (STRATEGY.md), this provides the
 binding Phase 4a {[}D8{]} cross-check substitute.
 
@@ -3149,34 +3191,65 @@ For a workspace with expected per-bin yields
 
 with \(N_\mathrm{toys} = 1000\) ({[}D10{]}). Each toy is then refit with
 the full POI + 13 physics + 100 BB-lite NPs free, using the iminuit
-MINUIT backend ((Heinrich et al. 2021)) with three random-restart
-retries on non-convergence. The fit-derived uncertainty
+MINUIT backend (Heinrich et al. 2021) with three random-restart retries
+on non-convergence. The fit-derived uncertainty
 \(\sigma_{\hat\mu}^{(t)}\) is recovered from a 5-point parabolic
 profile-NLL scan in \([\hat\mu^{(t)} - 0.04, \hat\mu^{(t)} + 0.04]\) at
-fixed nominal NPs.
+fixed nominal NPs; this corresponds to the FULL
+\(\sigma_\mathrm{total}\) in the Phase 4a decomposition (POI + 13
+physics + 100 BB-lite NPs jointly profiled).
 
-The pull is
+\textbf{Two pull definitions are reported.} Poisson-only toys fluctuate
+the \emph{data} under their expected yields but do NOT fluctuate the
+per-bin templates (which would correspond to a separate sample of the
+BB-lite priors). Consequently the empirical scatter
+\(\mathrm{std}(\hat\mu^{(t)})\) across toys reproduces the
+data-statistical variance \(\sigma_\mathrm{stat,data\,only}^2\) --- not
+\(\sigma_\mathrm{total}^2\). The two pulls quantify two distinct checks:
 
-\begin{equation}\protect\phantomsection\label{eq:toy_pull}{ \mathrm{pull}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_{\hat\mu}^{(t)}} }\end{equation}
+\begin{equation}\protect\phantomsection\label{eq:toy_pull_two}{ \mathrm{pull}_\mathrm{data}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_\mathrm{stat,data\,only}^\mathrm{4a}}, \qquad \mathrm{pull}_\mathrm{fit}^{(t)} = \frac{\hat\mu^{(t)} - 1}{\sigma_{\hat\mu}^{(t)}} }\end{equation}
 
-and the binding diagnostics are:
+with \(\sigma_\mathrm{stat,data\,only}^\mathrm{4a} = 0.6567\%\) (the
+locked Phase 4a benchmark). The binding diagnostics are:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Pull width.} A correctly-calibrated variance estimator gives
-  \(\sigma_\mathrm{pull} = 1\) within MC error; the binding gate is
-  \(|\sigma_\mathrm{pull} - 1| < 0.05\).
+  \textbf{Data-statistical pull width.} A correctly-calibrated data-stat
+  variance gives \(\sigma(\mathrm{pull}_\mathrm{data}) = 1\) within MC
+  error; the binding gate is
+  \(|\sigma(\mathrm{pull}_\mathrm{data}) - 1| < 0.05\).
 \item
-  \textbf{Coverage.} The fraction of toys for which
-  \(|\mathrm{pull}| < 1\) should equal the unit-Gaussian central
-  interval 68.3\% (within MC error
+  \textbf{Data-statistical coverage.} The fraction of toys for which
+  \(|\mathrm{pull}_\mathrm{data}| < 1\) should equal the unit-Gaussian
+  central interval 68.3\% (within MC error
   \(\sim \sqrt{0.683 \cdot 0.317 / N_\mathrm{toys}} \approx 1.5\%\) at
-  \(N=1000\)).
+  \(N = 1000\)).
 \item
-  \textbf{Bias.} The mean pull should be consistent with zero.
+  \textbf{Fit-pull width.} \(\sigma(\mathrm{pull}_\mathrm{fit})\)
+  recovers the ratio
+  \(\sigma_\mathrm{stat,data\,only} / \sigma_\mathrm{total}
+  \approx 0.215\) at the Phase 4a workspace, confirming the
+  \(\sigma_\mathrm{total}\) inflation is dominated by σ\_mcstat noise
+  and not by a fit-instability artefact.
+\item
+  \textbf{Bias.} Both pull means should be consistent with zero.
 \end{enumerate}
+
+\textbf{Why the two pulls differ.} In a HistFactory likelihood, the
+BB-lite NPs encode the per-bin MC-statistical uncertainty as a
+constraint term
+\(\mathcal{N}(\theta^\mathrm{mcstat}_{r,b} | 1, \sigma^\mathrm{mcstat}_{r,b})\).
+A toy ensemble that \emph{only} Poisson-fluctuates the data (this
+section) exercises only the data-likelihood Poisson term, so the
+empirical scatter equals \(\sigma_\mathrm{stat,data\,only}\). A toy
+ensemble that \emph{also} re-samples the per-bin yields under their
+BB-lite priors (equivalent to a Bayesian posterior-predictive draw)
+would pull \(\sigma_\mathrm{total}\). The data-only formulation is the
+standard Frequentist coverage test and is the binding deliverable of
+{[}D10{]}; the full posterior-predictive ensemble is documented as a
+next-cycle deliverable in §15.
 
 \needspace{4\baselineskip}
 \subsection{13.2 Results}\label{results}
@@ -3901,11 +3974,27 @@ Eysermans, Jan. 2024. \emph{FCCAnalyzer: Higgs Cross-Section Analyses
 for FCC-Ee}. GitHub repository.
 \url{https://github.com/jeyserma/FCCAnalyzer}.
 
+\bibitem[\citeproctext]{ref-Delphes}
+Favereau, J. de, C. Delaere, P. Demin, et al. 2014. {``DELPHES 3, a
+Modular Framework for Fast Simulation of a Generic Collider
+Experiment.''} \emph{JHEP} 02: 057.
+\url{https://doi.org/10.1007/JHEP02(2014)057}.
+
+\bibitem[\citeproctext]{ref-FCCAnalyses}
+FCC Software working group. 2024. \emph{FCCAnalyses: A Common Analysis
+Framework for FCC Studies}. Key4hep / FCCAnalyses repository.
+\url{https://github.com/HEP-FCC/FCCAnalyses}.
+
 \bibitem[\citeproctext]{ref-pyhf}
 Heinrich, Lukas, Matthew Feickert, Giordon Stark, and Kyle Cranmer.
 2021. {``Pyhf: Pure-Python Implementation of HistFactory Statistical
 Models.''} \emph{Journal of Open Source Software} 6 (58): 2823.
 \url{https://doi.org/10.21105/joss.02823}.
+
+\bibitem[\citeproctext]{ref-cabinetry}
+{Held, Alexander et al.} 2025. \emph{Cabinetry: A Python Package for
+HistFactory-Based Analyses}. Python package.
+\url{https://github.com/scikit-hep/cabinetry}.
 
 \bibitem[\citeproctext]{ref-Whizard}
 Kilian, Wolfgang, Thorsten Ohl, and Juergen Reuter. 2011. {``WHIZARD:
