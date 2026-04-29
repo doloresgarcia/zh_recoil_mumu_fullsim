@@ -1,0 +1,12 @@
+Warning in <TClass::Init>: no dictionary for class edm4hep::MCRecoParticleAssociationData is available
+Warning in <TClass::Init>: no dictionary for class edm4hep::TrackerHitData is available
+Warning in <TClass::Init>: no dictionary for class edm4hep::ObjectID is available
+Warning in <TClass::Init>: no dictionary for class edm4hep::Vector2i is available
+Warning in <TStreamerInfo::BuildOld>: Cannot convert edm4hep::ReconstructedParticleData::covMatrix from type: float to type: edm4hep::CovMatrix4f, skip element
+Info in <[ROOT.RDF] Info /tmp/root/spack-stage/spack-stage-root-6.38.04-pbcgqfshraggmz3zr4ltl3lz6egsqdgp/spack-build-pbcgqfs/include/ROOT/RDF/RInterface.hxx:1363 in auto ROOT::RDF::RInterface<ROOT::Detail::RDF::RJittedFilter>::Snapshot(std::string_view, std::string_view, const ColumnNames_t &, const RSnapshotOptions &)::(anonymous class)::operator()() const [Proxied = ROOT::Detail::RDF::RJittedFilter, DataSource = void]>: 
+	In ROOT 6.38, the default compression settings of Snapshot have been changed from 101 (ZLIB with compression level 1, the TTree default) to 505 (ZSTD with compression level 5). This change may result in smaller Snapshot output dataset size by default. In order to suppress this message, set 'ROOT_RDF_SNAPSHOT_INFO=0' in your environment or set 'ROOT.RDF.Snapshot.Info: 0' in your .rootrc file.
+Warning in <TStreamerInfo::BuildOld>: Cannot convert edm4hep::TrackState::covMatrix from type: float to type: edm4hep::CovMatrix6f, skip element
+Warning in <TStreamerInfo::BuildOld>: Cannot convert edm4hep::MCParticleData::momentum from type: edm4hep::Vector3f to type: edm4hep::Vector3d, skip element
+Warning in <TStreamerInfo::BuildOld>: Cannot convert edm4hep::MCParticleData::momentumAtEndpoint from type: edm4hep::Vector3f to type: edm4hep::Vector3d, skip element
+Warning in <TStreamerInfo::BuildOld>: Cannot convert edm4hep::ClusterData::positionError from type: float to type: edm4hep::CovMatrix3f, skip element
+Warning in <RunGraphs>: Got 1 handles from which 1 link to results which are already ready.
