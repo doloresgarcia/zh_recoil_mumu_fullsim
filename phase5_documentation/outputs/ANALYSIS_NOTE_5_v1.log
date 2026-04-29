@@ -1384,7 +1384,7 @@ File: figures/impact_isr.pdf Graphic file (type pdf)
 File: figures/impact_fsr.pdf Graphic file (type pdf)
 <use figures/impact_fsr.pdf>
  [28]
-Overfull \hbox (25.03487pt too wide) in paragraph at lines 1960--1971
+Overfull \hbox (25.03487pt too wide) in paragraph at lines 1958--1969
 \TU/lmtt/m/n/10 (asym) \TU/lmr/m/n/10 on both sides), giving $[] [][][][] [] []
 $ at Phase 4a. The systematics-validation gate (\TU/lmtt/m/n/10 systematics_val
 idation.json\TU/lmr/m/n/10 )
@@ -1401,19 +1401,19 @@ File: figures/m_recoil_postfit_high_mva.pdf Graphic file (type pdf)
 File: figures/m_recoil_postfit_low_mva.pdf Graphic file (type pdf)
 <use figures/m_recoil_postfit_low_mva.pdf>
  [32]
-Underfull \hbox (badness 1546) in paragraph at lines 2213--2223
+Underfull \hbox (badness 1546) in paragraph at lines 2211--2221
 \TU/lmr/bx/n/10 Asimov-on-Asimov construction\TU/lmr/m/n/10 : the pseudo-data i
 s the model’s prediction, so the residuals vanish.
  []
 
 
-Underfull \hbox (badness 1033) in paragraph at lines 2213--2223
+Underfull \hbox (badness 1033) in paragraph at lines 2211--2221
 \TU/lmr/m/n/10 Per \TU/lmtt/m/n/10 methodology/03-phases.md \TU/lmr/m/n/10 Phas
 e 4a closure-test alarm bands, $[] [] [][][][] [] [][][]$ would normally
  []
 
 
-Underfull \hbox (badness 2005) in paragraph at lines 2213--2223
+Underfull \hbox (badness 2005) in paragraph at lines 2211--2221
 \TU/lmr/m/n/10 be Category A — but the Asimov-on-Asimov context makes this expe
 cted, and the fit-triviality note
  []
@@ -1481,7 +1481,7 @@ File: figures/gof_toys.pdf Graphic file (type pdf)
 File: figures/stability_2region.pdf Graphic file (type pdf)
 <use figures/stability_2region.pdf>
 
-Underfull \hbox (badness 2573) in paragraph at lines 2362--2362
+Underfull \hbox (badness 2573) in paragraph at lines 2359--2359
 []\TU/lmr/m/n/9 Figure 28: |2-region BDT-boundary stability scan: $[][][][]$ as
  a function of the high-MVA-region boundary at
  []
@@ -1579,9 +1579,9 @@ File: figures/validation_target.pdf Graphic file (type pdf)
 <use figures/validation_target.pdf>
  [46]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 3143.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 3138.
 
-Overfull \hbox (28.24004pt too wide) in paragraph at lines 3143--3150
+Overfull \hbox (28.24004pt too wide) in paragraph at lines 3138--3145
 \TU/lmr/m/n/10 the un-boost is applied to \TU/lmtt/m/n/10 PandoraPFOs \TU/lmr/m
 /n/10 only; the [D2] commitment includes \TU/lmtt/m/n/10 unBoostCrossingAngleMC
 (MCParticles,
@@ -1604,30 +1604,30 @@ File: figures/fullstats_comparison.pdf Graphic file (type pdf)
 File: figures/fullstats_sigma_breakdown.pdf Graphic file (type pdf)
 <use figures/fullstats_sigma_breakdown.pdf>
  [52]
-Overfull \hbox (0.24391pt too wide) in paragraph at lines 3581--3584
+Overfull \hbox (0.24391pt too wide) in paragraph at lines 3575--3578
 []\TU/lmr/m/n/10 CLD signal: \TU/lmtt/m/n/10 /eos/experiment/fcc/users/m/mgarci
 am/spring-2024/ee/wzp6_ee_mumuH_ecm240/_o2_v08/\TU/lmr/m/n/10 . 
  []
 
 
-Overfull \hbox (22.29503pt too wide) in paragraph at lines 3587--3590
+Overfull \hbox (22.29503pt too wide) in paragraph at lines 3581--3584
 []\TU/lmr/m/n/10 Phase 3 per-process histmaker outputs: \TU/lmtt/m/n/10 phase3_
 selection/outputs/histmaker_{cld,delphes}/{process}.root\TU/lmr/m/n/10 . 
  []
 
 
-Overfull \hbox (33.45502pt too wide) in paragraph at lines 3590--3592
+Overfull \hbox (33.45502pt too wide) in paragraph at lines 3584--3586
 []\TU/lmr/m/n/10 Phase 3 per-process snapshots: \TU/lmtt/m/n/10 phase3_selectio
 n/outputs/histmaker_{cld,delphes}/snapshot_{process}.root\TU/lmr/m/n/10 . 
  []
 
 
-Overfull \hbox (2.4187pt too wide) in paragraph at lines 3658--3658
+Overfull \hbox (2.4187pt too wide) in paragraph at lines 3652--3652
 []|\TU/lmtt/m/n/10 muon_resolution|  
  []
 
 
-Overfull \hbox (2.4187pt too wide) in paragraph at lines 3663--3663
+Overfull \hbox (2.4187pt too wide) in paragraph at lines 3657--3657
 []|\TU/lmtt/m/n/10 delphes_cld_env|  
  []
 
@@ -1665,7 +1665,7 @@ File: figures/impact_norm_Rare.pdf Graphic file (type pdf)
 File: figures/impact_delphes_cld_env.pdf Graphic file (type pdf)
 <use figures/impact_delphes_cld_env.pdf>
  [60] [61] [62]
-Overfull \hbox (14.75095pt too wide) in paragraph at lines 3935--3941
+Overfull \hbox (14.75095pt too wide) in paragraph at lines 3929--3935
 \TU/lmr/m/n/10 Feasibility Study Internal Report. FCC Feasibility Study, CERN. 
 []papers/ZH_mass_x_sec_Final_Report_2025.pdf[]. 
  []
@@ -1677,4 +1677,4 @@ Overfull \hbox (14.75095pt too wide) in paragraph at lines 3935--3941
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  )
-Output written on ANALYSIS_NOTE_5_v1.xdv (64 pages, 1392240 bytes).
+Output written on ANALYSIS_NOTE_5_v1.xdv (64 pages, 1388112 bytes).

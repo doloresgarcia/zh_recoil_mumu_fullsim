@@ -136,7 +136,7 @@ Updated headline numbers (post-R1+R2+R3+R5):
 
 ---
 
-# 1. Introduction
+# Introduction
 
 The Higgsstrahlung process e+ e- -> Z H provides the cleanest model-independent
 normalisation of the Higgs sector accessible at a Higgs factory. Because
@@ -212,7 +212,7 @@ Phase 4c switches to full-statistics expected results with all the
 deferrals lifted. There is no real data — every result here is on
 Asimov pseudo-data drawn from the nominal MC model.
 
-# 2. Data samples
+# Data samples
 
 The analysis runs on simulated samples only — there is no real data
 in the FCC-ee feasibility-study framework. The signal sample is drawn
@@ -225,7 +225,7 @@ include WW, ZZ, Z(γ*) or rare backgrounds, so they are taken from the
 Delphes IDEA samples, while the signal is run on CLD as a stretch
 beyond the [@Li2025] reference baseline.
 
-## 2.1 Signal sample
+## Signal sample
 
 The signal process is e⁺e⁻ → ZH with Z → μ⁺μ⁻ and H decaying inclusively.
 The Whizard-3 [@Whizard] generator, dressed with PYTHIA 8 [@Pythia8] for
@@ -260,7 +260,7 @@ single-chain Delphes-IDEA configuration. Hence the parity comparison is
 between this analysis and the full-simulation-branch code, not between
 this analysis and the published numbers directly.
 
-## 2.2 Background samples
+## Background samples
 
 The seven-process Delphes background suite consists of $e^+e^- \to W^+W^-$
 (WW), $e^+e^- \to ZZ$ (ZZ), and the dominant $Z(\gamma^{*})$-induced
@@ -289,7 +289,7 @@ nuisance parameters introduced in §[5.4]. The price paid is a Phase
 the principal motivation for the Phase 4c histmaker re-run at Delphes
 fraction 0.05 (see @sec:open_items).
 
-## 2.3 Sample summary table
+## Sample summary table
 
 @tbl:samples lists the per-process inputs. Yields are scaled to
 $L = 10.8\,\mathrm{ab}^{-1}$ from the procDict cross section.
@@ -311,7 +311,7 @@ total processing time tractable on the analysis facility filesystem.
 The `N at 10.8 ab⁻¹` column is the procDict-predicted yield before any
 selection. {#tbl:samples}
 
-## 2.4 Chain-mismatch and detector-envelope caveat {#sec:samples_caveat}
+## Chain-mismatch and detector-envelope caveat {#sec:samples_caveat}
 
 The mixed CLD-signal + Delphes-background chain is a non-trivial
 methodological choice with two physical implications.
@@ -345,7 +345,7 @@ $\sigma_\mathrm{stat,data\,only}$ as the agreement criterion, rather
 than the more naïve point-comparison to the published 0.68%. This
 choice is operationalised in §[11].
 
-# 3. Event selection
+# Event selection
 
 The selection follows [@Li2025] §4 and the FCC feasibility-study
 report [@FCCReport2025] §5 verbatim, with two additions and one
@@ -362,7 +362,7 @@ $\cos\theta_\mathrm{miss}$ to 0.887 *without*, and the BDT (operating
 on the remaining 9 inputs) is asked to recover the lost
 discrimination through the joint information of the lepton kinematics.
 
-## 3.1 Object reconstruction
+## Object reconstruction
 
 On the CLD chain the muon definition follows the full-simulation branch
 of the reference implementation [@jeyserma_FCCAnalyzer]: muons are PFOs
@@ -375,7 +375,7 @@ $p > 20$ GeV cut is still applied for consistency with the CLD recipe.
 Apart from these two collection-level differences, the CLD and Delphes
 recipes are identical.
 
-## 3.2 Pair selection
+## Pair selection
 
 For events with $\geq 2$ muons of opposite charge, a $\chi^2$-pair
 selection following [@Li2025] Eq. 4.1 chooses the pair best compatible
@@ -391,7 +391,7 @@ extraction (else the H→μμ branching fraction would enter the per-decay-mode
 efficiency drift directly). The chosen pair is then sorted by
 $|\vec{p}|$ descending [D3].
 
-## 3.3 Pre-selection cuts
+## Pre-selection cuts
 
 Three kinematic windows are applied before the BDT:
 
@@ -420,7 +420,7 @@ The N-1 distributions for these three cuts are shown in
 
 ![N-1 distribution for the $m_\mathrm{recoil}$ cut. The grey vertical band marks the $[120,140]$ GeV cut-based selection window (Approach A); the binned-likelihood fit uses the wider $[100,150]$ GeV window. The Higgs peak at 125 GeV is clearly resolved against a smoothly-falling $Z(\gamma^{*})$ tail.](figures/P09c_n_minus_1_m_recoil.pdf){#fig:p09c}
 
-## 3.4 Cutflow
+## Cutflow
 
 @tbl:cutflow tabulates the per-process yield at each cut step,
 scaled to $L = 10.8\,\mathrm{ab}^{-1}$. The cutflow is monotonic
@@ -462,7 +462,7 @@ are shown in @fig:p02 and @fig:p03 respectively.
 
 ![Dimuon momentum $p_Z$ at preselection (post $m_{\mu\mu}$ cut, pre $p_Z$ cut). The recoil-against-Higgs kinematic edge at $p_Z \approx 51$ GeV is visible in the signal (red); the $Z(\gamma^{*})\to\mu\mu$ background extends well beyond the $[20,70]$ GeV preselection window.](figures/P03_p_Z_stack.pdf){#fig:p03}
 
-## 3.5 BDT classifier
+## BDT classifier
 
 Following [@Li2025] §5.1 and [@FCCReport2025] Tbl 8, an XGBoost
 [@XGBoost] BDT is trained on the 9 lepton-only kinematic inputs
@@ -502,7 +502,7 @@ diagnostic triplet for the classifier:
 
 ![BDT feature importance (XGBoost gain). $p_Z$ and acoplanarity contribute $\approx 55\%$ of the gain combined; $\theta_{\ell\ell}$, acolinearity, and `muon1_p` make up most of the remainder; $m_{\mu\mu}$ contributes $\approx 5\%$ (already preselected to a narrow Z window). The ranking is consistent with the AUC ranking from Phase 2 (acoplanarity AUC 0.887 — the strongest non-$\cos\theta_\mathrm{miss}$ discriminator) and with [@FCCReport2025] Fig. 41.](figures/P06_bdt_feature_importance.pdf){#fig:p06}
 
-## 3.6 Operating point
+## Operating point
 
 The BDT operating point is selected by a fine threshold scan that
 maximises $S/\sqrt{S+B}$ at the post-preselection stage. The optimum
@@ -514,7 +514,7 @@ $B = 44{,}308$ events at $L = 10.8\,\mathrm{ab}^{-1}$, giving the
 high-MVA-region $S/B \simeq 0.94$ on which the recoil-mass shape fit
 operates.
 
-## 3.7 Half-statistics consistency check
+## Half-statistics consistency check
 
 The Phase 3 50/50 split test (R8 fix Phase 4a iter1: this is NOT a
 fully independent closure — the BDT was trained once on the union of
@@ -539,7 +539,7 @@ other Phase 4a cross-checks.
 
 ![Closure-test result on the Phase 3 50/50 split. $\hat\mu = 1.00460 \pm 0.00838$, pull = $0.55\sigma$, against truth $\mu = 1$ (dashed). The closure test fits half-A signal templates against half-B + full-BG Asimov pseudo-data at the BDT-optimal threshold 0.86, with the variance corrected for the half-statistics weighting × 2 per Phase 3 §5.1 fixer iteration 1.](figures/P08_closure_test.pdf){#fig:p08}
 
-# 4. Corrections and unfolding (N/A)
+# Corrections and unfolding (N/A)
 
 The analysis is a counting-style template extraction, not an unfolded
 differential measurement. The observable
@@ -586,9 +586,9 @@ is a single contiguous design-luminosity simulation; the 10%
 diagnostic sensitivity is exercised by the per-process norm prior
 scan over $\{0.5\%, 1\%, 2\%\}$ in §[6.3].
 
-# 5. Statistical method
+# Statistical method
 
-## 5.1 Likelihood
+## Likelihood
 
 The cross section is extracted from a binned-likelihood
 HistFactory-style template fit [@Cranmer2012] implemented in `pyhf`
@@ -613,7 +613,7 @@ prior centred on 1 with width $\sigma^\mathrm{mcstat}_{r,b} = \sqrt{\sum_p (\sig
 total per-bin MC statistical uncertainty divided by the per-bin yield
 [@ATLAS_BBlite].
 
-## 5.2 Fit observable and channels
+## Fit observable and channels
 
 The fit observable is the recoil mass $m_\mathrm{recoil}$, defined per
 @eq:recoil. The fit window is $100 < m_\mathrm{recoil} < 150$ GeV in
@@ -647,7 +647,7 @@ high-MVA region is signal-dominated ($S/(S+B) \simeq 0.49$); the low-MVA
 region is background-dominated ($S/(S+B) \simeq 0.085$) and provides
 the in-fit constraint on the per-process background normalisations. {#tbl:channel_yields}
 
-## 5.3 Parameters
+## Parameters
 
 The total parameter count is **114** (`asimov_fit_results.json:n_pars`),
 comprising:
@@ -685,7 +685,7 @@ to the systematic sub-sections.
 prior; the `staterror` modifier implements the per-bin
 Barlow-Beeston-lite recipe with a sample-summed per-bin sigma. {#tbl:np_roster}
 
-## 5.4 Fit configuration
+## Fit configuration
 
 The fit is performed in scipy with a Hessian-from-finite-difference
 estimator on the parameter-of-interest row/column (the fast path used
@@ -698,7 +698,7 @@ within $1.2 \times 10^{-4}$ of the Asimov truth. The residual
 deviation is the optimiser's gradient-stopping tolerance and is
 inconsequential to the result.
 
-## 5.5 Sigma decomposition
+## Sigma decomposition
 
 Three statistical-uncertainty figures are quoted, all reported by the
 executor's fit:
@@ -744,7 +744,7 @@ re-run is approximately 50× the per-event-equivalent compute and is
 expected to consume O(50–100) cluster-CPU-hours for the histmaker
 phase plus the Phase 4 fit chain.
 
-# 6. Systematic uncertainties {#sec:systematics}
+# Systematic uncertainties {#sec:systematics}
 
 This section presents the 10 implemented systematic sources, organised
 into a four-part subsection per source: physical origin (cited),
@@ -804,7 +804,7 @@ fragility with the BB-lite workspace; Phase 4b will use a more robust
 optimiser or remove the BB-lite constraints from the impact-fit
 workspace. {#tbl:syst_budget}
 
-## 6.1 Luminosity
+## Luminosity
 
 **Physical origin.** The integrated luminosity is delivered by the
 FCC-ee accelerator at $\sqrt s = 240$ GeV with an instantaneous
@@ -839,7 +839,7 @@ reduce the impact to $\sim 0.05\%$ but would not move
 $\sigma_\mathrm{total}$ at the 0.01% level given the FSR and
 $Z(\gamma^{*})$ normalisation dominance.
 
-## 6.2 Beam energy spread (BES)
+## Beam energy spread (BES)
 
 **Physical origin.** The BES at FCC-ee at $\sqrt s = 240$ GeV is
 $\Delta E / E_\mathrm{beam} \simeq 1.85 \times 10^{-3}$ per beam,
@@ -878,7 +878,7 @@ calibration (target $5 \times 10^{-3}$ relative for an in-situ
 Z-resonance scan, [@FCCReport2025] §6.1) would reduce this impact by a
 factor 2.
 
-## 6.3 Theory cross sections (per-process)
+## Theory cross sections (per-process)
 
 **Physical origin.** The per-process theory cross sections at $\sqrt
 s = 240$ GeV are taken from the FCC procDict, which compiles the NLO
@@ -921,7 +921,7 @@ because $Z(\gamma^{*})\to\mu\mu$ is the dominant background under the
 signal peak. A sensitivity scan over $\{0.5\%, 1\%, 2\%\}$ per process
 is reported in §[9.6], confirming sub-leading scaling at the 1% prior.
 
-## 6.4 Muon momentum scale
+## Muon momentum scale
 
 **Physical origin.** The muon momentum-scale calibration at FCC-ee
 draws on the CLD/IDEA detector calibration with the Z-pole resonance
@@ -961,7 +961,7 @@ would buy a factor 10 on the impact is confirmed by the prior scan
 (§[9.7] gives $\Delta\mu = -0.010\%$ at $10^{-6}$, $-0.009\%$ at
 $10^{-5}$, $-0.041\%$ at $10^{-4}$).
 
-## 6.5 Muon momentum resolution {#sec:syst_muon_resolution}
+## Muon momentum resolution {#sec:syst_muon_resolution}
 
 **Physical origin.** The IDEA detector is parametrised in Delphes with
 $\sigma(p)/p = 0.15\%$ at the muon momenta of interest
@@ -991,7 +991,7 @@ workspace; the central single-side impact is consistent with the
 component. Phase 4b will use a more robust optimiser to recover both
 shifts.
 
-## 6.6 Muon ID/iso efficiency
+## Muon ID/iso efficiency
 
 **Physical origin.** The CLD/IDEA muon identification and isolation
 selection efficiency at the kinematic regime of this analysis is
@@ -1020,7 +1020,7 @@ achievable with a factor-2-larger Z-pole calibration sample at the
 FCC-ee design programme) would scale the impact by a factor 2 to
 0.21%, bringing it below the per-process normalisations.
 
-## 6.7 ISR
+## ISR
 
 **Physical origin.** Initial-state radiation in $e^+e^- \to ZH$
 shifts the effective collision energy below $\sqrt s = 240$ GeV,
@@ -1052,7 +1052,7 @@ generator-choice systematic (deferred per [D8] §8.2; sample not
 produced at this production) will fold in the residual generator
 disagreement on the tail beyond the 0.5% reweight envelope.
 
-## 6.8 FSR
+## FSR
 
 **Physical origin.** Final-state radiation off the muons modifies the
 reconstructed muon energy and hence the recoil mass through
@@ -1092,7 +1092,7 @@ The Phase 4c programme will retire the FSR upper-bound through a
 direct PYTHIA-shower vs. matched generator comparison (rather than
 the current 0.05% reweight envelope), expected to halve the impact.
 
-## 6.9 MC statistics (Barlow-Beeston-lite)
+## MC statistics (Barlow-Beeston-lite)
 
 **Physical origin.** Each per-bin background template is built from
 a finite Monte Carlo sample. Because the Delphes background production
@@ -1130,7 +1130,7 @@ $\sigma_\mathrm{total}$ to $\approx 1.13\%$. The path to the
 [@Li2025] 0.68% target requires either full-statistics Delphes BG
 (fraction 1.0) or per-decay-mode truth-matched ZH samples.
 
-## 6.10 Delphes-CLD detector envelope {#sec:syst_delphes_cld}
+## Delphes-CLD detector envelope {#sec:syst_delphes_cld}
 
 **Physical origin.** The mixed CLD-signal + Delphes-background chain
 introduces a residual detector-systematic whose physical size is
@@ -1166,7 +1166,7 @@ envelope $R$ directly, replacing the proxy with a measured value.
 Honest reporting: the impact in @tbl:syst_budget is reported as
 "0 (proxy)" rather than as "negligible".
 
-## 6.11 Error-budget narrative
+## Error-budget narrative
 
 The total systematic budget at Phase 4a is dominated by the
 Delphes-CLD detector envelope (1.422%), followed by FSR (0.327%), the
@@ -1211,9 +1211,9 @@ Delphes-CLD envelope (replaces the inclusive R=1.21 proxy), (2) tighter
 FSR generator-systematic (KKMC vs WHIZARD direct comparison), and
 (3) the truth-matched per-mode bias test.
 
-# 7. Results — Asimov-expected
+# Results — Asimov-expected
 
-## 7.1 Headline {#sec:headline}
+## Headline {#sec:headline}
 
 The Asimov fit recovers, at $L = 10.8\,\mathrm{ab}^{-1}$
 (`asimov_fit_results.json`):
@@ -1261,7 +1261,7 @@ partial-fraction Delphes background templates; this noise is a
 production-stage limitation, not a fundamental analysis property,
 and closes asymptotically with the histmaker re-run of §15.
 
-## 7.2 NP impact ranking
+## NP impact ranking
 
 @fig:np_impact is the flagship figure of the Phase 4a result: a
 "hurricane" / impact-ranking plot showing each physics NP's
@@ -1278,7 +1278,7 @@ under the signal peak (@fig:p01). The rank-3 dominance of
 `mu_id_iso_eff` is the multiplicative-norm sister of `lumi`; the two
 NPs combined contribute $\sqrt{0.420^2 + 0.235^2}\% = 0.481\%$.
 
-## 7.3 Post-fit recoil mass
+## Post-fit recoil mass
 
 @fig:postfit_high shows the Asimov-fit post-fit $m_\mathrm{recoil}$
 distributions in the two BDT regions, with the fitted signal
@@ -1293,7 +1293,7 @@ of §[8].
 
 ![Asimov post-fit $m_\mathrm{recoil}$ distribution in the low-MVA region. The same stacked-backgrounds-with-signal-overlay layout as @fig:postfit_high; the low-MVA region is dominated by Delphes backgrounds and provides the in-fit constraint on the per-process normalisations.](figures/m_recoil_postfit_low_mva.pdf){#fig:postfit_low}
 
-## 7.4 Resolving power
+## Resolving power
 
 Following the Phase 4 CLAUDE.md "resolving power statement"
 requirement (gate 6), the Phase-3-comparable $\sigma_\mathrm{stat,data\,only}$
@@ -1322,14 +1322,14 @@ resolving power approaching the [@Li2025] design ~1.4% — the
 asymptotic limit on this single-channel single-collider single-
 experiment configuration.
 
-# 8. Goodness-of-fit
+# Goodness-of-fit
 
 The Phase 4a GoF programme reports two metrics per the Phase 4
 CLAUDE.md gate 1: a $\chi^2$ value computed against the full
 covariance matrix at the Asimov fit, and a toy-based $p$-value using
 the saturated model GoF statistic of [@pyhf].
 
-## 8.1 Chi-squared
+## Chi-squared
 
 The Asimov-fit $\chi^2$ is
 
@@ -1349,7 +1349,7 @@ and the fit-triviality note (`gof_results.json:fit_triviality_note`)
 records the result as the by-construction zero. The *meaningful* GoF
 is therefore the toy-based saturated-model $p$-value below.
 
-## 8.2 Toy-based saturated $p$-value
+## Toy-based saturated $p$-value
 
 The saturated model treats each bin as an independent free parameter
 and is the standard reference GoF in pyhf / HistFactory; the
@@ -1383,7 +1383,7 @@ computes the pull width.
 
 ![Toy distribution of the saturated $-2\log L$ statistic from 200 nominal-model toys. The red vertical line marks the observed Asimov value $T^\mathrm{obs}_\mathrm{sat} = 0.0723$, which sits at the low end of the toy distribution by Asimov-on-Asimov construction (saturated $p$-value = 1.000, recorded as an "expected for Asimov" alarm in `gof_results.json`). The Phase 4b toy-coverage scan with $\geq 500$ toys will rebuild this statistic on Poisson toys for the binding GoF check.](figures/gof_toys.pdf){#fig:gof_toys}
 
-# 9. Cross-checks {#sec:cross_checks_bias}
+# Cross-checks {#sec:cross_checks_bias}
 
 The cross-check programme covers seven distinct stress tests, each
 required by `conventions/extraction.md` or by the Phase 1 strategy:
@@ -1392,7 +1392,7 @@ the independent closure (§[9.1]), operating-point stability
 (§[9.4]), bias tests (§[9.5]), theory-prior sensitivity (§[9.6]),
 and muon-scale-prior sensitivity (§[9.7]).
 
-## 9.1 Half-statistics consistency check
+## Half-statistics consistency check
 
 The Phase 3 50/50 split test (§[3.7]) is a half-statistics
 consistency check (R8 fix Phase 4a iter1: NOT a fully-independent
@@ -1408,7 +1408,7 @@ BDT generalisation across the half-split. The fully-independent
 closure test (BDT re-trained on half-A only, evaluated on half-B) is
 deferred to Phase 4c per [D]-revision in §[12]. See @fig:p08.
 
-## 9.2 Operating-point stability
+## Operating-point stability
 
 The 2-region BDT-boundary stability scan rebuilds the binned-likelihood
 fit at four boundaries $\{0.81, 0.83, 0.86, 0.91\}$, each time refitting
@@ -1445,7 +1445,7 @@ originally trying to answer (i.e. the chosen OP is locally optimal in
 
 ![2-region BDT-boundary stability scan: $\sigma_\mu/\mu$ as a function of the high-MVA-region boundary at $\{0.81, 0.83, 0.86, 0.91\}$. The relative variation across the scan is 9.28%, FAILING the binding 5% gate; the failure is dominated by the MC-stat noise driving $\sigma_\mathrm{total}$, not by the boundary selection per se. Phase 4c is expected to restore the gate after the histmaker re-run reduces $\sigma_\mathrm{mcstat}$.](figures/stability_2region.pdf){#fig:stability}
 
-## 9.3 Combine cross-check
+## Combine cross-check
 
 The strategy phase ([D8] §B1) commits to a CMS Combine cross-check at
 Phase 4a as the binding method-parity test. CMS Combine itself is
@@ -1476,7 +1476,7 @@ The CMS Combine cross-check itself remains a Phase 5 deliverable; the
 HistFactory workspace is JSON, conversion to a Combine datacard is
 mechanical.
 
-## 9.4 Per-mode efficiency spread
+## Per-mode efficiency spread
 
 The CLD signal sample is inclusive H decays — the spring-2024
 production does not include per-mode truth labels at the histmaker
@@ -1509,7 +1509,7 @@ The figure (@fig:per_mode) summarises the per-mode bias spread.
 
 ![Per-mode efficiency spread on the [@Li2025] Tbl 2 anchored proxy. Each row is one of the 11 H→XX modes; the bar length is the per-mode bias on $\hat\mu$. Maximum $|\mathrm{bias}| = 0.36\%$ (H→Zγ), spread $0.36\%$, all 11 modes within the binding 0.68% gate. Phase 4c will replace this proxy with a truth-matched calculation when the CLD per-mode labels become available.](figures/per_mode_efficiency.pdf){#fig:per_mode}
 
-## 9.5 Bias tests {#sec:bias_tests}
+## Bias tests {#sec:bias_tests}
 
 R6 fix Phase 4a iter1: rewritten as a **linear-response** test on a
 SIMPLIFIED bias-test sub-model. The Phase 4a snapshot tree carries
@@ -1558,7 +1558,7 @@ bottom panel.
 
 ![Linear-response bias test (top: pyhf refit bias on $\hat\mu$ at perturbations $\pm\{0.5\%, 1\%, 5\%\}$ on the high-MVA ZH template, with linear fit slope $\beta=1.053$; the result is consistent with a constrained-fit scenario where the signal perturbation flows directly into $\hat\mu$ with no bg-norm absorption). Bottom: the [@Li2025] Tbl 2 per-mode reference biases at 240 GeV (the published prior on what a truth-matched test should yield). The estimated per-mode upper bound $\beta \times \max_X|b_X^\mathrm{ref}| = 0.38\%$ is well below the 0.68% binding gate; the truth-matched per-mode bias test is deferred to Phase 4c per [D9'].](figures/bias_test_table.pdf){#fig:bias_test_table}
 
-## 9.6 Theory-prior sensitivity scan
+## Theory-prior sensitivity scan
 
 The per-process Gaussian normalisation prior is varied over
 $\{0.5\%, 1\%, 2\%\}$ and the Asimov fit is re-run at each scan point;
@@ -1580,7 +1580,7 @@ still consistent with sub-leading scaling. {#tbl:norm_scan}
 **PASS:** the per-process priors are sub-leading at the 1% nominal
 choice.
 
-## 9.7 Muon-scale prior sensitivity scan
+## Muon-scale prior sensitivity scan
 
 The muon-scale prior is varied over $\{10^{-6}, 10^{-5}, 10^{-4}\}$
 and the Asimov fit is re-run at each point. The pass criterion is
@@ -1600,7 +1600,7 @@ on the impact, an order-of-magnitude looser prior costs ~0.04%. {#tbl:muon_scale
 **PASS:** the [D4] $10^{-5}$ choice is in the flat plateau of the
 scan.
 
-## 9.8 Dual-sim signal comparison (CLD vs Delphes) {#sec:dual_sim}
+## Dual-sim signal comparison (CLD vs Delphes) {#sec:dual_sim}
 
 The baseline Phase 4a inference uses the Delphes winter-2023 IDEA
 chain for both signal and backgrounds; the analysis also has a CLD
@@ -1619,7 +1619,7 @@ sample provides only the dual-sim distributional cross-check. Both
 chains pass the same Phase 3 selection (§3) including the BDT > 0.86
 operating point.
 
-### 9.8.1 Recoil-mass core resolution
+### Recoil-mass core resolution
 
 The post-BDT $m_\mathrm{recoil}$ distribution is fitted with a single
 Gaussian in [123, 127] GeV (window centred on the mode at 125.05
@@ -1640,7 +1640,7 @@ the dual-sim signal samples. CLD has a wider core resolution than
 Delphes by a factor of 1.43, equivalent to Delphes / CLD = 0.697.
 Numbers from `outputs/dual_sim_resolution.json`. {#tbl:dual_sim_resolution}
 
-### 9.8.2 Figure inventory
+### Figure inventory
 
 <!-- COMPOSE: 1x2 grid -->
 
@@ -1664,7 +1664,7 @@ Numbers from `outputs/dual_sim_resolution.json`. {#tbl:dual_sim_resolution}
 
 ![Recoil-mass zoom in [122, 128] GeV (post-BDT) with the Gaussian fit in [123, 127] GeV overlaid for each chain. The fitted core widths are σ_core(CLD) = 0.789 ± 0.015 GeV and σ_core(Delphes) = 0.550 ± 0.018 GeV; values annotated in the legend (see @tbl:dual_sim_resolution).](figures/dual_sim/D08_recoil_resolution.pdf){#fig:dual_d08}
 
-### 9.8.3 Commentary
+### Commentary
 
 CLD `_o2_v08` shows a 1.43× wider recoil-mass core resolution than
 Delphes winter-2023 IDEA ($\sigma_\mathrm{core} =$ 0.789 ± 0.015 GeV vs
@@ -1700,9 +1700,9 @@ conservative 5% [L2] envelope on signal acceptance. Phase 4c may
 re-derive the [L2] envelope per-process directly from this dual-sim
 signal pass; the open issue is recorded in @sec:open_items.
 
-# 10. Comparison to prior / theory
+# Comparison to prior / theory
 
-## 10.1 Comparison to [@Li2025] Tbl 1
+## Comparison to [@Li2025] Tbl 1
 
 The published [@Li2025] reference projects $\sigma_\mathrm{stat} = 0.68\%$
 on $\sigma_{ZH} \times \mathcal{B}(Z\to\mu\mu)$ at $\sqrt s = 240$ GeV
@@ -1756,7 +1756,7 @@ WP, and chi^2 coefficients on identical Delphes-IDEA samples — out
 of scope at Phase 4a. The 10% rel-tol gate absorbs the residual
 chain-mismatch effects.
 
-## 10.2 Comparison to [@FCCReport2025] systematic budget
+## Comparison to [@FCCReport2025] systematic budget
 
 The companion [@FCCReport2025] Tbl 11 quotes the same $\pm 0.68\%$
 statistical figure and provides a pre-fit systematic decomposition in
@@ -1768,7 +1768,7 @@ constrained workspace. The Phase 4c programme (§[12]) is expected
 to recover a $\sigma_\mathrm{syst}$ in the 0.1% range
 [@Li2025]-comparable.
 
-## 10.3 Cross-experiment context
+## Cross-experiment context
 
 The original [@Yan2016] ILC projection at $\sqrt s = 250$ GeV with
 $L = 250\,\mathrm{fb}^{-1}$ reports a combined-leptonic 0.42%
@@ -1782,7 +1782,7 @@ projection: the remaining gap is closed by combining the leptonic
 ($e^+e^-, \mu^+\mu^-$) channels and is documented as the
 [L1] limitation of the strategy.
 
-# 11. Validation target check
+# Validation target check
 
 The Phase 4 CLAUDE.md gate 6.8 requires every result with a pull
 $> 3\sigma$ from a well-measured reference value to trigger an
@@ -1815,7 +1815,7 @@ rescaling at $> 2\sigma$, which is the binding sensitivity gate
 ([@Li2025] §6 — the same physics target underlying the published
 0.68%).
 
-# 12. Conclusions {#sec:open_items}
+# Conclusions {#sec:open_items}
 
 The Phase 4a programme delivers an Asimov-expected measurement of
 $\sigma_{ZH} \times \mathcal{B}(Z\to\mu\mu)$ at FCC-ee with the
@@ -1842,7 +1842,7 @@ following headline:
 **Observed results will be added at Phase 4c**, when the
 full-statistics-expected fit replaces the present Asimov fit.
 
-## 12.1 Open Phase 4c items
+## Open Phase 4c items
 
 The Phase 4c programme is committed to the following deferrals,
 each documented in COMMITMENTS:
@@ -1893,7 +1893,7 @@ The Phase 4b toy-MC coverage scan and the Phase 4c full-statistics
 projection are reported in the next two sections; section 15
 summarises the remaining items for the next-production cycle.
 
-# 13. Toy-MC coverage scan
+# Toy-MC coverage scan
 
 This section reports the binding Phase 4b deliverable [D10]: 1000
 Poisson toys generated from the nominal Phase 4a model and refit at
@@ -1902,7 +1902,7 @@ The toy programme exercises the variance estimator that produced
 @eq:headline and serves as the empirical validation that the
 fit-derived sigma is well-calibrated.
 
-## 13.1 Methodology
+## Methodology
 
 For a workspace with expected per-bin yields
 $\mu_b^\mathrm{exp}(\theta=0,\mu=1)$, each toy's observed count
@@ -1962,7 +1962,7 @@ Frequentist coverage test and is the binding deliverable of [D10];
 the full posterior-predictive ensemble is documented as a next-cycle
 deliverable in §15.
 
-## 13.2 Results
+## Results
 
 <!-- TOYS_PLACEHOLDER -->
 
@@ -1984,7 +1984,7 @@ dashed reference quantify the calibration of the HESSE interval.
 
 ![Empirical $|\mathrm{pull}|$ cumulative distribution across 1000 toys (solid blue), overlaid with the unit-Gaussian $|\mathcal{N}(0,1)|$ CDF reference (dashed black). The dotted red lines mark the 68% and 95% reference quantiles; their empirical values are annotated. A well-calibrated variance estimator places these quantiles at 1.000 and 1.960 respectively.](figures/toy_coverage.pdf){#fig:toy_coverage}
 
-## 13.3 Per-NP pull summary
+## Per-NP pull summary
 
 The per-NP pulls are summarised in @tbl:toy_np_pulls.
 
@@ -1998,14 +1998,14 @@ consistent with the nominal $\theta = 0$; the spread is consistent
 with the unit-Gaussian prior to within MC error
 ($\sim 1/\sqrt{2 N_\mathrm{toys}} \approx 2.2\%$). {#tbl:toy_np_pulls}
 
-## 13.4 Verdict
+## Verdict
 
 <!-- TOYS_VERDICT_PLACEHOLDER -->
 
 The full machine-readable diagnostic is in
 `phase4_inference/4b_toys/outputs/toys_summary.json`.
 
-# 14. Full-statistics projection
+# Full-statistics projection
 
 This section reports the binding Phase 4c deliverable: the projected
 expected uncertainty at the design luminosity once the dominant
@@ -2015,7 +2015,7 @@ on the affected backgrounds is the asymptotic limit; the megapass
 runs the analytic projection because the fccanalysis-on-cvmfs
 histmaker takes O(50–100) cluster-CPU-hours.
 
-## 14.1 Methodology
+## Methodology
 
 The Phase 4a workspace stores per-bin BB-lite sigmas constructed as
 
@@ -2053,7 +2053,7 @@ Two scenarios are run:
   as a fallback in case the 0.05 histmaker run is too expensive at
   the production stage.
 
-## 14.2 Results
+## Results
 
 @tbl:fullstats summarises the σ-decomposition across the four
 relevant configurations.
@@ -2082,7 +2082,7 @@ shown in @fig:fullstats_comparison; the linear-σ comparison at the
 
 ![Linear-σ comparison: $\sigma_\mathrm{total}$ (red) and $\sigma_\mathrm{stat,data\,only}$ (blue) across the three workspace configurations. The dashed black line is the [@Li2025] Tbl 1 target σ_stat = 0.68%. The σ_stat,data only bars are essentially identical across scenarios (data-stat independent of MC fraction); σ_total drops from 3.06% (Phase 4a) to 1.83% (scenario_5pct).](figures/fullstats_sigma_breakdown.pdf){#fig:fullstats_breakdown}
 
-## 14.3 Interpretation
+## Interpretation
 
 Three observations frame the Phase 4c result:
 
@@ -2112,7 +2112,7 @@ BB-lite NPs absorbing less in-fit variance, the physics NPs absorb
 more of the data information, slightly tightening their effective
 constraint.
 
-# 15. Open items for the next production cycle
+# Open items for the next production cycle
 
 The Phase 4a + 4b + 4c programme delivers the headline result
 documented in @eq:headline; the following items remain for the
