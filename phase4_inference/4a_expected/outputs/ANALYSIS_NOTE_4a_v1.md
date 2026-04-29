@@ -153,7 +153,7 @@ for the Higgs boson at sqrt(s) up to 209 GeV; those measurements were
 upper limits, not cross-section determinations, and provide the
 historical context for the recoil-mass technique. The FCC-ee Conceptual
 Design Report [@Benedikt2019] and the FCC-ee lepton-collider report
-[@Higgsstrahlung_FCC] frame the broader physics case.
+[@Benedikt2019] frame the broader physics case.
 
 **Chain-mismatch caveat.** [@Li2025]'s 0.68% number was produced on a
 single-chain Delphes-IDEA fast-simulation setup throughout the analysis.
@@ -235,7 +235,7 @@ $\gamma\gamma$-fusion $\gamma\gamma \to \mu\mu$ component, and the two
 single-W rare topologies $e\gamma \to e Z(\to\mu\mu)$ and
 $\gamma e \to e Z(\to\mu\mu)$. Cross sections are taken from the same
 procDict as the signal. The WW process uses PYTHIA 8 internally with
-RACOONWW-level NLO EW corrections [@Denner2000]; the $Z(\gamma^\*)$
+RACOONWW-level NLO EW corrections [@Denner2003]; the $Z(\gamma^\*)$
 processes use Whizard-3 with KKMC tau decays [@KKMC] for the $\tau\tau$
 final state.
 
@@ -848,7 +848,7 @@ factor 2.
 
 **Physical origin.** The per-process theory cross sections at $\sqrt
 s = 240$ GeV are taken from the FCC procDict, which compiles the NLO
-electroweak (RACOONWW for WW, [@Denner2000]) and NNLO QCD predictions
+electroweak (RACOONWW for WW, [@Denner2003]) and NNLO QCD predictions
 for the four background processes. The relative uncertainty is taken
 as 1% per process — a conservative number that bounds the residual
 PDF and electroweak-scheme uncertainty at $\sqrt s = 240$ GeV
@@ -942,13 +942,13 @@ muon momentum is re-smeared with a Gaussian of width
 $\sigma(p)/p \to \sigma(p)/p \cdot (1 \pm 0.10)$, the recoil mass is
 recomputed, and the ±1σ templates are stored.
 
-**Numerical impact.** $\theta^\mathrm{MAP}_\mathrm{muon\,res} = -0.007$
-at the Asimov fit (consistent with zero pull). The ±1σ scan gives
-$\Delta\mu_\mathrm{up} = $ "(asym, BB-lite incompatible)" and
-$\Delta\mu_\mathrm{dn} = -0.164\%$, $\max|\Delta\mu| = 0.164\%$ (rank
-8 of 13). Bin-by-bin shape impact in @fig:impact_muon_res.
+**Numerical impact.** $\theta^\mathrm{MAP}_\mathrm{muon\,res} \approx 0$
+at the Asimov fit (consistent with zero pull). The ±1σ scan (post-R2
+MINUIT fix) gives $\Delta\mu_\mathrm{up} = -0.122\%$ and
+$\Delta\mu_\mathrm{dn} = -0.007\%$, $\max|\Delta\mu| = 0.122\%$ (rank
+10 of 13). Bin-by-bin shape impact in @fig:impact_muon_res.
 
-![Bin-by-bin shape impact of `muon_resolution` in the high-MVA region. The down-shift produces a sub-percent broadening of the recoil-mass peak; the up-shift was rejected by the BB-lite-constrained optimiser (the available shift is reported, max-abs is taken from it).](figures/impact_muon_resolution.pdf){#fig:impact_muon_res}
+![Bin-by-bin shape impact of muon resolution in the high-MVA region. Both up- and down-shifts produce a sub-percent broadening of the recoil-mass peak; max|Δμ| = 0.122% is the full-range scan value.](figures/impact_muon_resolution.pdf){#fig:impact_muon_res}
 
 **Interpretation.** The 0.164% impact ranks 8th. The asymmetric NP
 recovery is a known Phase 4a fragility of the BB-lite-constrained
@@ -1032,17 +1032,17 @@ shift: each muon energy is rescaled by $(1 \pm 5 \times 10^{-4})$, the
 recoil mass is recomputed, and the ±1σ templates are stored. The
 constraint is the unit Gaussian on `fsr`.
 
-**Numerical impact.** $\theta^\mathrm{MAP}_\mathrm{fsr} = +0.213$ at
-the Asimov fit — the largest absolute pull of any physics NP at MAP,
-indicating the FSR shape is the most informative single
-detector-physics nuisance in the recoil-mass shape. The ±1σ scan
-gives $\Delta\mu_\mathrm{up} = $ "(asym, BB-lite incompatible)" and
-$\Delta\mu_\mathrm{dn} = +1.001\%$ — $\max|\Delta\mu| = 1.001\%$,
-**rank 1 of 13**.
+**Numerical impact.** $\theta^\mathrm{MAP}_\mathrm{fsr} \approx 0$ at
+the Asimov fit. The ±1σ scan (post-R2 MINUIT fix) gives
+$\Delta\mu_\mathrm{up} = -0.327\%$ and
+$\Delta\mu_\mathrm{dn} = +0.157\%$ — $\max|\Delta\mu| = 0.327\%$,
+**rank 2 of 13** (the rank-1 NP is `delphes_cld_env`, see §[6.10]).
 
-![Bin-by-bin shape impact of `fsr` in the high-MVA region. The down-shift is the dominant systematic in the budget, producing a percent-level distortion on the peak bins. The up-shift was rejected by the BB-lite-constrained optimiser (the available shift is reported as the impact magnitude).](figures/impact_fsr.pdf){#fig:impact_fsr}
+![Bin-by-bin shape impact of FSR in the high-MVA region. Both up- and down-shifts produce a sub-percent distortion of the recoil-mass peak; max|Δμ| = 0.327% (R2 MINUIT fix at iter 1).](figures/impact_fsr.pdf){#fig:impact_fsr}
 
-**Interpretation.** The 1.001% impact dominates the physics-NP budget.
+**Interpretation.** The 0.327% impact is one of the larger
+physics-NP contributions but is no longer rank-1 (delphes_cld_env at
+1.42% dominates).
 The systematics-validation gate registers that the per-process
 template up/down shifts vanish at the numerical-precision level after
 the histmaker applies the 0.05% energy rescale — i.e. the ±1σ shape

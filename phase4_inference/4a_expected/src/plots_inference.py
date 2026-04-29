@@ -88,8 +88,10 @@ def plot_per_np_impact(ws_dict: dict, np_name: str) -> None:
     fig.subplots_adjust(hspace=0)
     label_text = np_label(np_name)
     mh.histplot(nom, BIN_EDGES, ax=ax_main, label="Nominal", histtype="step", color="black")
-    mh.histplot(up, BIN_EDGES, ax=ax_main, label=fr"{label_text} +1$\sigma$", histtype="step", color="C0", linestyle="--")
-    mh.histplot(dn, BIN_EDGES, ax=ax_main, label=fr"{label_text} −1$\sigma$", histtype="step", color="C3", linestyle="--")
+    label_up = label_text + r" $+1\sigma$"
+    label_dn = label_text + r" $-1\sigma$"
+    mh.histplot(up, BIN_EDGES, ax=ax_main, label=label_up, histtype="step", color="C0", linestyle="--")
+    mh.histplot(dn, BIN_EDGES, ax=ax_main, label=label_dn, histtype="step", color="C3", linestyle="--")
     ax_main.set_ylabel("Events / GeV")
     ax_main.legend(fontsize="x-small", loc="upper right")
     cms_label(ax_main)

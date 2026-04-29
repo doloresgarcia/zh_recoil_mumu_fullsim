@@ -478,7 +478,7 @@ File: bkm-dvipdfm.def 2020-11-06 v1.29 bookmark driver for dvipdfm (HO)
 )) (xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 )
-(ANALYSIS_NOTE_4a_v1.aux)
+No file ANALYSIS_NOTE_4a_v1.aux.
 \openout1 = `ANALYSIS_NOTE_4a_v1.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 168.
@@ -501,7 +501,6 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 168.
 LaTeX Font Info:    ... okay on input line 168.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 168.
 LaTeX Font Info:    ... okay on input line 168.
-
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -833,6 +832,10 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 LaTeX Info: Redefining \ref on input line 168.
 LaTeX Info: Redefining \pageref on input line 168.
 LaTeX Info: Redefining \nameref on input line 168.
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 12.0pt on input line 170.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
@@ -841,7 +844,6 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 6.0pt on input line 170.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
 70.
-
 (omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -871,239 +873,203 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-(ANALYSIS_NOTE_4a_v1.toc
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00092pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00064pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00046pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 4.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 4.
- [1
-
-])
+Missing character: There is no ≈ (U+2248) in font [lmroman9-regular]:mapping=te
+x-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman9-regular]:mapping=te
+x-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman9-regular]:mapping=te
+x-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman9-regular]:mapping=te
+x-text;!
 \tf@toc=\write3
 \openout3 = `ANALYSIS_NOTE_4a_v1.toc'.
 
- [2] [3] [4]
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+[1
+
+]
+Missing character: There is no β (U+03B2) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no χ (U+03C7) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no ≥ (U+2265) in font [lmroman10-regular]:mapping=t
+ex-text;!
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 421.
+(Font)              scaled to size 7.0pt on input line 309.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 309.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00082pt on input line 421.
+(Font)              scaled to size 10.00092pt on input line 309.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 7.00064pt on input line 309.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 5.00046pt on input line 309.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 421.
- [5] [6]
-File: ../../../phase3_selection/outputs/figures/P09a_n_minus_1_m_mumu.pdf Graph
-ic file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P09a_n_minus_1_m_mumu.pdf>
-File: ../../../phase3_selection/outputs/figures/P09b_n_minus_1_p_Z.pdf Graphic 
-file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P09b_n_minus_1_p_Z.pdf>
-File: ../../../phase3_selection/outputs/figures/P09c_n_minus_1_m_recoil.pdf Gra
-phic file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P09c_n_minus_1_m_recoil.pdf>
+(Font)              scaled to size 9.99893pt on input line 309.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.99925pt on input line 309.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 4.99947pt on input line 309.
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 644--644
- []|\TU/lmr/m/n/7 1.78×10$[]$|
+LaTeX Warning: Reference `sec:cross_checks_bias' on page 2 undefined on input l
+ine 316.
+
+[2]
+
+LaTeX Warning: Reference `sec:syst_delphes_cld' on page 3 undefined on input li
+ne 365.
+
+
+LaTeX Warning: Reference `sec:samples_caveat' on page 3 undefined on input line
+ 385.
+
+Missing character: There is no γ (U+03B3) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no ⁺ (U+207A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no ⁻ (U+207B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no μ (U+03BC) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no ⁺ (U+207A) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no μ (U+03BC) in font [lmroman10-regular]:mapping=t
+ex-text;!
+Missing character: There is no ⁻ (U+207B) in font [lmroman10-regular]:mapping=t
+ex-text;!
+
+LaTeX Warning: Reference `tbl:samples' on page 3 undefined on input line 407.
+
+[3]
+
+LaTeX Warning: Reference `sec:open_items' on page 4 undefined on input line 459
+.
+
+
+LaTeX Warning: Reference `tbl:samples' on page 4 undefined on input line 464.
+
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 471.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 9.00082pt on input line 471.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.99904pt on input line 471.
+Missing character: There is no ⁻ (U+207B) in font [lmmono9-regular]:!
+Missing character: There is no ⁻ (U+207B) in font [lmmono9-regular]:!
+
+Underfull \hbox (badness 7796) in paragraph at lines 484--484
+\TU/lmr/m/n/9 3 sample in-
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 646--646
- []|\TU/lmr/m/n/7 1.47×10$[]$|
+Underfull \hbox (badness 1552) in paragraph at lines 484--484
+\TU/lmr/m/n/9 CLD \TU/lmtt/m/n/9 _o2_v08\TU/lmr/m/n/9 ,
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 648--648
- []|\TU/lmr/m/n/7 5.71×10$[]$|
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 backgrounds
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 650--650
- []|\TU/lmr/m/n/7 5.04×10$[]$|
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 Delphes
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 652--652
- []|\TU/lmr/m/n/7 1.68×10$[]$|
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 winter-2023
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 654--654
- []|\TU/lmr/m/n/7 1.12×10$[]$|
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 IDEA at
  []
 
 
-Overfull \hbox (3.22472pt too wide) in paragraph at lines 656--656
- []|\TU/lmr/m/n/7 1.12×10$[]$|
- []
-
-[7]
-File: ../../../phase3_selection/outputs/figures/P10_cutflow_waterfall.pdf Graph
-ic file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P10_cutflow_waterfall.pdf>
-File: ../../../phase3_selection/outputs/figures/P01_m_recoil_stack.pdf Graphic 
-file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P01_m_recoil_stack.pdf>
- [8]
-File: ../../../phase3_selection/outputs/figures/P02_m_mumu_stack.pdf Graphic fi
-le (type pdf)
-<use ../../../phase3_selection/outputs/figures/P02_m_mumu_stack.pdf>
-File: ../../../phase3_selection/outputs/figures/P03_p_Z_stack.pdf Graphic file 
-(type pdf)
-<use ../../../phase3_selection/outputs/figures/P03_p_Z_stack.pdf>
- [9] [10]
-File: ../../../phase3_selection/outputs/figures/P04_bdt_score_overlay.pdf Graph
-ic file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P04_bdt_score_overlay.pdf>
-File: ../../../phase3_selection/outputs/figures/P05_roc_curve.pdf Graphic file 
-(type pdf)
-<use ../../../phase3_selection/outputs/figures/P05_roc_curve.pdf>
-File: ../../../phase3_selection/outputs/figures/P06_bdt_feature_importance.pdf 
-Graphic file (type pdf)
-<use ../../../phase3_selection/outputs/figures/P06_bdt_feature_importance.pdf>
- [11]
-File: ../../../phase3_selection/outputs/figures/P08_closure_test.pdf Graphic fi
-le (type pdf)
-<use ../../../phase3_selection/outputs/figures/P08_closure_test.pdf>
-
-Underfull \hbox (badness 2443) in paragraph at lines 846--850
-[]\TU/lmtt/m/n/10 Is the observable a corrected differential distribution with 
-a covariance matrix \TU/lmr/m/n/10 No — the
- []
-
-[12] [13]
-Overfull \hbox (2.9234pt too wide) in paragraph at lines 1071--1071
-[]|\TU/lmtt/m/n/10 mcstat_<region>[b]|  
- []
-
-[14] [15]
-File: figures/impact_lumi.pdf Graphic file (type pdf)
-<use figures/impact_lumi.pdf>
- [16]
-File: figures/impact_bes.pdf Graphic file (type pdf)
-<use figures/impact_bes.pdf>
- [17]
-File: figures/impact_norm_Zmumu.pdf Graphic file (type pdf)
-<use figures/impact_norm_Zmumu.pdf>
-File: figures/impact_norm_ZZ.pdf Graphic file (type pdf)
-<use figures/impact_norm_ZZ.pdf>
-File: figures/impact_norm_WW.pdf Graphic file (type pdf)
-<use figures/impact_norm_WW.pdf>
-File: figures/impact_norm_Rare.pdf Graphic file (type pdf)
-<use figures/impact_norm_Rare.pdf>
- [18] [19]
-File: figures/impact_muon_scale.pdf Graphic file (type pdf)
-<use figures/impact_muon_scale.pdf>
- [20]
-File: figures/impact_muon_resolution.pdf Graphic file (type pdf)
-<use figures/impact_muon_resolution.pdf>
- [21]
-File: figures/impact_mu_id_iso_eff.pdf Graphic file (type pdf)
-<use figures/impact_mu_id_iso_eff.pdf>
- [22]
-File: figures/impact_isr.pdf Graphic file (type pdf)
-<use figures/impact_isr.pdf>
- [23]
-File: figures/impact_fsr.pdf Graphic file (type pdf)
-<use figures/impact_fsr.pdf>
- [24]
-File: figures/impact_delphes_cld_env.pdf Graphic file (type pdf)
-<use figures/impact_delphes_cld_env.pdf>
- [25] [26]
-File: figures/np_impact_ranking.pdf Graphic file (type pdf)
-<use figures/np_impact_ranking.pdf>
- [27]
-File: figures/m_recoil_postfit_high_mva.pdf Graphic file (type pdf)
-<use figures/m_recoil_postfit_high_mva.pdf>
-File: figures/m_recoil_postfit_low_mva.pdf Graphic file (type pdf)
-<use figures/m_recoil_postfit_low_mva.pdf>
- [28]
-File: figures/gof_toys.pdf Graphic file (type pdf)
-<use figures/gof_toys.pdf>
-
-[29] [30]
-File: figures/stability_2region.pdf Graphic file (type pdf)
-<use figures/stability_2region.pdf>
-
-Underfull \hbox (badness 2573) in paragraph at lines 2064--2064
-[]\TU/lmr/m/n/9 Figure 20: |2-region BDT-boundary stability scan: $[][][][]$ as
- a function of the high-MVA-region boundary at
- []
-
-[31]
-File: figures/per_mode_efficiency.pdf Graphic file (type pdf)
-<use figures/per_mode_efficiency.pdf>
- [32]
-File: figures/bias_test_table.pdf Graphic file (type pdf)
-<use figures/bias_test_table.pdf>
- [33] [34]
-File: figures/validation_target.pdf Graphic file (type pdf)
-<use figures/validation_target.pdf>
- [35]
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 2552.
-
-Overfull \hbox (28.24004pt too wide) in paragraph at lines 2552--2559
-\TU/lmr/m/n/10 the un-boost is applied to \TU/lmtt/m/n/10 PandoraPFOs \TU/lmr/m
-/n/10 only; the [D2] commitment includes \TU/lmtt/m/n/10 unBoostCrossingAngleMC
-(MCParticles,
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+[] [] [][][]$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2598--2601
-[]\TU/lmr/m/n/10 Phase 3 per-process histmaker outputs: \TU/lmtt/m/n/10 phase3_
-selection/outputs/histmaker_{cld,delphes}/
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 GeV). The
  []
 
-[36]
-Overfull \hbox (33.45502pt too wide) in paragraph at lines 2601--2603
-[]\TU/lmr/m/n/10 Phase 3 per-process snapshots: \TU/lmtt/m/n/10 phase3_selectio
-n/outputs/histmaker_{cld,delphes}/snapshot_{process}.root\TU/lmr/m/n/10 . 
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmtt/m/n/9 Fraction
  []
 
-[37]
-File: figures/impact_lumi.pdf Graphic file (type pdf)
-<use figures/impact_lumi.pdf>
-File: figures/impact_bes.pdf Graphic file (type pdf)
-<use figures/impact_bes.pdf>
-File: figures/impact_sqrts.pdf Graphic file (type pdf)
-<use figures/impact_sqrts.pdf>
-File: figures/impact_muon_scale.pdf Graphic file (type pdf)
-<use figures/impact_muon_scale.pdf>
-File: figures/impact_muon_resolution.pdf Graphic file (type pdf)
-<use figures/impact_muon_resolution.pdf>
-File: figures/impact_mu_id_iso_eff.pdf Graphic file (type pdf)
-<use figures/impact_mu_id_iso_eff.pdf>
-File: figures/impact_isr.pdf Graphic file (type pdf)
-<use figures/impact_isr.pdf>
-File: figures/impact_fsr.pdf Graphic file (type pdf)
-<use figures/impact_fsr.pdf>
-File: figures/impact_norm_WW.pdf Graphic file (type pdf)
-<use figures/impact_norm_WW.pdf>
-File: figures/impact_norm_ZZ.pdf Graphic file (type pdf)
-<use figures/impact_norm_ZZ.pdf>
-File: figures/impact_norm_Zmumu.pdf Graphic file (type pdf)
-<use figures/impact_norm_Zmumu.pdf>
-File: figures/impact_norm_Rare.pdf Graphic file (type pdf)
-<use figures/impact_norm_Rare.pdf>
-File: figures/impact_delphes_cld_env.pdf Graphic file (type pdf)
-<use figures/impact_delphes_cld_env.pdf>
- [38] [39] [40]
-Overfull \hbox (14.75095pt too wide) in paragraph at lines 2898--2904
-\TU/lmr/m/n/10 Feasibility Study Internal Report. FCC Feasibility Study, CERN. 
-[]papers/ZH_mass_x_sec_Final_Report_2025.pdf[]. 
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 sub-sample
  []
 
-[41
 
-] (ANALYSIS_NOTE_4a_v1.aux) )
-Output written on ANALYSIS_NOTE_4a_v1.xdv (41 pages, 1052764 bytes).
+Underfull \hbox (badness 2495) in paragraph at lines 484--484
+\TU/lmr/m/n/9 fraction taken
+ []
+
+
+Underfull \hbox (badness 2828) in paragraph at lines 484--484
+\TU/lmr/m/n/9 to keep total
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 processing
+ []
+
+
+Underfull \hbox (badness 1412) in paragraph at lines 484--484
+\TU/lmr/m/n/9 time tractable
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 484--484
+\TU/lmr/m/n/9 facility filesys-
+ []
+
+
+Underfull \hbox (badness 1424) in paragraph at lines 484--484
+\TU/lmr/m/n/9 tem. The \TU/lmtt/m/n/9 N
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmtt/m/n/9 at 10.8 ab⁻¹
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 column is
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 the procDict-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 484--484
+\TU/lmr/m/n/9 before any
+ []
+
+Missing character: There is no ⁻ (U+207B) in font [lmroman9-regular]:mapping=te
+x-text;!
+! Undefined control sequence.
+\LT@echunk ->\crcr \LT@save@row 
+                                \cr \egroup \global \setbox \LT@gbox \lastbo...
+l.500 \endfirsthead
+                   
+Output written on ANALYSIS_NOTE_4a_v1.xdv (3 pages, 130764 bytes).
