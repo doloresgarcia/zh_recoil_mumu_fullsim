@@ -220,7 +220,114 @@ Two metrics are reported per the [D] revision in §1:
 
 Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-COMPARABLE number (σ_stat_data_only).
 
-## 12. Open issues for 4b / 4c / Phase 5
+## 12. Dual-sim signal comparison (CLD vs Delphes)
+
+This section is a post-hoc addition motivated by the [A2] relaxation in
+the Phase 1 strategy: the baseline Phase 4a inference uses the
+Delphes-only chain (signal + backgrounds) at full luminosity, but the
+analysis ALSO has a CLD `_o2_v08` full-simulation ZH signal sample
+([D2]). The user explicitly requested a side-by-side visualisation of
+the two simulation chains on the signal kinematics so that the
+chain-mismatch envelope ([L2], 5% proxy in §6.10) can be inspected at
+the distribution level. The Phase 4a Asimov fit is NOT modified — the
+figures and resolution numbers below are diagnostic only.
+
+The eight figures D01–D08 in
+`outputs/figures/dual_sim/` overlay the CLD `_o2_v08` ZH signal (1
+generator-statistics file, full sim) against the Delphes
+winter-2023 IDEA ZH signal (1.2M generated, 0.55 fraction of full xs ×
+L) on the variables that drive the recoil-mass measurement: m_recoil
+pre/post-BDT (D01, D02), per-muon momentum after the p-sort (D03, D04),
+per-muon polar angle (D05, D06), per-event muon multiplicity (D07),
+and the post-BDT recoil-mass core resolution (D08).
+
+### 12.1 Recoil-mass core resolution
+
+The post-BDT m_recoil distribution is fitted with a single Gaussian in
+[123, 127] GeV (window centred on the mode at 125.05 GeV). The fit
+amplitude, mean, and width are extracted with
+`scipy.optimize.curve_fit`; the FWHM is also measured directly on the
+histogram and divided by 2.355 as a fit-shape-independent cross-check.
+RMS in the [123, 127] GeV window is reported as a third resolution
+metric.
+
+| Chain | Mode [GeV] | σ_core [GeV] | FWHM/2.355 [GeV] | RMS [GeV] | N(post-BDT) |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| CLD `_o2_v08`              | 125.05 | 0.789 ± 0.015 | 0.722 | 0.757 |  57,209 |
+| Delphes winter-2023 IDEA   | 125.05 | 0.550 ± 0.018 | 0.467 | 0.619 | 695,783 |
+| ratio Delphes / CLD        |   —    | 0.697         | 0.647 | 0.817 |     —   |
+
+: m_recoil core resolution measured on the BDT > 0.86 selection of
+the dual-sim signal samples.  Numbers from
+`outputs/dual_sim_resolution.json`.
+
+### 12.2 Figure inventory
+
+<!-- COMPOSE: 1x2 grid -->
+- **D01** — `figures/dual_sim/D01_m_recoil_prebdt.pdf`. m_recoil
+  pre-BDT, normalised dual-sim overlay with `Delphes / CLD` ratio.
+- **D02** — `figures/dual_sim/D02_m_recoil_postbdt.pdf`. m_recoil
+  post-BDT (BDT > 0.86), normalised dual-sim overlay with ratio.
+
+<!-- COMPOSE: 1x2 grid -->
+- **D03** — `figures/dual_sim/D03_muon1_p.pdf`. Leading-muon momentum
+  after the p-sort: stack of CLD signal + Delphes backgrounds with the
+  Delphes signal overlaid.
+- **D04** — `figures/dual_sim/D04_muon2_p.pdf`. Sub-leading-muon
+  momentum, same stack composition.
+
+<!-- COMPOSE: 1x2 grid -->
+- **D05** — `figures/dual_sim/D05_muon1_theta.pdf`. Leading-muon polar
+  angle θ in [0, π] (radians).
+- **D06** — `figures/dual_sim/D06_muon2_theta.pdf`. Sub-leading-muon
+  polar angle.
+
+- **D07** — `figures/dual_sim/D07_n_muons.pdf`. Number of selected
+  muons per event (PFOs with |PDG| = 13, p > 20 GeV, before the OS-pair
+  cut). Log-y dual-sim overlay; the modal bin is exactly 2.
+
+- **D08** — `figures/dual_sim/D08_recoil_resolution.pdf`. m_recoil
+  zoom in [122, 128] GeV (post-BDT) with the Gaussian fit in [123, 127]
+  GeV overlaid for each chain; σ_core annotated.
+
+### 12.3 Commentary
+
+Delphes IDEA reports a TIGHTER core resolution (σ_core = 0.550 ± 0.018
+GeV) than CLD `_o2_v08` (σ_core = 0.789 ± 0.015 GeV) — the CLD/Delphes
+ratio is 1.43× wider on Delphes-relative-to-CLD, equivalently 0.697×
+narrower on Delphes/CLD. The broader CLD peak reflects the full-sim
+tracking response (with realistic material, multiple-scattering, and
+the ALEPH-derived hit smearing in the CLD `_o2_v08` digitisation chain)
+versus the optimistic Gaussian-σ(p)/p parameterisation in the Delphes
+IDEA card. The post-BDT recoil-mass resolution drives the
+chain-mismatch caveat (§10.1 of the AN, §6.10 of this artifact) — at
+the binding precision target of 0.68% on σ_ZH × B(Z→μμ), the
+chain-mismatch envelope ([L2], 5% proxy on signal acceptance) bounds
+the impact of replacing the Delphes signal with a CLD signal in the
+fit. The shape distortion from the resolution mismatch is concentrated
+in the signal-region [124, 126] GeV bins, where the Delphes-relative-
+to-CLD ratio in D01/D02 is non-unity (peak ~1.5 at the mode); the BDT
+selection (D02) preserves this mismatch with the same shape, indicating
+the resolution difference is NOT mitigated by the BDT.
+
+The kinematic distributions D03/D04 (per-muon momentum) and D05/D06
+(polar angle) are visually compatible between the two chains within
+the limited CLD generator statistics — no large shape gaps that would
+indicate a generator-level mismatch beyond the detector response. The
+muon multiplicity distribution D07 is also compatible: both chains
+peak at exactly two muons (>90% of events) with a small ~6% bin at
+N_μ = 1 (one muon below the 20 GeV cut). The remaining (>2)
+multiplicity tail is consistent with FSR-induced extra muons in both
+chains.
+
+The full per-bin distributional comparison and the resolution numbers
+above feed the §6.10 / AN §10.1 chain-mismatch envelope motivation.
+Because the binding metric in this analysis is σ_stat_data_only
+(@sec:headline), the Phase 4a expected result is robust to the
+resolution mismatch via the conservative 5% [L2] envelope on signal
+acceptance.
+
+## 13. Open issues for 4b / 4c / Phase 5
 
 1. **MC stat noise dominates σ_total** (Phase 3 §10.5 lifted to Phase 4a). σ_stat_data_only = 0.6572% (matches Phase 3 ~0.670% baseline within 2% rel) but σ_total = 3.0597% because the per-bin Barlow-Beeston-lite NPs (`mcstat_<region>`) absorb the partial-fraction Delphes BG MC stat noise (WW fraction = 0.005 ⇒ ~32% per-bin Poisson per Phase 3 §2.3). **Phase 4c [D] revision recommended:** re-run the Phase 3 histmaker on Delphes BG at fraction 0.05 (10× more events) to drop σ_mcstat by √10 → ~0.9%, bringing σ_total down to ~1.1% — still ~2× the published 0.68% but consistent with single-channel μμ + Delphes-borrowed BG limitations. The path to the binding 0.68% target requires either full-statistics Delphes BG OR per-decay-mode truth-matched ZH samples (per [A1]).
 2. **Combine cross-check** ([D8] B1) — DEFERRED to Phase 5 per the [D] revision in §8. Substitute test (pyhf-MINUIT vs pyhf-scipy) ran but the scipy bracket gave a discrepant σ due to the per-bin BB-lite likelihood non-Gaussianity near the lower bound — Phase 4c will use MINUIT-only for both substitute solvers OR commit to the full Combine cross-check.
@@ -231,7 +338,7 @@ Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-C
 7. **MC un-boost on `MCParticles`** ([D2]) — required for Phase 4c truth-matched bias test (Phase 3 §10.8).
 8. **Per-bin BB-lite causes some NP impact fits to fail with 'inequality constraints incompatible'** — Phase 4b should use a more robust optimiser (MINUIT with random restarts) or remove BB-lite from the impact-fit workspace and add it back as a closing systematic.
 
-## 13. Self-check
+## 14. Self-check
 
 - [x] Systematic completeness table — every row resolved (`[x]` or `[D]` with rationale).
 - [x] Every systematic measured/cited (per-process 1% has [A3] anchor citation; muon scale 1e-5 has [D4] anchor; BES 1% has FCCReport §6.1).
@@ -245,7 +352,7 @@ Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-C
 - [x] All figures pass `pixi run lint-plots`.
 - [x] COMMITMENTS.md every line updated (see project root).
 
-## 14. Artifacts produced
+## 15. Artifacts produced
 
 - `outputs/plan.md` — execution plan (binding).
 - `outputs/INFERENCE_EXPECTED.md` — this artifact.
@@ -261,8 +368,12 @@ Per STRATEGY §3.2 the binding gate is |rel_dev| < 10% relative on the PHASE-3-C
 - `outputs/combine_crosscheck.json` — pyhf-MINUIT vs pyhf-scipy substitute.
 - `outputs/systematics_validation.json` — per-NP nominal/up/down per sample.
 - `outputs/figures/*.{pdf,png}` — per-NP impact + ranking + GoF + bias + per-mode + stability + validation + flagship m_recoil postfit.
+- `outputs/figures/dual_sim/D01..D08.{pdf,png}` — post-hoc dual-sim
+  (CLD vs Delphes) signal comparison; see §12.
+- `outputs/dual_sim_resolution.json` — Gaussian-fit resolution numbers
+  for both detector chains (post-BDT, [123, 127] GeV fit window).
 
-## 15. Running the chain
+## 16. Running the chain
 
 ```bash
 pixi run p4a-workspace    # build_workspace.py
@@ -273,5 +384,6 @@ pixi run p4a-validation   # run_validation.py (GoF + validation target)
 pixi run p4a-bias-tests   # run_bias_tests.py
 pixi run p4a-plots        # plots_inference.py
 pixi run p4a-artifact     # write_inference_artifact.py (this script)
+pixi run p4a-dual-sim     # plots_dual_sim.py — D01-D08 + resolution JSON (§12)
 ```
 

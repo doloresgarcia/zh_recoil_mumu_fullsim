@@ -110,6 +110,7 @@ p4a-artifact    = "env -u PYTHONPATH -u PYTHONHOME python phase4_inference/4a_ex
 p4a-per-mode    = "env -u PYTHONPATH -u PYTHONHOME python phase4_inference/4a_expected/src/per_mode_efficiency.py"
 p4a-stability   = "env -u PYTHONPATH -u PYTHONHOME python phase4_inference/4a_expected/src/stability_2region.py"
 p4a-combine     = "env -u PYTHONPATH -u PYTHONHOME python phase4_inference/4a_expected/src/combine_crosscheck.py"
+p4a-dual-sim    = "env -u PYTHONPATH -u PYTHONHOME python phase4_inference/4a_expected/src/plots_dual_sim.py"
 # Phase 4a `all`: build the workspace then exercise every check in order.
 p4a-all         = "env -u PYTHONPATH -u PYTHONHOME bash -c 'python phase4_inference/4a_expected/src/build_workspace.py && python phase4_inference/4a_expected/src/build_variations.py && python phase4_inference/4a_expected/src/run_asimov_fit.py && python phase4_inference/4a_expected/src/run_validation.py && python phase4_inference/4a_expected/src/run_bias_tests.py && python phase4_inference/4a_expected/src/per_mode_efficiency.py && python phase4_inference/4a_expected/src/stability_2region.py && python phase4_inference/4a_expected/src/combine_crosscheck.py && python phase4_inference/4a_expected/src/evaluate_systematics.py && python phase4_inference/4a_expected/src/plots_inference.py && python phase4_inference/4a_expected/src/write_inference_artifact.py'"
 

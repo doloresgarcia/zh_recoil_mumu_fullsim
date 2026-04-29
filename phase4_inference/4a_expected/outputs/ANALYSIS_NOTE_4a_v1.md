@@ -1442,6 +1442,106 @@ on the impact, an order-of-magnitude looser prior costs ~0.04%. {#tbl:muon_scale
 **PASS:** the [D4] $10^{-5}$ choice is in the flat plateau of the
 scan.
 
+## 9.8 Dual-sim signal comparison (CLD vs Delphes) {#sec:dual_sim}
+
+The baseline Phase 4a inference uses the Delphes winter-2023 IDEA
+chain for both signal and backgrounds; the analysis also has a CLD
+`_o2_v08` full-simulation ZH signal sample ([D2]) used as a chain-
+mismatch cross-check. Per the [A2] strategy relaxation, we render
+side-by-side comparisons of CLD-vs-Delphes signal kinematics on every
+variable that drives the recoil-mass measurement, so the chain-
+mismatch envelope ([L2], 5% proxy in @sec:syst_delphes_cld) can be
+inspected at the distribution level.
+
+The eight figures below are diagnostic — the Phase 4a Asimov fit and
+all uncertainties reported in @sec:headline are NOT modified. The
+post-BDT signal acceptance is taken from the Delphes chain (with the
+[L2] envelope absorbing the residual chain mismatch); the CLD signal
+sample provides only the dual-sim distributional cross-check. Both
+chains pass the same Phase 3 selection (§3) including the BDT > 0.86
+operating point.
+
+### 9.8.1 Recoil-mass core resolution
+
+The post-BDT $m_\mathrm{recoil}$ distribution is fitted with a single
+Gaussian in [123, 127] GeV (window centred on the mode at 125.05
+GeV). The fit amplitude, mean, and width are extracted via
+`scipy.optimize.curve_fit`; FWHM is also measured directly on the
+histogram and divided by 2.355 as a fit-shape-independent cross-check.
+RMS in the [123, 127] GeV window is reported as a third resolution
+metric.
+
+| Chain | Mode (GeV) | σ_core (GeV) | FWHM/2.355 (GeV) | RMS (GeV) | N (post-BDT) |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| CLD `_o2_v08`              | 125.05 | 0.789 ± 0.015 | 0.722 | 0.757 |  57,209 |
+| Delphes winter-2023 IDEA   | 125.05 | 0.550 ± 0.018 | 0.467 | 0.619 | 695,783 |
+| ratio Delphes / CLD        |   —    | 0.697         | 0.647 | 0.817 |     —   |
+
+: Recoil-mass core resolution measured on the BDT > 0.86 selection of
+the dual-sim signal samples. CLD has a wider core resolution than
+Delphes by a factor of 1.43, equivalent to Delphes / CLD = 0.697.
+Numbers from `outputs/dual_sim_resolution.json`. {#tbl:dual_sim_resolution}
+
+### 9.8.2 Figure inventory
+
+<!-- COMPOSE: 1x2 grid -->
+
+![Recoil-mass dual-sim overlay before the BDT selection. Both chains are normalised to unit area in [120, 140] GeV; the lower panel shows the per-bin Delphes/CLD ratio with the unity reference. The Delphes peak is narrower than the CLD peak — see @sec:dual_sim for the interpretation.](figures/dual_sim/D01_m_recoil_prebdt.pdf){#fig:dual_d01}
+
+![Recoil-mass dual-sim overlay after the BDT > 0.86 selection. Same normalisation and axis as @fig:dual_d01; the BDT preserves the resolution mismatch between the two chains.](figures/dual_sim/D02_m_recoil_postbdt.pdf){#fig:dual_d02}
+
+<!-- COMPOSE: 1x2 grid -->
+
+![Leading-muon momentum after the p-sort: stack of CLD signal + Delphes backgrounds with the Delphes signal overlaid. The signal occupies the high-p tail above ~45 GeV per the kinematic edge of the ZH topology; the dual-sim signal overlay shows compatible shapes within CLD generator statistics.](figures/dual_sim/D03_muon1_p.pdf){#fig:dual_d03}
+
+![Sub-leading-muon momentum, same stack composition as @fig:dual_d03. The CLD vs Delphes signal shapes are compatible within CLD generator statistics.](figures/dual_sim/D04_muon2_p.pdf){#fig:dual_d04}
+
+<!-- COMPOSE: 1x2 grid -->
+
+![Leading-muon polar angle (radians) on the [0, π] range; stack of CLD signal + Delphes backgrounds with Delphes signal overlay. The two chains agree on the symmetric two-lobe ZH-topology shape.](figures/dual_sim/D05_muon1_theta.pdf){#fig:dual_d05}
+
+![Sub-leading-muon polar angle, same stack composition. Compatible with @fig:dual_d05 within CLD generator statistics.](figures/dual_sim/D06_muon2_theta.pdf){#fig:dual_d06}
+
+![Number of selected muons per event (PFOs with |PDG| = 13 and p > 20 GeV, before the OS-pair cut). Log-y dual-sim signal overlay. The modal bin is exactly 2 (>90% of events); the small N=1 bin reflects events where one muon falls below the 20 GeV threshold; the >2 tail comes from FSR-induced extra muons in both chains.](figures/dual_sim/D07_n_muons.pdf){#fig:dual_d07}
+
+![Recoil-mass zoom in [122, 128] GeV (post-BDT) with the Gaussian fit in [123, 127] GeV overlaid for each chain. The fitted core widths are σ_core(CLD) = 0.789 ± 0.015 GeV and σ_core(Delphes) = 0.550 ± 0.018 GeV; values annotated in the legend (see @tbl:dual_sim_resolution).](figures/dual_sim/D08_recoil_resolution.pdf){#fig:dual_d08}
+
+### 9.8.3 Commentary
+
+CLD `_o2_v08` shows a 1.43× wider recoil-mass core resolution than
+Delphes winter-2023 IDEA ($\sigma_\mathrm{core} =$ 0.789 ± 0.015 GeV vs
+0.550 ± 0.018 GeV); the broader CLD peak reflects the full-sim
+tracking response (realistic material, multiple-scattering, and the
+ALEPH-derived hit smearing in the CLD `_o2_v08` digitisation chain)
+versus the optimistic Gaussian σ(p)/p parameterisation in the Delphes
+IDEA card. The post-BDT recoil-mass resolution drives the chain-
+mismatch caveat (@sec:samples_caveat / @sec:syst_delphes_cld) — at the
+binding precision target of 0.68% on $\sigma_{ZH} \times \mathcal{B}(Z
+\to\mu\mu)$, the chain-mismatch envelope ([L2], 5% proxy on signal
+acceptance) bounds the impact of replacing the Delphes signal with a
+CLD signal in the fit. The shape distortion is concentrated in the
+signal-region [124, 126] GeV bins, where the Delphes-relative-to-CLD
+ratio in @fig:dual_d01 / @fig:dual_d02 is non-unity (peak ~1.5 at the
+mode); the BDT selection preserves this mismatch with the same shape,
+indicating the resolution difference is NOT mitigated by the BDT.
+
+The kinematic distributions @fig:dual_d03 / @fig:dual_d04 (per-muon
+momentum) and @fig:dual_d05 / @fig:dual_d06 (polar angle) are visually
+compatible between the two chains within the limited CLD generator
+statistics — no large shape gaps that would indicate a generator-
+level mismatch beyond the detector response. Both chains peak the
+muon multiplicity at exactly two muons (>90% of events,
+@fig:dual_d07), with a small ~6% bin at $N_\mu = 1$ (one muon below
+the 20 GeV cut) and a >2 multiplicity tail consistent with FSR-
+induced extra muons in both chains.
+
+Because the binding metric in this analysis is
+$\sigma_\mathrm{stat,data\,only}$ (@sec:headline), the Phase 4a
+expected result is robust to the resolution mismatch via the
+conservative 5% [L2] envelope on signal acceptance. Phase 4c may
+re-derive the [L2] envelope per-process directly from this dual-sim
+signal pass; the open issue is recorded in @sec:open_items.
+
 # 10. Comparison to prior / theory
 
 ## 10.1 Comparison to [@Li2025] Tbl 1
