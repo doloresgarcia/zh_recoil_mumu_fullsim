@@ -70,7 +70,7 @@ def main() -> None:
 
     # 2. Toy-based saturated-model GoF.
     rng = np.random.default_rng(20260428)
-    n_toys = 20  # Phase 4a quick GoF; Phase 4b runs full ≥1000-toy coverage scan.
+    n_toys = 100  # Phase 4a quick GoF (R10 fix Phase 4a iter1 — was 20; raised to 100 for marginal stability); Phase 4b runs full ≥500-toy coverage scan.
     log.info("Generating %d Poisson toys for saturated-GoF ...", n_toys)
     t0 = time.time()
     toy_two_nll = np.empty(n_toys)
@@ -168,9 +168,9 @@ def main() -> None:
         p_value,
     )
     log.info(
-        "Validation target: σ(ZH)/ZH = %.4f%% vs Li2025 0.68%% → rel_dev = %+.2f%%, pass=%s",
+        "Validation target: σ(ZH)/ZH = %.4f%% vs Li2025 0.68%% → rel_dev_total = %+.2f%%, pass=%s",
         sigma_zh_rel * 100,
-        rel_dev * 100,
+        rel_dev_total * 100,
         pass_target,
     )
     if alarms:

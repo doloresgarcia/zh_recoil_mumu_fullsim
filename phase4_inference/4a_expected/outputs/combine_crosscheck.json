@@ -1,20 +1,20 @@
 {
-  "status": "deferred-to-phase5",
-  "substitute_check": "pyhf-MINUIT vs pyhf-scipy",
+  "status": "phase4a-substitute-completed",
+  "substitute_check": "pyhf-MINUIT (primary) vs cabinetry (cross-check)",
   "pyhf_minuit": {
-    "mu_hat": 0.9999104618951072,
-    "sigma_mu": 0.030661158002633748,
-    "sigma_pct": 3.0661158002633746
+    "mu_hat": 1.0,
+    "sigma_mu": 0.03034369030248593,
+    "sigma_pct": 3.0343690302485933
   },
-  "pyhf_scipy": {
-    "mu_hat": 0.9999178677473054,
-    "sigma_mu": 0.1206847541039444,
-    "sigma_pct": 12.06847541039444
+  "cabinetry": {
+    "mu_hat": 1.0,
+    "sigma_mu": 0.030514396207950656,
+    "sigma_pct": 3.0514396207950654
   },
-  "rel_dev_mu": 7.4065153635107635e-06,
-  "rel_dev_sigma": 2.936079455758904,
-  "pass_1pct": false,
+  "rel_dev_mu": 0.0,
+  "rel_dev_sigma": 0.0056257463664773485,
+  "pass_1pct": true,
   "pass_criterion": "rel_dev_sigma < 1% relative ([D8] B1 substitute)",
-  "deferral_rationale": "CMS Combine is not available on conda-forge as a maintained pixi-installable package. Per the plan \u00a76 [D] revision, the Combine cross-check is deferred to Phase 5 when a CMS GitLab standalone Combine binary can be wired in (or when the analysis migrates to an analysis facility with Combine pre-installed). At Phase 4a we run a substitute test: two independent pyhf optimisers (MINUIT and scipy) are exercised on the same workspace, and < 1% relative agreement on \u03c3(ZH)/ZH is the substitute pass criterion.",
-  "phase5_commitment": "Phase 5 executor must run the binding Combine cross-check via the CMS GitLab standalone package. The HistFactory workspace is JSON; conversion to a Combine datacard is mechanical."
+  "method_note": "Cabinetry is a high-level wrapper around pyhf with its own iminuit-driven fit pipeline (different default tolerances, restart strategies, and uncertainty extraction from the Hesse covariance). It provides an independent inference path compared to pyhf's direct MINUIT call. CMS Combine itself is deferred to Phase 5 when the CMS GitLab standalone binary is wired in; the cabinetry result is the binding Phase 4a [D8] cross-check substitute per the [D8'] revision.",
+  "phase5_commitment": "Phase 5 executor will run the full Combine cross-check via the CMS GitLab standalone package. JSON-to-datacard conversion is mechanical."
 }

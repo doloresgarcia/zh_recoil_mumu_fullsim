@@ -218,6 +218,36 @@ def read_json(path: os.PathLike):
 
 
 # ---------------------------------------------------------------------------
+# NP label map (R11 fix Phase 4a iter1 — replaces code identifiers in plots)
+# ---------------------------------------------------------------------------
+NP_LABELS = {
+    "lumi": r"Luminosity",
+    "bes": r"Beam-energy spread",
+    "sqrts": r"$\sqrt{s}$ scale",
+    "muon_scale": r"Muon momentum scale",
+    "muon_resolution": r"Muon $\sigma_{p}/p$",
+    "mu_id_iso_eff": r"Muon ID/iso efficiency",
+    "isr": r"ISR",
+    "fsr": r"FSR",
+    "norm_WW": r"$WW$ cross-section",
+    "norm_ZZ": r"$ZZ$ cross-section",
+    "norm_Zmumu": r"$Z(\gamma^{*})\to\mu\mu$ cross-section",
+    "norm_Rare": r"Rare bkg.\ cross-section",
+    "delphes_cld_env": r"Delphes vs CLD detector envelope",
+    "mu": r"Signal strength $\hat{\mu}$",
+}
+
+
+def np_label(name: str) -> str:
+    """Return human-readable label for a nuisance-parameter code identifier.
+
+    Falls back to the name verbatim if no entry is found (e.g., for
+    staterror NPs which carry numeric indices).
+    """
+    return NP_LABELS.get(name, name)
+
+
+# ---------------------------------------------------------------------------
 # Plot helpers (CMS style)
 # ---------------------------------------------------------------------------
 def setup_plot_style() -> None:
@@ -230,8 +260,14 @@ def setup_plot_style() -> None:
     mh.style.use("CMS")
 
 
-def cms_label(ax, llabel: str = "Simulation") -> None:
-    """Apply the FCC-ee experiment label per `conventions/fcc_ee.md`."""
+def cms_label(ax, llabel: str = "Delphes Simulation") -> None:
+    """Apply the FCC-ee experiment label per `conventions/fcc_ee.md`.
+
+    Default ``llabel="Delphes Simulation"`` (R30 / Cat-B B.30 fix Phase 4a
+    iter1) reflects the Phase 4a workspace which uses Delphes BG
+    templates with CLD signal templates. Callers can override with
+    ``"CLD Simulation"`` or ``"Delphes vs CLD"`` for dual-sim figures.
+    """
     import mplhep as mh
 
     mh.label.exp_label(
