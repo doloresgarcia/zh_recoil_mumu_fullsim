@@ -104,9 +104,9 @@ def main() -> None:
     out = PHASE4B_OUT / "INFERENCE_TOYS.md"
     out.write_text("".join(md))
     log.info("Wrote %s", out)
-    log.info("Headline: pull μ ≈ %+.4f, σ ≈ %.4f, 1σ-coverage = %.1f%%",
-             p["pull_gaussian_mu"], p["pull_gaussian_sigma"],
-             100 * p["coverage_1sigma"])
+    log.info("Headline: pull_data μ ≈ %+.4f, σ ≈ %.4f, 1σ-coverage = %.1f%%",
+             p["pull_data_gaussian_mu"], p["pull_data_gaussian_sigma"],
+             100 * p["coverage_1sigma_data"])
 
 
 if __name__ == "__main__":
