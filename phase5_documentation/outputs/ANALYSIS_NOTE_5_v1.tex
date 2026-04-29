@@ -2822,26 +2822,32 @@ Table~\ref{tbl:dual_sim_resolution}).}\label{fig:dual_d08}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Recoil-mass distribution at \textbackslash sqrt\{s\} = 240 GeV in the Z\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\} channel, full preselection (post p\_Z, pre m\_recoil cut), 0.1 GeV binning, normalised to 10.8 ab\^{}\{-1\}. Left: Delphes IDEA winter-2023 fast-simulation signal (red unfilled line) on top of the Delphes background stack. Right: CLD \_o2\_v08 full-simulation signal (red unfilled line) on top of the same Delphes background stack (no CLD background samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The CLD signal peak is visibly broader than the Delphes signal peak, consistent with σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV (tbl.~). The four Delphes IDEA background classes (WW, ZZ, Z/\textbackslash gamma\^{}\{*\}\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\}/\textbackslash tau\^{}\{+\}\textbackslash tau\^{}\{-\}, rare) have been processed at 100\% statistics (5.8 \textbackslash times 10\^{}\{8\} events through 19 parallel HTCondor chunks per the {[}D8'{]} revision); the background stacks are correspondingly smooth at the 0.1 GeV bin level, and the residual per-bin Barlow-Beeston-lite mcstat NPs are subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The plot reproduces the layout of jeyserma's reference FCC-ee plot, providing a direct visual cross-check on chain-by-chain shape.}]{figures/dual_sim/D09_recoil_dual_panel_stack.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Recoil-mass distribution at \textbackslash sqrt\{s\} = 240 GeV in the Z\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\} channel after the BDT \textgreater{} 0.86 operating-point cut (Phase 3 SELECTION §1), 0.1 GeV binning, normalised to 10.8 ab\^{}\{-1\}. Left: Delphes IDEA winter-2023 fast-simulation signal (red unfilled line) on top of the Delphes background stack. Right: CLD \_o2\_v08 full-simulation signal (red unfilled line) on top of the same Delphes background stack (no CLD background samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The BDT suppresses Z/γ→μ⁺μ⁻ by \textasciitilde50× and WW by \textasciitilde10×, leaving the post-BDT background stack at the \textasciitilde500-1000 events / 0.1 GeV level expected from FCC report Tbl 8; Z/γ→μ⁺μ⁻/τ⁺τ⁻ remains the dominant layer with a softly-falling shape from low to high m\_recoil. The CLD signal peak is visibly broader than the Delphes signal peak, consistent with σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV (tbl.~). The four Delphes IDEA background classes (WW, ZZ, Z/\textbackslash gamma\^{}\{*\}\textbackslash to\textbackslash mu\^{}\{+\}\textbackslash mu\^{}\{-\}/\textbackslash tau\^{}\{+\}\textbackslash tau\^{}\{-\}, rare) have been processed at 100\% statistics (5.8 \textbackslash times 10\^{}\{8\} events through 19 parallel HTCondor chunks per the {[}D8'{]} revision); the background stacks are correspondingly smooth at the 0.1 GeV bin level, and the residual per-bin Barlow-Beeston-lite mcstat NPs are subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The layout reproduces the convention of jeyserma's reference FCC-ee plot, providing a direct visual cross-check on chain-by-chain shape.}]{figures/dual_sim/D09_recoil_dual_panel_stack.pdf}}
 \caption{Recoil-mass distribution at \(\sqrt{s} = 240\) GeV in the
-\(Z\to\mu^{+}\mu^{-}\) channel, full preselection (post p\_Z, pre
-m\_recoil cut), 0.1 GeV binning, normalised to 10.8 ab\(^{-1}\).
-\textbf{Left:} Delphes IDEA winter-2023 fast-simulation signal (red
-unfilled line) on top of the Delphes background stack. \textbf{Right:}
-CLD \protect\texttt{\_o2\_v08} full-simulation signal (red unfilled
-line) on top of the same Delphes background stack (no CLD background
-samples are produced, see {[}A1{]} / {[}A2{]} in §1.1). The CLD signal
-peak is visibly broader than the Delphes signal peak, consistent with
-σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV
+\(Z\to\mu^{+}\mu^{-}\) channel \textbf{after the BDT \textgreater{} 0.86
+operating-point cut} (Phase 3 SELECTION §1), 0.1 GeV binning, normalised
+to 10.8 ab\(^{-1}\). \textbf{Left:} Delphes IDEA winter-2023
+fast-simulation signal (red unfilled line) on top of the Delphes
+background stack. \textbf{Right:} CLD \protect\texttt{\_o2\_v08}
+full-simulation signal (red unfilled line) on top of the same Delphes
+background stack (no CLD background samples are produced, see {[}A1{]} /
+{[}A2{]} in §1.1). The BDT suppresses Z/γ\emph{→μ⁺μ⁻ by
+\textasciitilde50× and WW by \textasciitilde10×, leaving the post-BDT
+background stack at the \textasciitilde500-1000 events / 0.1 GeV level
+expected from FCC report Tbl 8; Z/γ}→μ⁺μ⁻/τ⁺τ⁻ remains the dominant
+layer with a softly-falling shape from low to high m\_recoil. The CLD
+signal peak is visibly broader than the Delphes signal peak, consistent
+with σ\_core (CLD) = 0.789 GeV vs σ\_core (Delphes) = 0.550 GeV
 (Table~\ref{tbl:dual_sim_resolution}). The four Delphes IDEA background
 classes (WW, ZZ, \(Z/\gamma^{*}\to\mu^{+}\mu^{-}/\tau^{+}\tau^{-}\),
 rare) have been processed at 100\% statistics (\(5.8 \times 10^{8}\)
 events through 19 parallel HTCondor chunks per the {[}D8'{]} revision);
 the background stacks are correspondingly smooth at the 0.1 GeV bin
 level, and the residual per-bin Barlow-Beeston-lite mcstat NPs are
-subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The plot
-reproduces the layout of jeyserma's reference FCC-ee plot, providing a
-direct visual cross-check on chain-by-chain shape.}\label{fig:dual_d09}
+subdominant in the binding 1 GeV fit (σ\_mcstat = 0.58\%, §7). The
+layout reproduces the convention of jeyserma's reference FCC-ee plot,
+providing a direct visual cross-check on chain-by-chain
+shape.}\label{fig:dual_d09}
 \end{figure}
 
 \subsubsection{Commentary}\label{commentary}

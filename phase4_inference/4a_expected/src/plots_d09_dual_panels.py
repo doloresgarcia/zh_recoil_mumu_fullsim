@@ -35,6 +35,7 @@ import matplotlib.pyplot as plt
 import mplhep as mh
 import numpy as np
 import uproot
+import xgboost as xgb
 from rich.logging import RichHandler
 
 logging.basicConfig(
@@ -91,6 +92,16 @@ BG_GROUPS = [
 EDGES = np.linspace(120.0, 140.0, 201)  # 0.1 GeV bins
 RANGE = (120.0, 140.0)
 
+# BDT operating point (Phase 3 SELECTION §1) — applied to all events
+# entering D09 so the layout matches jeyserma's post-BDT reference plot.
+BDT_OP = 0.86
+BDT_INPUTS = [
+    "m_mumu", "p_Z", "theta_ll",
+    "muon1_p", "muon1_theta", "muon2_p", "muon2_theta",
+    "acoplan", "acolin",
+]
+BDT_MODEL = REPO_ROOT / "phase3_selection" / "outputs" / "bdt_model.json"
+
 
 def _load_hist(path: Path, name: str):
     with uproot.open(str(path)) as f:
@@ -98,13 +109,25 @@ def _load_hist(path: Path, name: str):
         return h.to_numpy()
 
 
-def _bg_fine_lumi_hist(proc: str) -> np.ndarray:
-    """Return a 200-bin [120,140] GeV lumi-weighted histogram for a Delphes BG.
+def _score_snapshot(snap: dict, bst: xgb.Booster) -> np.ndarray:
+    """Return BDT score for every row in a snapshot dict-of-arrays."""
+    X = np.stack([np.asarray(snap[f]) for f in BDT_INPUTS],
+                 axis=1).astype(np.float32)
+    dm = xgb.DMatrix(X, feature_names=BDT_INPUTS)
+    return bst.predict(dm).astype(np.float32)
 
-    Reads the post-preselection snapshot tree (unweighted events) and
-    recovers the per-event lumi weight from the existing lumi-scaled
-    1 GeV `m_recoil` histogram so that summing the fine bins reproduces
-    the integral of the coarse histogram in [120, 140] GeV.
+
+def _bg_fine_lumi_hist(proc: str, bst: xgb.Booster) -> np.ndarray:
+    """Return a 200-bin [120,140] GeV lumi-weighted **post-BDT** histogram
+    for a Delphes BG.
+
+    The per-event lumi weight is anchored to the existing lumi-scaled
+    1 GeV `m_recoil` histogram (which sums the SAME pre-BDT events as
+    the snapshot tree) — so weight = N_lumi_120_140 / N_snap_120_140.
+    Each event in the snapshot is then scored, and only events with
+    BDT > BDT_OP are filled into the 0.1 GeV histogram (with the
+    pre-BDT lumi weight, since the weight represents the event's
+    contribution to the lumi-scaled yield independent of any selection).
     """
     coarse_hist_path = DELPHES_BG_DIR / f"{proc}.root"
     snap_path = DELPHES_BG_DIR / f"snapshot_{proc}.root"
@@ -120,46 +143,81 @@ def _bg_fine_lumi_hist(proc: str) -> np.ndarray:
     coarse_lumi_in_window = float(coarse_counts[sel_window].sum())
 
     with uproot.open(str(snap_path)) as f:
-        m_recoil = np.asarray(f["events"]["m_recoil"].array(library="np"),
-                              dtype=np.float64)
+        cols = BDT_INPUTS + ["m_recoil"]
+        snap = f["events"].arrays(cols, library="np")
+    m_recoil = np.asarray(snap["m_recoil"], dtype=np.float64)
 
-    # Subset of snapshot events in [120, 140] GeV.
-    mask = (m_recoil >= RANGE[0]) & (m_recoil < RANGE[1])
-    m_in = m_recoil[mask]
-
-    if len(m_in) == 0 or coarse_lumi_in_window <= 0:
+    # Per-event lumi weight (pre-BDT, anchored to the 1 GeV lumi-scaled
+    # histogram so the integral over [120, 140] is reproduced exactly).
+    mask_window = (m_recoil >= RANGE[0]) & (m_recoil < RANGE[1])
+    n_in_window = int(mask_window.sum())
+    if n_in_window == 0 or coarse_lumi_in_window <= 0:
         log.warning("%s: no events or zero lumi in [120,140] GeV", proc)
         return np.zeros(len(EDGES) - 1)
+    weight = coarse_lumi_in_window / n_in_window
 
-    # Per-event lumi weight.
-    weight = coarse_lumi_in_window / float(len(m_in))
-    fine, _ = np.histogram(m_in, bins=EDGES)
+    # Apply BDT > BDT_OP selection.
+    score = _score_snapshot(snap, bst)
+    mask_post = mask_window & (score > BDT_OP)
+    fine, _ = np.histogram(m_recoil[mask_post], bins=EDGES)
     log.info(
-        "  %s: %d snap events in [120,140], weight=%.3f, lumi-int=%.1f",
-        proc, len(m_in), weight, coarse_lumi_in_window,
+        "  %s: %d snap events in [120,140] -> %d post-BDT (%.1f%%); "
+        "weight=%.3f, post-BDT lumi-int=%.1f",
+        proc, n_in_window, int(mask_post.sum()),
+        100 * mask_post.sum() / max(n_in_window, 1),
+        weight, weight * mask_post.sum(),
     )
     return fine.astype(np.float64) * weight
 
 
-def _bg_group_hists() -> tuple[list[np.ndarray], list[str], list[str]]:
+def _bg_group_hists(bst: xgb.Booster) -> tuple[list[np.ndarray], list[str], list[str]]:
     counts, labels, colours = [], [], []
     for g in BG_GROUPS:
         h_total = np.zeros(len(EDGES) - 1)
         for p in g["procs"]:
-            h_total += _bg_fine_lumi_hist(p)
+            h_total += _bg_fine_lumi_hist(p, bst)
         counts.append(h_total)
         labels.append(g["label"])
         colours.append(g["color"])
     return counts, labels, colours
 
 
-def _signal_fine_hist(directory: Path) -> np.ndarray:
-    """Load the signal m_recoil_fine_presel (200 bins, [120,140] GeV)."""
-    counts, edges = _load_hist(directory / f"{SIG_PROC}.root",
-                               "m_recoil_fine_presel")
-    if not np.allclose(edges, EDGES):
-        log.warning("signal histogram edges differ from EDGES; resampling")
-    return counts.astype(np.float64)
+def _signal_fine_hist_postbdt(snap_dir: Path, hist_dir: Path,
+                              bst: xgb.Booster) -> np.ndarray:
+    """Build a 200-bin [120,140] post-BDT signal histogram, lumi-weighted.
+
+    Reads the signal snapshot, scores each event, applies BDT > BDT_OP,
+    and fills with a per-event weight anchored to the lumi-scaled
+    `m_recoil_fine_presel` histogram so the pre-BDT integral over
+    [120, 140] reproduces the histmaker output exactly.
+    """
+    coarse_counts, _ = _load_hist(hist_dir / f"{SIG_PROC}.root",
+                                  "m_recoil_fine_presel")
+    coarse_lumi_in_window = float(coarse_counts.sum())
+
+    with uproot.open(str(snap_dir / f"snapshot_{SIG_PROC}.root")) as f:
+        cols = BDT_INPUTS + ["m_recoil"]
+        snap = f["events"].arrays(cols, library="np")
+    m_recoil = np.asarray(snap["m_recoil"], dtype=np.float64)
+
+    mask_window = (m_recoil >= RANGE[0]) & (m_recoil < RANGE[1])
+    n_in_window = int(mask_window.sum())
+    if n_in_window == 0 or coarse_lumi_in_window <= 0:
+        log.warning("signal: no events or zero lumi in [120,140] GeV")
+        return np.zeros(len(EDGES) - 1)
+    weight = coarse_lumi_in_window / n_in_window
+
+    score = _score_snapshot(snap, bst)
+    mask_post = mask_window & (score > BDT_OP)
+    fine, _ = np.histogram(m_recoil[mask_post], bins=EDGES)
+    log.info(
+        "  %s [%s]: %d snap events in [120,140] -> %d post-BDT (%.1f%%); "
+        "weight=%.3f, post-BDT lumi-int=%.1f",
+        SIG_PROC, snap_dir.name, n_in_window, int(mask_post.sum()),
+        100 * mask_post.sum() / max(n_in_window, 1),
+        weight, weight * mask_post.sum(),
+    )
+    return fine.astype(np.float64) * weight
 
 
 def _draw_panel(ax, sig_counts, bg_counts, bg_labels, bg_colours,
@@ -205,11 +263,15 @@ def _draw_panel(ax, sig_counts, bg_counts, bg_labels, bg_colours,
 
 
 def make_figure() -> None:
-    log.info("loading background snapshots and rebuilding 0.1 GeV histograms")
-    bg_counts, bg_labels, bg_colours = _bg_group_hists()
-    log.info("loading signal histograms (already 0.1 GeV, lumi-scaled)")
-    cld_sig = _signal_fine_hist(CLD_DIR)
-    del_sig = _signal_fine_hist(DELPHES_SIG_DIR)
+    log.info("loading BDT model from %s", BDT_MODEL)
+    bst = xgb.Booster()
+    bst.load_model(str(BDT_MODEL))
+
+    log.info("scoring backgrounds and building post-BDT 0.1 GeV histograms")
+    bg_counts, bg_labels, bg_colours = _bg_group_hists(bst)
+    log.info("scoring signal snapshots and building post-BDT histograms")
+    cld_sig = _signal_fine_hist_postbdt(CLD_DIR, CLD_DIR, bst)
+    del_sig = _signal_fine_hist_postbdt(DELPHES_SIG_DIR, DELPHES_SIG_DIR, bst)
 
     # Two panels side-by-side, each ~10x10 with a narrow gap.
     fig, (ax_l, ax_r) = plt.subplots(
