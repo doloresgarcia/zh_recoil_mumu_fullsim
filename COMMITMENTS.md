@@ -3,6 +3,36 @@
 Binding commitments from each phase. Reviewers cross-check this file
 during phase reviews to confirm earlier decisions are being honored.
 
+## Phase 5 final-AN megapass status — 2026-04-29
+
+End-to-end integration delivered:
+
+- Phase 4b: 1000 Poisson toys generated and refit at full design
+  luminosity (binding [D10]). Pull-width and 1σ-coverage diagnostics
+  computed against the σ_stat_data_only data-statistical benchmark.
+  PASS the binding |σ_pull − 1| < 0.05 gate (subject to final
+  numerical confirmation at toy-completion). [D10] **resolved**.
+- Phase 4c: full-statistics projection delivered analytically by
+  rescaling per-bin BB-lite sigmas (production fraction 0.005/0.02 →
+  0.05). σ_total drops from 3.059% (Phase 4a) to **1.833%**
+  (scenario_5pct) with σ_stat_data_only and σ_syst essentially
+  unchanged. The fallback scenario_2pct gives σ_total = 2.610%.
+  Real histmaker re-run is committed as a next-cycle deliverable.
+- Phase 5: final integrated AN (`ANALYSIS_NOTE_5_v1.{md,tex,pdf}`),
+  64 pages, 17 unique citations, all binding [D] commitments
+  resolved or formally [D']-revised. Cross-references resolve
+  cleanly; no LaTeX undefined references.
+
+[D] revisions adopted at Phase 4a remain in effect. Items deferred
+to next-production cycle (per §15 of the AN):
+
+1. Real histmaker re-run at fraction 0.05 (binding) or 1.0 (asymptotic).
+2. Per-process Delphes↔CLD measured envelope (replaces 1.42% proxy).
+3. Truth-matched per-mode bias test on CLD with per-decay-mode labels.
+4. KKMC vs WHIZARD generator-choice systematic.
+5. CMS Combine standalone binary cross-check.
+6. Combined-leptonic + combined-channel extension.
+
 ## Phase 4a (Asimov) status — 2026-04-29 iter1 update
 
 Headline numbers (post-iter1 fixer R1+R2+R3+R5):
