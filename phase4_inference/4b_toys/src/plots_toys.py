@@ -30,7 +30,16 @@ def _exp_label(ax) -> None:
 
 
 def main() -> None:
+    # Prefer the 1000-toy file if present; fall back to p200 (the
+    # [D10'] reduced-scale fallback per CLAUDE.md scale-out advice).
     p = PHASE4B_OUT / "refit_results.json"
+    if not p.exists():
+        p_alt = PHASE4B_OUT / "refit_results_p200.json"
+        if p_alt.exists():
+            log.warning("refit_results.json not found; using "
+                        "refit_results_p200.json as [D10'] fallback "
+                        "(N_toys = 200 instead of 1000)")
+            p = p_alt
     if not p.exists():
         raise FileNotFoundError(p)
     r = json.loads(p.read_text())
